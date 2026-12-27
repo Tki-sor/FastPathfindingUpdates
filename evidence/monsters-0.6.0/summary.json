@@ -1,0 +1,404 @@
+{
+  "version": "26.4.1",
+  "seed": "12001384",
+  "runtime": "java 25.0.5.0.3 2026-10-25 LTS\r\nJava(TM) SE Runtime Environment (build 25.0.5.0.3+1-LTS-2)\r\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.5.0.3+1-LTS-2, mixed mode, sharing)",
+  "jar": "fastpathfindingupdates-fabric-26.4.1-0.6.0.jar",
+  "modSha256": "351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211",
+  "serverSha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96",
+  "difficulty": "normal",
+  "time": 18000,
+  "spawnMobs": false,
+  "arenas": [
+    {
+      "x": 0,
+      "mob": "zombie",
+      "type": "net.minecraft.world.entity.monster.zombie.Zombie",
+      "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+    },
+    {
+      "x": 128,
+      "mob": "skeleton",
+      "type": "net.minecraft.world.entity.monster.skeleton.Skeleton",
+      "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+    },
+    {
+      "x": 256,
+      "mob": "creeper",
+      "type": "net.minecraft.world.entity.monster.Creeper",
+      "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+    }
+  ],
+  "population": "hostile",
+  "count": 32,
+  "cycles": 8,
+  "updatesPerPulse": 128,
+  "repeatedPerColumn": 128,
+  "scope": "Independent diagnostic worlds. Live AI and RNG. Areas count block coordinates. Species and navigation counters come from each actual predicate call. Repeated-column trials are reported separately.",
+  "results": [
+    {
+      "mode": "shadow",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.mode=shadow",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "zombie",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 7880,
+          "checks": 98304,
+          "recomputes": 68,
+          "indexedHits": 68,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            55,
+            70,
+            85,
+            100,
+            115,
+            130,
+            145,
+            160
+          ]
+        },
+        {
+          "mob": "skeleton",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 2040,
+          "checks": 98304,
+          "recomputes": 22,
+          "indexedHits": 22,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            60,
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165
+          ]
+        },
+        {
+          "mob": "creeper",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 5600,
+          "checks": 98304,
+          "recomputes": 59,
+          "indexedHits": 59,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            65,
+            80,
+            95,
+            110,
+            125,
+            140,
+            155,
+            170
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "zombie",
+          "type": "net.minecraft.world.entity.monster.zombie.Zombie",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 98304,
+          "planned": 7880,
+          "hits": 68,
+          "indexedHits": 68,
+          "observed": 3072
+        },
+        {
+          "mob": "skeleton",
+          "type": "net.minecraft.world.entity.monster.skeleton.Skeleton",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 98304,
+          "planned": 2040,
+          "hits": 22,
+          "indexedHits": 22,
+          "observed": 3072
+        },
+        {
+          "mob": "creeper",
+          "type": "net.minecraft.world.entity.monster.Creeper",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 98304,
+          "planned": 5600,
+          "hits": 59,
+          "indexedHits": 59,
+          "observed": 3072
+        }
+      ],
+      "repeated": {
+        "updates": 384,
+        "columns": 381,
+        "checks": 36864,
+        "planned": 389,
+        "hits": 1,
+        "species": [
+          {
+            "mob": "zombie",
+            "type": "net.minecraft.world.entity.monster.zombie.Zombie",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 12288,
+            "planned": 131,
+            "hits": 1,
+            "indexedHits": 1,
+            "observed": 384
+          },
+          {
+            "mob": "skeleton",
+            "type": "net.minecraft.world.entity.monster.skeleton.Skeleton",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 12288,
+            "planned": 128,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 384
+          },
+          {
+            "mob": "creeper",
+            "type": "net.minecraft.world.entity.monster.Creeper",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 12288,
+            "planned": 130,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 384
+          }
+        ]
+      },
+      "messages": [
+        "[12:42:34] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=SHADOW stats=true reuse=true brain=false collisions=false shapes=false columns=true requirements=false pending=false",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[12:44:01] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[12:44:06] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[12:44:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[12:44:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[12:44:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[12:44:12] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[12:44:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[12:44:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[12:44:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[12:44:24] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    },
+    {
+      "mode": "active",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "zombie",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 23821,
+          "checks": 23821,
+          "recomputes": 60,
+          "indexedHits": 50,
+          "reduced": 814,
+          "reasons": {
+            "first": 1,
+            "active": 814,
+            "churn": 2,
+            "bypass": 207
+          },
+          "ticks": [
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165,
+            180
+          ]
+        },
+        {
+          "mob": "skeleton",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 23356,
+          "checks": 23356,
+          "recomputes": 55,
+          "indexedHits": 43,
+          "reduced": 822,
+          "reasons": {
+            "active": 822,
+            "churn": 2,
+            "bypass": 200
+          },
+          "ticks": [
+            80,
+            95,
+            110,
+            125,
+            140,
+            155,
+            170,
+            185
+          ]
+        },
+        {
+          "mob": "creeper",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 27097,
+          "checks": 27097,
+          "recomputes": 45,
+          "indexedHits": 40,
+          "reduced": 775,
+          "reasons": {
+            "active": 775,
+            "churn": 3,
+            "bypass": 246
+          },
+          "ticks": [
+            85,
+            100,
+            115,
+            130,
+            145,
+            160,
+            175,
+            190
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "zombie",
+          "type": "net.minecraft.world.entity.monster.zombie.Zombie",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 24813,
+          "planned": 24813,
+          "hits": 60,
+          "indexedHits": 50,
+          "observed": 1475
+        },
+        {
+          "mob": "skeleton",
+          "type": "net.minecraft.world.entity.monster.skeleton.Skeleton",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 25116,
+          "planned": 25116,
+          "hits": 55,
+          "indexedHits": 43,
+          "observed": 1419
+        },
+        {
+          "mob": "creeper",
+          "type": "net.minecraft.world.entity.monster.Creeper",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 24345,
+          "planned": 24345,
+          "hits": 45,
+          "indexedHits": 40,
+          "observed": 1436
+        }
+      ],
+      "repeated": {
+        "updates": 384,
+        "columns": 254,
+        "checks": 4,
+        "planned": 4,
+        "hits": 0,
+        "species": [
+          {
+            "mob": "zombie",
+            "type": "net.minecraft.world.entity.monster.zombie.Zombie",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 3,
+            "planned": 3,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 1
+          },
+          {
+            "mob": "skeleton",
+            "type": "net.minecraft.world.entity.monster.skeleton.Skeleton",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 0,
+            "planned": 0,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 0
+          },
+          {
+            "mob": "creeper",
+            "type": "net.minecraft.world.entity.monster.Creeper",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 1,
+            "planned": 1,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 1
+          }
+        ]
+      },
+      "messages": [
+        "[12:44:36] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=ACTIVE stats=true reuse=true brain=true collisions=true shapes=true columns=true requirements=true pending=true",
+        "[FPU] shape anchors=1",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[FPU] pending anchors=3",
+        "[FPU] shape grid access installed",
+        "[12:45:43] [main/INFO]: [STDOUT]: [FPU] behavior order installed",
+        "[12:46:02] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[12:46:11] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[12:46:23] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[12:46:23] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[12:46:23] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[12:46:23] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[12:46:24] [Server thread/INFO]: [STDOUT]: [FPU] collision anchors=7",
+        "[12:46:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[12:46:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[12:46:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[12:46:37] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    }
+  ]
+}

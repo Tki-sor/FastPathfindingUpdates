@@ -1,0 +1,189 @@
+{
+  "jvmOptions": [
+    "-Xms512M",
+    "-Xmx2G",
+    "-XX:ActiveProcessorCount=4",
+    "-XX:TieredStopAtLevel=1",
+    "-XX:-UseThreadPriorities"
+  ],
+  "version": "1.21.1",
+  "loader": "0.20.1",
+  "mod": "fastpathfindingupdates-fabric-1.21.1-0.6.0.jar",
+  "modSha256": "b695358a18e19f6c903ed2c89b5f5a15a402938be0f355afbcae627536538da5",
+  "testAgentSha256": "30544e076cd488cbb516ee6cc11b47b95695102c8d8a0a865c3f1a4a63818688",
+  "clientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "assetIndex": "17",
+  "assetIndexSha1": "6ae5eb70fe411facbb5c6c66003475c07a251a76",
+  "assetMetadata": "prism-version-metadata",
+  "assetSizesChecked": 3911,
+  "libraryDigests": [
+    "ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236",
+    "8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b",
+    "4229e4c55fd8e01c23f9fe9884075cc628aacc50",
+    "e244332a17564c1d1572449399a842de35881be2",
+    "7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15",
+    "0cef8519a91129d0c21fa03bb9378f0e8ca810e5",
+    "4b96f58657aa282efa6bb8ae9369c2d42cf96e8c",
+    "7c7f9831e9f27b303d5d08decb5f4258a9f03296",
+    "b1d8ab82d11d92fd639b56d639f8f46f739dd5fa",
+    "b3add478d4382b78ea20b1671390a858002feb6c",
+    "1dcf1de382a0bf95a3d8b0849546c88bac1292c9",
+    "5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318",
+    "61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9",
+    "de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7",
+    "5c685c5ffa94c4cd39496c7184c1d122e515ecef",
+    "d15b53a14cf20fdcaa98f731af5dda654452c010",
+    "67d4de6d7f95d89bcf5862995fb854ebaec02a34",
+    "24cb95ffb0e3433fd6e844c04e68009e504ca1c0",
+    "da05971b07cbb379d002cf7eaec6a2048211fefc",
+    "3cad216e3a7f0c19b4b394388bc9ffc446f13b14",
+    "4e3eb3d79888d76b54e28b350915b5dc3919c9de",
+    "f11560da189ab563a5c8e351941415430e9304ea",
+    "4bfc12adfe4842bf07b657f0369c4cb522955686",
+    "f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f",
+    "384ba4d75670befbedb45c4d3b497a93639c206d",
+    "7cceacaf11df8dc63f23d0fb58e9d4640fc88404",
+    "abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36",
+    "cec8348108dc76c47cf87c669d514be52c922144",
+    "795da37ded759e862457a82d9d92c4d39ce8ecee",
+    "d469d84265ab70095b01b40886cabdd433b6e664",
+    "f37380d23c9bb079bc702910833b2fd532c9abd0",
+    "c24946d46824bd528054bface3231d2ecb7e95e8",
+    "28934d48aed814f11e4c584da55c49fa7032b31b",
+    "67bf3eaea4f0718cb376a181a629e5f88fa1c9dd",
+    "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c",
+    "659feffdd12280201c8aacb8f7be94f9a883c824",
+    "1ed471194b02f2c6cb734a0cd6f6f107c673afae",
+    "e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada",
+    "51cf043c87253c9f58b539c9f7e44c8894223850",
+    "bea6fede6328fabafd7e68363161a7ea6605abd1",
+    "7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4",
+    "d7e6693c2606cb7e7335047d7bb96dec52db5665",
+    "8872d22b293e8f5d7d56ff92be966e6dc28ebdc6",
+    "22566d58af70ad3d72308bab63b8339906deb649",
+    "a0db6c84a8becc8ca05f9dbfa985edc348a824c7",
+    "81091b006dbb43fab04c8c638e9ac87c51b4096d",
+    "efa1eb78c5ccd840e9f329717109b5e892d72f8e",
+    "e449e28b4891fc423c54c85fbc5bb0b9efece67a",
+    "b543467b7ff3c6920539a88ee602d34098628be5",
+    "426222fc027602a5f21b9c0fe79cde6a4c7a011f",
+    "daada81ceb5fc0c291fbfdd4433cb8d9423577f2",
+    "cf83862ae95d98496b26915024c7e666d8ab1c8f",
+    "02f6b0147078396a58979125a4c947664e98293a",
+    "e6c1eec8be8a71951b830a4d69efc01c6531900c",
+    "25dd6161988d7e65f71d5065c99902402ee32746",
+    "1d9facdf6541de114b0f963be33505b7679c78cb",
+    "82d755ca94b102e9ca77283b9e2dc46d1b15fbe5",
+    "a6697981b0449a5087c1d546fc08b4f73e8f98c9",
+    "29589b5f87ed335a6c7e7ee6a5775f81f97ecb84",
+    "a5ed18a2b82fc91b81f40d717cb1f64c9dcb0540",
+    "4b986a99445e49ea5fbf5d149c4b63f6ed6c6780",
+    "7cf2726fdcfbc8610f9a71fb3ed639871f315340"
+  ],
+  "source": "smoke-b/fabric-1.21.1-vanilla/test-world",
+  "initialLevelSha256": "b3c3549679ecafdbeebec97311c71023a444a020623f39e2a06149ac125c66f3",
+  "scheduledTicks": 200,
+  "villages": [
+    0,
+    384
+  ],
+  "villagersPerVillage": 48,
+  "stableChecks": 3,
+  "messages": [
+    {
+      "ms": 39273,
+      "line": "[FPU] fabric-1.21.1 mode=ACTIVE stats=false reuse=true brain=true collisions=true shapes=true columns=true requirements=true pending=true"
+    },
+    {
+      "ms": 59408,
+      "line": "[FPU] shape anchors=1"
+    },
+    {
+      "ms": 59462,
+      "line": "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true"
+    },
+    {
+      "ms": 59491,
+      "line": "[FPU] pending anchors=3"
+    },
+    {
+      "ms": 59838,
+      "line": "[FPU] shape grid access installed"
+    },
+    {
+      "ms": 106138,
+      "line": "[12:52:13] [Render thread/INFO]: [STDOUT]: [FPU-TEST] hidden window and normal close request enabled"
+    },
+    {
+      "ms": 168118,
+      "line": "[12:53:15] [Server thread/INFO]: Starting integrated minecraft server version 1.21.1"
+    },
+    {
+      "ms": 172131,
+      "line": "[12:53:19] [Server thread/INFO]: [STDOUT]: [FPU] behavior order installed"
+    },
+    {
+      "ms": 172133,
+      "line": "[12:53:19] [Server thread/INFO]: [STDOUT]: [FPU] legacy job site lookup installed"
+    },
+    {
+      "ms": 172190,
+      "line": "[12:53:19] [Server thread/INFO]: [STDOUT]: [FPU] requirements anchors=1"
+    },
+    {
+      "ms": 172223,
+      "line": "[12:53:19] [Server thread/INFO]: [STDOUT]: [FPU] gate anchors=4"
+    },
+    {
+      "ms": 172427,
+      "line": "[12:53:19] [Server thread/INFO]: [STDOUT]: [FPU] competitor anchors=6"
+    },
+    {
+      "ms": 174800,
+      "line": "[12:53:22] [Server thread/INFO]: [STDOUT]: [FPU] collision anchors=7"
+    },
+    {
+      "ms": 178512,
+      "line": "[12:53:25] [Server thread/INFO]: FpuTest[local:E:6feb10a6] logged in with entity id 95 at (-1.5, 101.0, -6.5)"
+    },
+    {
+      "ms": 178576,
+      "line": "[12:53:26] [Server thread/INFO]: FpuTest joined the game"
+    },
+    {
+      "ms": 194216,
+      "line": "[12:53:41] [Server thread/INFO]: [Not Secure] [Server] FPU_CLIENT_JOINED"
+    },
+    {
+      "ms": 194327,
+      "line": "[12:53:41] [Render thread/INFO]: [System] [CHAT] [Server] FPU_CLIENT_JOINED"
+    },
+    {
+      "ms": 204271,
+      "line": "[12:53:51] [Server thread/INFO]: [Not Secure] [Server] FPU_START"
+    },
+    {
+      "ms": 204504,
+      "line": "[12:53:51] [Render thread/INFO]: [System] [CHAT] [Server] FPU_START"
+    },
+    {
+      "ms": 218707,
+      "line": "[12:54:06] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    },
+    {
+      "ms": 218716,
+      "line": "[12:54:06] [Server thread/INFO]: [Not Secure] [Server] FPU_CLIENT_DONE_200"
+    },
+    {
+      "ms": 219302,
+      "line": "[12:54:06] [Server thread/INFO]: Stopping server"
+    },
+    {
+      "ms": 219312,
+      "line": "[12:54:06] [Server thread/INFO]: Saving worlds"
+    }
+  ],
+  "ok": true,
+  "code": 0,
+  "signal": null
+}

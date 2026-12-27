@@ -14,6 +14,15 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 
 所有构建目标都可用 `jar-<加载器>-<游戏版本>` 选择。默认构建包含自动化测试和十个独立 JAR，目标文件在 `build/libs/`。首次构建需下载编译依赖，已校验的缓存可供离线重建。Gradle 不将 Minecraft、加载器、ASM、Mixin 或测试库打入模组。交付目录中的每个模组都只使用游戏和对应加载器自带的运行库。
 
+### 复核交付压缩包
+
+在 Git 工作区根目录使用 JDK 25。归档不含游戏文件、世界、运行目录、飞行记录或本机启动参数文件。校验程序逐个比对压缩包与 Git 跟踪的工作区文件，还会核对十个模组 JAR 和 `evidence/build/SHA256SUMS`。有缺失、额外文件、重复文件或内容差异就报错。
+
+```powershell
+./gradlew.bat distribution
+& "$env:JAVA25_HOME/bin/java.exe" tools/VerifyDistribution.java build/distributions/fastpathfindingupdates-0.6.0.zip
+```
+
 ### 版本适配
 
 共享源码以官方 26.1.2 专用服签名为编译接口，JDK 25 使用 `--release 17`，同一份核心代码可以在三个游戏 Java 版本运行。[Pack.java](../tools/pack/Pack.java) 只对模组类重写链接引用。它也生成 FML 入口标记、加载器元数据、选择器与当前版本的白名单。生成入口只含标准的 `@Mod` 和无参构造函数。
@@ -71,8 +80,10 @@ Windows x64，使用本地已安装的原版 1.21.1 客户端、游戏资源和 
 ```powershell
 node tools/client/prepare.mjs
 ./tools/client/window.ps1
-node tools/client/quickplay.mjs client06new
+node tools/client/quickplay.mjs client06new --uniform-priority
 ```
+
+可选的 `--uniform-priority` 仅为此次单机功能测试在客户端 JVM 内设置 `-XX:-UseThreadPriorities`，并将启动等待上限从 9 分钟提高至 30 分钟。高负载时低优先级的游戏数据转换初始化线程可能长期等不到 CPU。它不会改动系统设置或模组配置，专用服计时不使用此选项。
 
 测试仅在 `.servers/client06new` 新建实例，禁用联机，使用本地测试玩家和静音输出。专用测试工具隐藏 GLFW 窗口，在收到 `close.request` 后走正常退出流程。测试工具不进入模组 JAR。检查进服、96 名村民、200 刻结束标记、加载日志、诊断文件和正常存档退出。只分享 `result.json`，启动命令文件包含本机路径。
 

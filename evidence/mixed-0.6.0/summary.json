@@ -1,0 +1,404 @@
+{
+  "version": "26.4.1",
+  "seed": "12001384",
+  "runtime": "java 25.0.5.0.3 2026-10-25 LTS\r\nJava(TM) SE Runtime Environment (build 25.0.5.0.3+1-LTS-2)\r\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.5.0.3+1-LTS-2, mixed mode, sharing)",
+  "jar": "fastpathfindingupdates-fabric-26.4.1-0.6.0.jar",
+  "modSha256": "351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211",
+  "serverSha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96",
+  "difficulty": "normal",
+  "time": 18000,
+  "spawnMobs": false,
+  "arenas": [
+    {
+      "x": 0,
+      "mob": "cow",
+      "type": "net.minecraft.world.entity.animal.cow.Cow",
+      "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+    },
+    {
+      "x": 128,
+      "mob": "parrot",
+      "type": "net.minecraft.world.entity.animal.parrot.Parrot",
+      "navigation": "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation"
+    },
+    {
+      "x": 256,
+      "mob": "cod",
+      "type": "net.minecraft.world.entity.animal.fish.Cod",
+      "navigation": "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation"
+    }
+  ],
+  "population": "mixed",
+  "count": 32,
+  "cycles": 8,
+  "updatesPerPulse": 128,
+  "repeatedPerColumn": 128,
+  "scope": "Independent diagnostic worlds. Live AI and RNG. Areas count block coordinates. Species and navigation counters come from each actual predicate call. Repeated-column trials are reported separately.",
+  "results": [
+    {
+      "mode": "shadow",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.mode=shadow",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "cow",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 2848,
+          "checks": 98304,
+          "recomputes": 30,
+          "indexedHits": 30,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            65,
+            80,
+            95,
+            110,
+            125,
+            140,
+            155,
+            170
+          ]
+        },
+        {
+          "mob": "parrot",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 2704,
+          "checks": 98304,
+          "recomputes": 25,
+          "indexedHits": 25,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            70,
+            85,
+            100,
+            115,
+            130,
+            145,
+            160,
+            175
+          ]
+        },
+        {
+          "mob": "cod",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 15776,
+          "checks": 98304,
+          "recomputes": 132,
+          "indexedHits": 132,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165,
+            180
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "cow",
+          "type": "net.minecraft.world.entity.animal.cow.Cow",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 98304,
+          "planned": 2848,
+          "hits": 30,
+          "indexedHits": 30,
+          "observed": 3072
+        },
+        {
+          "mob": "parrot",
+          "type": "net.minecraft.world.entity.animal.parrot.Parrot",
+          "navigation": "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation",
+          "checks": 98304,
+          "planned": 2704,
+          "hits": 25,
+          "indexedHits": 25,
+          "observed": 3072
+        },
+        {
+          "mob": "cod",
+          "type": "net.minecraft.world.entity.animal.fish.Cod",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation",
+          "checks": 98304,
+          "planned": 15776,
+          "hits": 132,
+          "indexedHits": 132,
+          "observed": 3072
+        }
+      ],
+      "repeated": {
+        "updates": 384,
+        "columns": 381,
+        "checks": 36864,
+        "planned": 141,
+        "hits": 1,
+        "species": [
+          {
+            "mob": "cow",
+            "type": "net.minecraft.world.entity.animal.cow.Cow",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 12288,
+            "planned": 131,
+            "hits": 1,
+            "indexedHits": 1,
+            "observed": 384
+          },
+          {
+            "mob": "parrot",
+            "type": "net.minecraft.world.entity.animal.parrot.Parrot",
+            "navigation": "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation",
+            "checks": 12288,
+            "planned": 1,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 384
+          },
+          {
+            "mob": "cod",
+            "type": "net.minecraft.world.entity.animal.fish.Cod",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation",
+            "checks": 12288,
+            "planned": 9,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 384
+          }
+        ]
+      },
+      "messages": [
+        "[12:46:50] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=SHADOW stats=true reuse=true brain=false collisions=false shapes=false columns=true requirements=false pending=false",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[12:48:13] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[12:48:18] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[12:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cow_32",
+        "[12:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_parrot_32",
+        "[12:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cod_32",
+        "[12:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[12:48:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cow_32",
+        "[12:48:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_parrot_32",
+        "[12:48:37] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cod_32",
+        "[12:48:37] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    },
+    {
+      "mode": "active",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "cow",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 35293,
+          "checks": 35293,
+          "recomputes": 75,
+          "indexedHits": 59,
+          "reduced": 723,
+          "reasons": {
+            "first": 1,
+            "active": 723,
+            "churn": 3,
+            "bypass": 297
+          },
+          "ticks": [
+            65,
+            80,
+            95,
+            110,
+            125,
+            140,
+            155,
+            170
+          ]
+        },
+        {
+          "mob": "parrot",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 22364,
+          "checks": 22364,
+          "recomputes": 34,
+          "indexedHits": 20,
+          "reduced": 824,
+          "reasons": {
+            "active": 824,
+            "churn": 2,
+            "bypass": 198
+          },
+          "ticks": [
+            70,
+            85,
+            100,
+            115,
+            130,
+            145,
+            160,
+            175
+          ]
+        },
+        {
+          "mob": "cod",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 38135,
+          "checks": 38135,
+          "recomputes": 95,
+          "indexedHits": 73,
+          "reduced": 689,
+          "reasons": {
+            "active": 689,
+            "churn": 4,
+            "bypass": 331
+          },
+          "ticks": [
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165,
+            180
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "cow",
+          "type": "net.minecraft.world.entity.animal.cow.Cow",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 33149,
+          "planned": 33149,
+          "hits": 75,
+          "indexedHits": 59,
+          "observed": 1559
+        },
+        {
+          "mob": "parrot",
+          "type": "net.minecraft.world.entity.animal.parrot.Parrot",
+          "navigation": "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation",
+          "checks": 29916,
+          "planned": 29916,
+          "hits": 34,
+          "indexedHits": 20,
+          "observed": 1628
+        },
+        {
+          "mob": "cod",
+          "type": "net.minecraft.world.entity.animal.fish.Cod",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation",
+          "checks": 32727,
+          "planned": 32727,
+          "hits": 95,
+          "indexedHits": 73,
+          "observed": 1525
+        }
+      ],
+      "repeated": {
+        "updates": 384,
+        "columns": 381,
+        "checks": 134,
+        "planned": 134,
+        "hits": 0,
+        "species": [
+          {
+            "mob": "cow",
+            "type": "net.minecraft.world.entity.animal.cow.Cow",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 4,
+            "planned": 4,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 1
+          },
+          {
+            "mob": "parrot",
+            "type": "net.minecraft.world.entity.animal.parrot.Parrot",
+            "navigation": "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation",
+            "checks": 1,
+            "planned": 1,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 1
+          },
+          {
+            "mob": "cod",
+            "type": "net.minecraft.world.entity.animal.fish.Cod",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation",
+            "checks": 129,
+            "planned": 129,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 128
+          }
+        ]
+      },
+      "messages": [
+        "[12:48:48] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=ACTIVE stats=true reuse=true brain=true collisions=true shapes=true columns=true requirements=true pending=true",
+        "[FPU] shape anchors=1",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[FPU] pending anchors=3",
+        "[FPU] shape grid access installed",
+        "[12:49:36] [main/INFO]: [STDOUT]: [FPU] behavior order installed",
+        "[12:49:50] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[12:49:55] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[12:50:00] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cow_32",
+        "[12:50:00] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_parrot_32",
+        "[12:50:00] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cod_32",
+        "[12:50:00] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[12:50:01] [Server thread/INFO]: [STDOUT]: [FPU] collision anchors=7",
+        "[12:50:11] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cow_32",
+        "[12:50:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_parrot_32",
+        "[12:50:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cod_32",
+        "[12:50:12] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    }
+  ]
+}

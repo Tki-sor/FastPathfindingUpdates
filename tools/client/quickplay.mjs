@@ -15,8 +15,9 @@ import { scenes } from '../bench/scenes.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const run = process.argv[2];
-assert(process.argv.length === 3 && /^client06[a-z0-9_-]*$/.test(run),
-  'Usage: node tools/client/quickplay.mjs <new client06... directory name>');
+const uniformPriority=process.argv[3]==='--uniform-priority';
+assert(process.argv.length === (uniformPriority?4:3) && /^client06[a-z0-9_-]*$/.test(run),
+  'Usage: node tools/client/quickplay.mjs <new client06... directory name> [--uniform-priority]');
 const tests = join(root, '.servers');
 assert.equal(realpathSync(tests),tests);
 const dir = join(tests,run);
@@ -86,7 +87,8 @@ writeFileSync(join(dir,'options.txt'), [
 // No launcher session, multiplayer server, user profile, account files or
 // player data are supplied. OpenAL is silent even before options are loaded.
 const args = [
-  '-Xms512M','-Xmx2G','-XX:ActiveProcessorCount=4','-XX:TieredStopAtLevel=1','-javaagent:' + agent,
+  '-Xms512M','-Xmx2G','-XX:ActiveProcessorCount=4','-XX:TieredStopAtLevel=1',
+  ...(uniformPriority?['-XX:-UseThreadPriorities']:[]),'-javaagent:' + agent,
   '-Djava.io.tmpdir=' + tmp,'-Djava.library.path=' + natives,'-Djna.tmpdir=' + natives,
   '-Dorg.lwjgl.system.SharedLibraryExtractPath=' + natives,'-Dio.netty.native.workdir=' + natives,
   '-Dhttp.proxyHost=127.0.0.1','-Dhttp.proxyPort=9','-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=9',
@@ -100,6 +102,7 @@ const args = [
 const env = {...process.env,ALSOFT_DRIVERS:'null',TEMP:tmp,TMP:tmp};
 for (const key of ['JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH']) delete env[key];
 const evidence = {
+  jvmOptions:args.slice(0,args.findIndex(a=>a.startsWith('-javaagent:'))),
   version:manifest.version, loader:'0.20.1', mod:basename(jar), modSha256:hash(join(mods,basename(jar))),
   testAgentSha256:hash(agent), clientSha1:manifest.clientSha1, assetIndex:manifest.assetIndex,
   assetIndexSha1:manifest.assetIndexSha1, assetMetadata:manifest.assetMetadata,
@@ -128,7 +131,7 @@ const outcome = await new Promise(resolve => {
   const interrupt = () => close('Interrupted');
   process.once('SIGINT',interrupt);
   process.once('SIGTERM',interrupt);
-  timeout = setTimeout(() => close('Timed out waiting for the 200-tick world marker'),540_000);
+  timeout = setTimeout(() => close('Timed out waiting for the 200-tick world marker'),uniformPriority?1_800_000:540_000);
   function onLine(line) {
     appendFileSync(log,line+'\n');
     if (/\[FPU\]|\[FPU-TEST\]|FPU_(CLIENT_|START|FINISH|INVALID)|Starting integrated minecraft server|FpuTest.*(?:logged in|joined the game)|Stopping server|Saving worlds/i.test(line)) {

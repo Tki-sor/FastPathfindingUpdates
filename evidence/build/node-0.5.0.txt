@@ -1,0 +1,13 @@
+✔ combined reports require identical inputs, unique trials and alternating starts (308.9249ms)
+✔ pulse plans use the current project version or an explicit older release (198.149ms)
+✔ sprint reports validate the installed release and its expected hooks (689.8201ms)
+✔ generate complete functions for each supported target and scene (250.2684ms)
+✔ nearest rank, exact window, raw counters, no fake samples (8.962ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1548.9376

@@ -12,6 +12,7 @@ const fileHash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')
 const release=text('build.gradle').match(/^version\s*=\s*['"]([^'"]+)['"]/m)?.[1]
 assert(release,'Missing release version in build.gradle')
 const data = new Map()
+const attempts = []
 const audit = text('tools/loaders/links.csv').trim().split(/\r?\n/).slice(1).map(l=>l.split(','))
 const modes=['vanilla','control','default','together','shadow','active']
 function merge(input,allowed){
@@ -19,7 +20,21 @@ function merge(input,allowed){
   for(const item of JSON.parse(text(join(batch,'summary.json')))){
     if(!allowed.includes(item.mode))continue
     const key=item.target+'-'+item.mode
-    data.set(key,{...item,src:join(batch,key),batch:basename(batch)})
+    const src=join(batch,key)
+    if(!item.ok) {
+      // Keep the first failure when a later batch supplies a clean retry.
+      // Archive only bounded diagnostic fields, never a full crash report.
+      const log=join(src,'console.log')
+      const raw=fs.existsSync(log)?text(log):''
+      const watchdog=/[Ss]ingle server tick took ([0-9.]+) seconds/.exec(raw)
+      const jar='fastpathfindingupdates-'+item.target+'-'+release+'.jar'
+      const file=join(src,'mods',jar)
+      attempts.push({batch:basename(batch),target:item.target,mode:item.mode,
+        exit:/^exit \d+$/.test(item.error)?item.error:'incomplete',
+        consoleSha256:raw?fileHash(log):null,fpuSha256:fs.existsSync(file)?fileHash(file):null,
+        watchdogSeconds:watchdog?+watchdog[1]:null})
+    }
+    data.set(key,{...item,src,batch:basename(batch)})
   }
 }
 // Only these two cases have no dependency on the release being verified.
@@ -158,6 +173,12 @@ const root=resolve(output)
 fs.mkdirSync(root,{recursive:true})
 fs.writeFileSync(join(root,'summary.csv'),['target,control,shadowQueries,shadowHits,activeQueries,activeSize,activeChecks,reducedQueries,activeRecomputes,sha256,defaultMode,defaultLinks,defaultFiles,togetherMode,togetherLinks,togetherFiles,activeIndexReused,activePlanReused,shadowIndexReused,shadowPlanReused,activeRosterReused,activePathsReused,shadowRosterReused,shadowPathsReused,activeColumnPlans,shadowColumnPlans',...rows.map(row=>row.join(','))].join('\n')+'\n')
 fs.writeFileSync(join(root,'runs.json'),JSON.stringify(results,null,2)+'\n')
+for(const trial of attempts) {
+  const accepted=data.get(trial.target+'-'+trial.mode)
+  assert(accepted?.ok && accepted.batch!==trial.batch)
+  trial.passedOn=accepted.batch
+}
+fs.writeFileSync(join(root,'retried.json'),JSON.stringify(attempts,null,2)+'\n')
 for(const [path,content] of raw){
   const dir=join(root,path,'..')
   fs.mkdirSync(dir,{recursive:true})

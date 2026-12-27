@@ -1,0 +1,22 @@
+[
+  {
+    "batch": "smoke-matrix06f",
+    "target": "fabric-26.4.1",
+    "mode": "default",
+    "exit": "exit 1",
+    "consoleSha256": "be5cb26fe64e9c8c940d13a2019da25be3e41f074ed3f16be70eedfc26e50a23",
+    "fpuSha256": "351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211",
+    "watchdogSeconds": 60.02,
+    "passedOn": "smoke-matrix06fretry"
+  },
+  {
+    "batch": "smoke-matrix06f",
+    "target": "neoforge-26.4.1",
+    "mode": "default",
+    "exit": "exit 1",
+    "consoleSha256": "be84e8980fe2cea52097290e84badd68e1e8928d514de5d8f34a09616b605ea0",
+    "fpuSha256": "8d20c20ab6d2a705a7da47eaa32624948374fdcebb177dbe5d1aedb9022d6522",
+    "watchdogSeconds": 60.04,
+    "passedOn": "smoke-matrix06fretry"
+  }
+]

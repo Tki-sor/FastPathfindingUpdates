@@ -32,7 +32,7 @@
 - [逐目标汇总](../evidence/matrix-0.5.0/summary.csv)和[启动参数、加载日志与告警](../evidence/matrix-0.5.0/runs.json)包括本版 40 次实服运行和复用的 20 次无 FPU 对照。十个目标各做默认、带统计 active、shadow 和共装四轮。默认启动都有 `mode=ACTIVE stats=false`、`brain=true collisions=true` 以及快速入口，碰撞、工作地点竞争、行为组分别匹配 7、6、3 处。共装 Canary 或 Lithium 时均按预期让出导航循环。
 - 双村庄共 4,680 次影子查询和 2,055 次真实命中，未发现名单差异。独立的 active 诊断中，4,513 次缩小了候选集，精确检查从全扫需要的 449,280 次减至 177,260 次，实际重算 2,039 次。影子核对只覆盖导航筛选。功能短测可出现跟不上刻速的提示，不能用于推算整服性能。
 - 在 Windows 上，26.x NeoForge 功能短测记录了 Netty 尝试初始化 kqueue 时的 DebugFile 日志错误，一次 Fabric 26.4.1 运行出现公钥服务超时。相关世界均完成了建档、触发、人数检查和正常退出。测试未验证公网登录或其他操作系统。
-- [37 项 Java 测试](../evidence/build/tests-0.5.0.txt)和[5 项脚本测试](../evidence/build/node-0.5.0.txt)通过，含十万步回放和 1.x 记忆缓存失效用例。[十包链接审核](../tools/loaders/links.csv)检查真实类、映射及目标调用数量。[写点负向测试](../evidence/mutations/negatives.csv)验证 158 个缺失写入样本和 40 次重复安装均被拒绝。
+- [37 项 Java 测试](../evidence/build/tests-0.5.0.txt)和[5 项脚本测试](../evidence/build/node-0.5.0.txt)通过，含十万步回放和 1.x 记忆缓存失效用例。[十包链接审核](../evidence/build/0.5.0/links.csv)检查真实类、映射及目标调用数量。[写点负向测试](../evidence/build/0.5.0/negatives.csv)验证 158 个缺失写入样本和 40 次重复安装均被拒绝。
 
 ## 关闭统计的计时
 
@@ -102,4 +102,4 @@ Fabric 第一对中，FPU 组前 20 批平均 28.08 ms，后 20 批降至 13.38 
 
 详见[运行设置和摘要](../evidence/ports-0.5.0/config.json)、[逐次命令和原始计时](../evidence/ports-0.5.0/runs.ndjson)、[配对结果](../evidence/ports-0.5.0/comparison.json)、[1.21.1 同时运行的对照](../evidence/paired-0.5.0/comparison.json)和[延长预热原始计时](../evidence/pulse-long-0.5.0/runs.ndjson)。单轮数据受机器负载、JIT 和 AI 随机状态影响，不能证明稳定提速，空加载器与直接启动的官方原版也需分开看。
 
-[0.4.0 的五对原版实测](results-0.4.0.md)保留为历史结果。不同版本、加载器、主机负载和存档的结果不可互换。另见[构建及内置服验证](build.md)、[性能测试脚本](bench.md)和[十包 SHA-256](../evidence/build/SHA256SUMS)。
+[0.4.0 的五对原版实测](results-0.4.0.md)保留为历史结果。不同版本、加载器、主机负载和存档的结果不可互换。另见[构建及内置服验证](build.md)、[性能测试脚本](bench.md)和[十包 SHA-256](../evidence/build/0.5.0/SHA256SUMS)。

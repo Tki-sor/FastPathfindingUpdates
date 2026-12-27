@@ -1,0 +1,143 @@
+> Task :auditLoaders
+Checking forge-1.20.1
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+forge-1.20.1,663fe5d6f0053d516902761ee06df31f108104edd2b86d03c57dc7f9357c54b2,forge-1.20.1-47.4.10-server.jar,44,9,30,79,5,m_5705_,1,1,5,2,1,3,2,5,5,10
+Checking fabric-1.20.1
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+fabric-1.20.1,ee3cfd02d3f776a6f99f4c725eaca0376f6fe52c31e27794e250fff867237f89,server-intermediary.jar,44,9,30,79,5,method_3748,1,1,5,2,1,3,2,5,5,10
+Checking neoforge-1.21.1
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-1.21.1,ab3e993a52e6cda5284dd69635d06d3aa73a5660c96821b7ec771f36b7fb1fc8,neoforge-21.1.268-server.jar,44,9,30,82,5,tickServer,1,1,5,2,1,3,2,5,6,10
+Checking fabric-1.21.1
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+fabric-1.21.1,b695358a18e19f6c903ed2c89b5f5a15a402938be0f355afbcae627536538da5,server-intermediary.jar,44,9,30,82,5,method_3748,1,1,5,2,1,3,2,5,6,10
+Checking neoforge-26.1.2
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.1.2,071647ed608d2243e156f9690119ab98bfae78a167bbcaaff4b3cb2d69bfdb54,minecraft-server-patched-26.1.2.130.jar,45,9,30,89,6,tickServer,1,2,5,2,1,3,2,5,6,12
+Checking fabric-26.1.2
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.1.2,488878d7d5411600b344ce1930a7723d88d44290a5e74a3d0914a37ec3edbfa5,server-26.1.2.jar,45,9,30,89,6,tickServer,1,2,5,2,1,3,2,5,6,12
+Checking neoforge-26.4.1
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.4.1,8d20c20ab6d2a705a7da47eaa32624948374fdcebb177dbe5d1aedb9022d6522,minecraft-server-patched-26.4.1.0-beta.jar,45,9,30,91,6,tickServer,1,2,5,2,1,3,2,5,6,12
+Checking fabric-26.4.1
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.4.1,351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211,server-26.4.1.jar,45,9,30,91,6,tickServer,1,2,5,2,1,3,2,5,6,12
+Checking neoforge-26.4
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.4,b56ba679a3ffb0d02964822581641f7a0d9661aa9fe539c620f12fc49d47bcfd,minecraft-server-patched-26.4.0.34-beta.jar,45,9,30,91,6,tickServer,1,2,5,2,1,3,2,5,6,12
+Checking fabric-26.4
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.4,2bf8576521f8eef2649aa73789918fb6911ad1bb0925907df58ed12c419a3ce7,server-26.4.jar,45,9,30,91,6,tickServer,1,2,5,2,1,3,2,5,6,12
+
+> Task :prepareAudit UP-TO-DATE
+
+> Task :verifyGateAudit
+PASS forge-1.20.1
+PASS fabric-1.20.1
+PASS neoforge-1.21.1
+PASS fabric-1.21.1
+PASS neoforge-26.1.2
+PASS fabric-26.1.2
+PASS neoforge-26.4.1
+PASS fabric-26.4.1
+PASS neoforge-26.4
+PASS fabric-26.4
+
+> Task :verifyMutationNegative
+forge-1.20.1 rejected 15 missing writes and 4 repeated installs
+fabric-1.20.1 rejected 15 missing writes and 4 repeated installs
+neoforge-1.21.1 rejected 16 missing writes and 4 repeated installs
+fabric-1.21.1 rejected 16 missing writes and 4 repeated installs
+neoforge-26.1.2 rejected 16 missing writes and 4 repeated installs
+fabric-26.1.2 rejected 16 missing writes and 4 repeated installs
+neoforge-26.4.1 rejected 16 missing writes and 4 repeated installs
+fabric-26.4.1 rejected 16 missing writes and 4 repeated installs
+neoforge-26.4 rejected 16 missing writes and 4 repeated installs
+fabric-26.4 rejected 16 missing writes and 4 repeated installs
+
+> Task :verifyPendingCheck
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+forge-1.20.1,663fe5d6f0053d516902761ee06df31f108104edd2b86d03c57dc7f9357c54b2,2,2,2,6,12,6
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+fabric-1.20.1,ee3cfd02d3f776a6f99f4c725eaca0376f6fe52c31e27794e250fff867237f89,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-1.21.1,ab3e993a52e6cda5284dd69635d06d3aa73a5660c96821b7ec771f36b7fb1fc8,2,2,2,6,12,6
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false
+fabric-1.21.1,b695358a18e19f6c903ed2c89b5f5a15a402938be0f355afbcae627536538da5,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.1.2,071647ed608d2243e156f9690119ab98bfae78a167bbcaaff4b3cb2d69bfdb54,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.1.2,488878d7d5411600b344ce1930a7723d88d44290a5e74a3d0914a37ec3edbfa5,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.4.1,8d20c20ab6d2a705a7da47eaa32624948374fdcebb177dbe5d1aedb9022d6522,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.4.1,351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+neoforge-26.4,b56ba679a3ffb0d02964822581641f7a0d9661aa9fe539c620f12fc49d47bcfd,2,2,2,6,12,6
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false
+fabric-26.4,2bf8576521f8eef2649aa73789918fb6911ad1bb0925907df58ed12c419a3ce7,2,2,2,6,12,6
+
+> Task :verifyShapeAudit
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+forge-1.20.1,663fe5d6f0053d516902761ee06df31f108104edd2b86d03c57dc7f9357c54b2,gridAndAccessor,8192,3820,3686,686,8192
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+fabric-1.20.1,ee3cfd02d3f776a6f99f4c725eaca0376f6fe52c31e27794e250fff867237f89,gridAndAccessor,8192,3820,3686,686,8192
+neoforge-1.21.1,ab3e993a52e6cda5284dd69635d06d3aa73a5660c96821b7ec771f36b7fb1fc8,gridAndAccessor,8192,3820,3686,686,8192
+fabric-1.21.1,b695358a18e19f6c903ed2c89b5f5a15a402938be0f355afbcae627536538da5,gridAndAccessor,8192,3820,3686,686,8192
+neoforge-26.1.2,071647ed608d2243e156f9690119ab98bfae78a167bbcaaff4b3cb2d69bfdb54,gridAndAccessor,8192,3820,3686,686,8192
+fabric-26.1.2,488878d7d5411600b344ce1930a7723d88d44290a5e74a3d0914a37ec3edbfa5,gridOnly,8192,3820,3686,686,0
+neoforge-26.4.1,8d20c20ab6d2a705a7da47eaa32624948374fdcebb177dbe5d1aedb9022d6522,gridAndAccessor,8192,3820,3686,686,8192
+fabric-26.4.1,351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211,gridOnly,8192,3820,3686,686,0
+neoforge-26.4,b56ba679a3ffb0d02964822581641f7a0d9661aa9fe539c620f12fc49d47bcfd,gridAndAccessor,8192,3820,3686,686,8192
+fabric-26.4,2bf8576521f8eef2649aa73789918fb6911ad1bb0925907df58ed12c419a3ce7,gridOnly,8192,3820,3686,686,0
+
+> Task :auditPorts
+
+BUILD SUCCESSFUL in 4m 38s
+35 actionable tasks: 28 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

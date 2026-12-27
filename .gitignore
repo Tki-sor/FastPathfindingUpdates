@@ -1,7 +1,7 @@
 .gradle/
 .cache/
 .servers/
-build/
+/build/
 out/
 *.log
 .idea/

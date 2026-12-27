@@ -1,0 +1,78 @@
+> Task :prepareCompile
+> Task :unpackApi
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar SKIPPED
+> Task :compilePackJava
+> Task :processPackResources NO-SOURCE
+> Task :packClasses
+> Task :link-fabric-1.20.1
+> Task :jar-fabric-1.20.1
+> Task :link-fabric-1.21.1
+> Task :jar-fabric-1.21.1
+> Task :link-fabric-26.1.2
+> Task :jar-fabric-26.1.2
+> Task :link-fabric-26.4
+> Task :jar-fabric-26.4
+> Task :link-fabric-26.4.1
+> Task :jar-fabric-26.4.1
+> Task :link-forge-1.20.1
+> Task :jar-forge-1.20.1
+> Task :link-neoforge-1.21.1
+> Task :jar-neoforge-1.21.1
+> Task :link-neoforge-26.1.2
+> Task :jar-neoforge-26.1.2
+> Task :link-neoforge-26.4
+> Task :jar-neoforge-26.4
+> Task :link-neoforge-26.4.1
+> Task :jar-neoforge-26.4.1
+> Task :assemble
+> Task :prepareTest
+> Task :compileTestJava
+> Task :processTestResources
+> Task :testClasses
+
+> Task :test
+
+BurstVerificationTest > rosterReusesOnlyTheSameSourceAndResetsPresentSlots PASSED
+
+BurstVerificationTest > equalSizeReplacementSameTickInvalidatesAllWorlds PASSED
+
+BurstVerificationTest > keysRespectNegativeCellEdgesAndBothAxes PASSED
+
+BurstVerificationTest > geometryPathAndMembershipWritesInvalidateOnlyDependentLayers PASSED
+
+BurstVerificationTest > evictionAndReentryCannotChangeAnOuterIterator PASSED
+
+BurstVerificationTest > interleavedWorldsCannotPublishAnExpiredScanOrReviveAnEmptyPlan PASSED
+
+RuntimeVerificationTest > failedDiagnosticWritesDoNotInterruptTheGame PASSED
+
+RuntimeVerificationTest > disablingModOverridesModeAndStatistics PASSED
+
+RuntimeVerificationTest > installedWithoutFlagsFiltersWithoutLogging PASSED
+
+VerificationTest > replayThreeGrids STANDARD_OUT
+    java=25.0.5.0.3+1-LTS-2 seed=1179669809 steps=100000
+    fixed vectors, shared references, order, rollover, nesting, safety gates: PASS
+    ordered projection, negative cells, extremes, reset, density gate: PASS
+    grid=16 updates=104729 originalChecks=6429957 scanChecks=1406135 incrementalChecks=1560072 projectionChecks=1428796 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+    grid=32 updates=104729 originalChecks=6429957 scanChecks=795490 incrementalChecks=975354 projectionChecks=806630 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+    grid=64 updates=104729 originalChecks=6429957 scanChecks=756451 incrementalChecks=937921 projectionChecks=756906 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+
+VerificationTest > replayThreeGrids PASSED
+
+VerificationTest > captureAndReplay STANDARD_OUT
+    member=1 hit=true recorded=-1 replayed=-1
+    member=1 hit=true recorded=-1 replayed=-1
+    member=2 hit=true recorded=0 replayed=1
+
+VerificationTest > captureAndReplay PASSED
+
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 19s
+29 actionable tasks: 29 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

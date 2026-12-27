@@ -1,0 +1,11 @@
+target,sha256,server,gameTypes,gameFields,gameMethods,mobs,shadows,tick,head,returns,queryHooks,brokenAnchorsRejected,fastQueryHooks,entityWrites,callbackWrites,navigationWrites,pathWrites
+forge-1.20.1,fdeca6da3778478b155bfd6237e3752e8b51071c81631c8a61a2112a56d52d2e,forge-1.20.1-47.4.10-server.jar,21,3,16,79,2,m_5705_,1,1,5,2,1,3,2,5,5
+fabric-1.20.1,61ae3199a7752328a304eafe94e44d59520681816f2676a93a0d0f5e74d12b27,server-intermediary.jar,21,3,16,79,2,method_3748,1,1,5,2,1,3,2,5,5
+neoforge-1.21.1,f88cf3793342ce6f4c2998048b5e6d4c5c9d21a10d6fcffb7cc40aaa7e9d647b,neoforge-21.1.268-server.jar,21,3,16,82,2,tickServer,1,1,5,2,1,3,2,5,6
+fabric-1.21.1,4d737920fec0fd971cb1dc6d9018051d0785cbf32bd610b771e417c3d17f7447,server-intermediary.jar,21,3,16,82,2,method_3748,1,1,5,2,1,3,2,5,6
+neoforge-26.1.2,f57a228358b279932149f0bf92c50f179aafb0416d78154ef0e02b9d08058ab1,minecraft-server-patched-26.1.2.130.jar,21,3,16,89,2,tickServer,1,2,5,2,1,3,2,5,6
+fabric-26.1.2,22e22ce6de0d677c2e88f6b7419fdfcd9d7aacff0d7d2c48eae11d901532a20e,server-26.1.2.jar,21,3,16,89,2,tickServer,1,2,5,2,1,3,2,5,6
+neoforge-26.4.1,ca063ee2722108c914bbca0996365e32b33c490fa3dde66be9d3261a8ad29996,minecraft-server-patched-26.4.1.0-beta.jar,21,3,16,91,2,tickServer,1,2,5,2,1,3,2,5,6
+fabric-26.4.1,b5a5cdd69c41d650634b694b1bca41813bd66626e97a0debbaefe922464650dd,server-26.4.1.jar,21,3,16,91,2,tickServer,1,2,5,2,1,3,2,5,6
+neoforge-26.4,47609d719dbe730e318786669bfb1a4fca00c6091f818382823a23a2d4f19280,minecraft-server-patched-26.4.0.34-beta.jar,21,3,16,91,2,tickServer,1,2,5,2,1,3,2,5,6
+fabric-26.4,d8747474b408073047d3cd486b77c3fe6c39259f5b2c17160428ac13c582c3cd,server-26.4.jar,21,3,16,91,2,tickServer,1,2,5,2,1,3,2,5,6

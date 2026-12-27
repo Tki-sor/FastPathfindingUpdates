@@ -1,0 +1,130 @@
+> Task :prepareCompile UP-TO-DATE
+> Task :unpackApi UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jar SKIPPED
+> Task :compilePackJava UP-TO-DATE
+> Task :processPackResources NO-SOURCE
+> Task :packClasses UP-TO-DATE
+> Task :link-fabric-1.20.1 UP-TO-DATE
+> Task :jar-fabric-1.20.1 UP-TO-DATE
+> Task :link-fabric-1.21.1 UP-TO-DATE
+> Task :jar-fabric-1.21.1 UP-TO-DATE
+> Task :link-fabric-26.1.2 UP-TO-DATE
+> Task :jar-fabric-26.1.2 UP-TO-DATE
+> Task :link-fabric-26.4 UP-TO-DATE
+> Task :jar-fabric-26.4 UP-TO-DATE
+> Task :link-fabric-26.4.1 UP-TO-DATE
+> Task :jar-fabric-26.4.1 UP-TO-DATE
+> Task :link-forge-1.20.1 UP-TO-DATE
+> Task :jar-forge-1.20.1 UP-TO-DATE
+> Task :link-neoforge-1.21.1 UP-TO-DATE
+> Task :jar-neoforge-1.21.1 UP-TO-DATE
+> Task :link-neoforge-26.1.2 UP-TO-DATE
+> Task :jar-neoforge-26.1.2 UP-TO-DATE
+> Task :link-neoforge-26.4 UP-TO-DATE
+> Task :jar-neoforge-26.4 UP-TO-DATE
+> Task :link-neoforge-26.4.1 UP-TO-DATE
+> Task :jar-neoforge-26.4.1 UP-TO-DATE
+> Task :assemble UP-TO-DATE
+> Task :prepareTest UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses
+
+> Task :test
+
+BrainVerificationTest > readActivityOncePerGroupAndStatusBeforeEveryAttempt PASSED
+
+BrainVerificationTest > registrationAndClearInvalidateWithoutChangingExistingSnapshots PASSED
+
+BrainVerificationTest > missingJobSiteIsRecheckedAndSlotContentsStayLivePerBrain PASSED
+
+BrainVerificationTest > mixedRegistrationsAndLiveStatusesMatchVanilla PASSED
+
+BurstVerificationTest > rosterReusesOnlyTheSameSourceAndResetsPresentSlots PASSED
+
+BurstVerificationTest > sparsePlansAreReservedForChurnUnlessAllPathsAreNull PASSED
+
+BurstVerificationTest > equalSizeReplacementSameTickInvalidatesAllWorlds PASSED
+
+BurstVerificationTest > keysRespectNegativeCellEdgesAndBothAxes PASSED
+
+BurstVerificationTest > geometryPathAndMembershipWritesInvalidateOnlyDependentLayers PASSED
+
+BurstVerificationTest > onlyGeometryChangesCanPreserveTheNonNullPathSnapshot PASSED
+
+BurstVerificationTest > evictionAndReentryCannotChangeAnOuterIterator PASSED
+
+BurstVerificationTest > replayPreservesFinishedAndDistantNonNullPaths STANDARD_OUT
+    member=0 hit=true recorded=-1 replayed=-1
+
+BurstVerificationTest > replayPreservesFinishedAndDistantNonNullPaths PASSED
+
+BurstVerificationTest > sparseSnapshotRetainsMemberIdentityAndOrderAcrossNestedRefreshes PASSED
+
+BurstVerificationTest > interleavedWorldsCannotPublishAnExpiredScanOrReviveAnEmptyPlan PASSED
+
+LegacyMemoryVerificationTest > escapedMapCanChangeAgainAfterAnyWrite PASSED
+
+LegacyMemoryVerificationTest > unregisteredThenLiveValue PASSED
+
+LegacyMemoryVerificationTest > writeEraseAndClearAreImmediatelyVisible PASSED
+
+RuntimeVerificationTest > failedDiagnosticWritesDoNotInterruptTheGame PASSED
+
+RuntimeVerificationTest > disablingModOverridesModeAndStatistics PASSED
+
+RuntimeVerificationTest > extendedFeaturesCanBeDisabledIndependently PASSED
+
+RuntimeVerificationTest > installedWithoutFlagsFiltersWithoutLogging PASSED
+
+VerificationTest > replayThreeGrids STANDARD_OUT
+    java=25.0.5.0.3+1-LTS-2 seed=1179669809 steps=100000
+    fixed vectors, shared references, order, rollover, nesting, safety gates: PASS
+    ordered projection, negative cells, extremes, reset, density gate: PASS
+    grid=16 updates=104729 originalChecks=6429957 scanChecks=1406135 incrementalChecks=1560072 projectionChecks=1428796 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+    grid=32 updates=104729 originalChecks=6429957 scanChecks=795490 incrementalChecks=975354 projectionChecks=806630 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+    grid=64 updates=104729 originalChecks=6429957 scanChecks=756451 incrementalChecks=937921 projectionChecks=756906 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+
+VerificationTest > replayThreeGrids PASSED
+
+VerificationTest > captureAndReplay STANDARD_OUT
+    member=1 hit=true recorded=-1 replayed=-1
+    member=1 hit=true recorded=-1 replayed=-1
+    member=2 hit=true recorded=0 replayed=1
+
+VerificationTest > captureAndReplay PASSED
+
+CollisionVerificationTest > transformedIteratorPreservesChunkCallsAcrossSectionEdges PASSED
+
+CollisionVerificationTest > legacyMappingsKeepHelperMethodsNamedAndGameTypesMapped PASSED
+
+CollisionVerificationTest > matchesEveryCoordinateAndBoundaryInTraversalOrder PASSED
+
+CollisionVerificationTest > changedCursorOrShapeCallRejectsBeforeEditing PASSED
+
+CollisionVerificationTest > transformVerifiesAndRetainsEveryOtherCall PASSED
+
+CollisionVerificationTest > lazyShapeIsLocalAndUsesTheOriginalShapeBuilder PASSED
+
+CompetitorVerificationTest > intermediaryCallbackKeepsBothOwnerReadsAndRejectsDuplicateSources PASSED
+
+CompetitorVerificationTest > scanRejectsDriftAndDuplicateInstallation PASSED
+
+CompetitorVerificationTest > matchesEveryPredicateAndSideEffect PASSED
+
+GateHooksVerificationTest > patchKeepsAllLambdaFactoriesAndUnrelatedStreams PASSED
+
+GateHooksVerificationTest > shuffledOrderLiveStatusAndShortCircuitAgreeWithStreams PASSED
+
+GateHooksVerificationTest > intermediaryCallbacksCanBeRenamedAndReordered PASSED
+
+GateHooksVerificationTest > lateMismatchLeavesBothMethodsUnmodified PASSED
+
+GateHooksVerificationTest > exceptionsStopTraversalAndPropagateUnchanged PASSED
+
+> Task :check
+> Task :build
+

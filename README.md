@@ -6,7 +6,7 @@ Minecraft Java 逻辑服务端的寻路更新优化模组。碰撞形状变化�
 
 ## 涵盖哪些生物
 
-村民、动物和怪物都可能受益。26.4.1 Fabric 已实测僵尸、骷髅、苦力怕、蜘蛛、洞穴蜘蛛、蜜蜂、牛、鹦鹉、鳕鱼和村民。先看生物是否在当前服务端世界的 `navigatingMobs` 集合内，再检查导航类型、路径和容器是否安全。玩家、掉落物等不属于该集合。只装本模组时，普通矿车上的乘客也能接受筛选。其他骑乘、自定义导航或无法确定安全的组合会保留原循环。详见[按版本审核的名单](docs/vanilla.md)和[十种生物的实测](docs/results.md)。
+村民、动物和怪物都可能受益。26.4.1 Fabric 已实测僵尸、骷髅、苦力怕、蜘蛛、洞穴蜘蛛、蜜蜂、牛、鹦鹉、鳕鱼和村民。先看生物是否在当前服务端世界的 `navigatingMobs` 集合内，再检查导航类型、路径和容器是否安全。玩家、掉落物等不属于该集合。只装本模组时，普通矿车上的乘客也能接受筛选。其他骑乘、自定义导航或无法确定安全的组合会保留原循环。详见[按版本审核的名单](docs/vanilla.md)和[含蜘蛛和蜜蜂的换乘实测](evidence/specialized-0.6.0/summary.json)。
 
 ## 构建与安装
 
@@ -14,13 +14,13 @@ Minecraft Java 逻辑服务端的寻路更新优化模组。碰撞形状变化�
 
 | 游戏 | 游戏 Java | Forge 或 NeoForge | Fabric |
 | --- | ---: | --- | --- |
-| 1.20.1 | 17 | [Forge 47.4.10](build/libs/fastpathfindingupdates-forge-1.20.1-0.6.0.jar) | [Fabric](build/libs/fastpathfindingupdates-fabric-1.20.1-0.6.0.jar) |
-| 1.21.1 | 21 | [NeoForge 21.1.268](build/libs/fastpathfindingupdates-neoforge-1.21.1-0.6.0.jar) | [Fabric](build/libs/fastpathfindingupdates-fabric-1.21.1-0.6.0.jar) |
-| 26.1.2 | 25 | [NeoForge 26.1.2.130](build/libs/fastpathfindingupdates-neoforge-26.1.2-0.6.0.jar) | [Fabric](build/libs/fastpathfindingupdates-fabric-26.1.2-0.6.0.jar) |
-| 26.4.1 | 25 | [NeoForge 26.4.1.0-beta](build/libs/fastpathfindingupdates-neoforge-26.4.1-0.6.0.jar) | [Fabric](build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar) |
-| 26.4 | 25 | [NeoForge 26.4.0.34-beta](build/libs/fastpathfindingupdates-neoforge-26.4-0.6.0.jar) | [Fabric](build/libs/fastpathfindingupdates-fabric-26.4-0.6.0.jar) |
+| 1.20.1 | 17 | Forge 47.4.10<br>`fastpathfindingupdates-forge-1.20.1-0.6.0.jar` | `fastpathfindingupdates-fabric-1.20.1-0.6.0.jar` |
+| 1.21.1 | 21 | NeoForge 21.1.268<br>`fastpathfindingupdates-neoforge-1.21.1-0.6.0.jar` | `fastpathfindingupdates-fabric-1.21.1-0.6.0.jar` |
+| 26.1.2 | 25 | NeoForge 26.1.2.130<br>`fastpathfindingupdates-neoforge-26.1.2-0.6.0.jar` | `fastpathfindingupdates-fabric-26.1.2-0.6.0.jar` |
+| 26.4.1 | 25 | NeoForge 26.4.1.0-beta<br>`fastpathfindingupdates-neoforge-26.4.1-0.6.0.jar` | `fastpathfindingupdates-fabric-26.4.1-0.6.0.jar` |
+| 26.4 | 25 | NeoForge 26.4.0.34-beta<br>`fastpathfindingupdates-neoforge-26.4-0.6.0.jar` | `fastpathfindingupdates-fabric-26.4-0.6.0.jar` |
 
-构建文件在 `build/libs/`，每包只声明一个游戏版本。26.4.1 和 26.4 分包，请按完整版本号选择。每包 SHA-256 和链接审计见 [links.csv](tools/loaders/links.csv)。`./gradlew.bat distribution` 将源码、证据和十个模组包归档到 `build/distributions/`。
+构建文件在 `build/libs/`，每包只声明一个游戏版本。26.4.1 和 26.4 分包，请按完整版本号选择。可按[校验值](evidence/build/0.6.0/SHA256SUMS)确认文件。运行时链接审计见 [links.csv](tools/loaders/links.csv)。`./gradlew.bat distribution` 将源码、证据和十个模组包归档到 `build/distributions/`。
 
 ## 配置
 
@@ -47,14 +47,14 @@ Minecraft Java 逻辑服务端的寻路更新优化模组。碰撞形状变化�
 
 0.6.0 在方块更新时进一步筛选同列候选，延迟分配重算名单，减少规则碰撞形状比较的中间对象。行为启动保留洗牌后的原序和短路规则。每个保留的候选仍执行游戏原判定。成员移除时会释放相关索引引用。
 
-**关闭统计后的实测**　[0.6.0 报告](docs/results.md)分别列出官方原版、空加载器对照和补充诊断。请结合游戏版本、加载器、场景和每轮原始数据判断收益。历史数据见 [0.5.0](docs/results-0.5.0.md) 和 [0.4.0](docs/results-0.4.0.md)。
+**验证进度**　十个目标的默认启动、共存和影子校验均通过。4,680 次影子核对没有发现漏判或乱序。启用版将精确判定从 449,280 次降至 161,459 次。关闭统计后的整服实测仍在进行。历史数据见 [0.5.0](docs/results-0.5.0.md) 和 [0.4.0](docs/results-0.4.0.md)。
 
 启动时识别 Lithium、Canary、Radium、PWT 和 Vanadium 并让出导航挂钩。没有与这些模组叠加加速的实测依据。第三方对原版类体的未识别改写和异步写入不在安全证明范围内。详见[原版审核](docs/vanilla.md)、[索引原理](docs/index.md)与[兼容说明](docs/loaders.md)。
 
 ## 验证
 
 - [构建、映射和实服验证步骤](docs/build.md) · [实服矩阵](evidence/matrix-0.6.0/summary.csv) · [运行记录和启动参数](evidence/matrix-0.6.0/runs.json)
-- [无统计性能对照和功能测试](docs/bench.md) · [短测和原始数据](evidence/bench/README.md) · [验证结论与限制](docs/results.md)
+- [无统计性能对照和功能测试](docs/bench.md) · [短测和原始数据](evidence/bench/README.md) · [测试重试记录](evidence/matrix-0.6.0/retried.json)
 - [10 万事件差分回放](docs/index.md) · [Java 17](evidence/build/0.6.0/java17.txt) · [Java 21](evidence/build/0.6.0/java21.txt) · [Java 25](evidence/build/0.6.0/java25.txt)
 
 影子模式在首次差异时停止该世界的索引并写入 `logs/fpu-mismatch-*.csv`。运行 `./gradlew.bat replaySnapshot '-Psnapshot=日志文件路径'` 重放候选计划。仓库中的 `src/test/resources/geometry.csv` 是测试夹具，未发生真实差异。

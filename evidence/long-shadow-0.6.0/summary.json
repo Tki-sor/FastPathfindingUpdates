@@ -1,0 +1,229 @@
+{
+  "method": "Functional validation only. Vanilla predicates run once on the original ordered set. Planned candidates are checked against live hits on each update. Counts for warmup and other ticks are separate.",
+  "ticks": 6000,
+  "results": [
+    {
+      "scene": "split",
+      "pair": 1,
+      "queries": {
+        "count": 28800,
+        "busyTicks": 1200,
+        "reduced": 28800,
+        "reasons": {
+          "shadow": 28800
+        },
+        "sums": {
+          "size": 2764800,
+          "candidates": 125916,
+          "checks": 2764800,
+          "recomputes": 0,
+          "maintenanceNanos": 33439600,
+          "lookupNanos": 31461200,
+          "sortNanos": 0,
+          "checkNanos": 292354100,
+          "recomputeNanos": 3612500,
+          "rosterReused": 1200,
+          "pathsReused": 54,
+          "indexReused": 27600,
+          "planReused": 19266,
+          "columnPlan": 7134
+        },
+        "outside": {
+          "queries": 5712,
+          "recomputes": 398
+        },
+        "mean": {
+          "size": 96,
+          "candidates": 4.372083333333333,
+          "checks": 96,
+          "recomputes": 0,
+          "maintenanceNanos": 1161.0972222222222,
+          "lookupNanos": 1092.4027777777778,
+          "sortNanos": 0,
+          "checkNanos": 10151.184027777777,
+          "recomputeNanos": 125.43402777777777,
+          "rosterReused": 0.041666666666666664,
+          "pathsReused": 0.001875,
+          "indexReused": 0.9583333333333334,
+          "planReused": 0.6689583333333333,
+          "columnPlan": 0.24770833333333334
+        }
+      }
+    },
+    {
+      "scene": "array",
+      "pair": 1,
+      "queries": {
+        "count": 1536000,
+        "busyTicks": 3000,
+        "reduced": 1536000,
+        "reasons": {
+          "shadow": 1536000
+        },
+        "sums": {
+          "size": 442368000,
+          "candidates": 7232082,
+          "checks": 442368000,
+          "recomputes": 678,
+          "maintenanceNanos": 291003100,
+          "lookupNanos": 327324200,
+          "sortNanos": 0,
+          "checkNanos": 36033653400,
+          "recomputeNanos": 363476900,
+          "rosterReused": 3213,
+          "pathsReused": 102,
+          "indexReused": 1532787,
+          "planReused": 1301321,
+          "columnPlan": 222201
+        },
+        "outside": {
+          "queries": 306176,
+          "recomputes": 1025
+        },
+        "mean": {
+          "size": 288,
+          "candidates": 4.70838671875,
+          "checks": 288,
+          "recomputes": 0.00044140625,
+          "maintenanceNanos": 189.45514322916668,
+          "lookupNanos": 213.10169270833333,
+          "sortNanos": 0,
+          "checkNanos": 23459.409765625,
+          "recomputeNanos": 236.63860677083332,
+          "rosterReused": 0.002091796875,
+          "pathsReused": 0.00006640625,
+          "indexReused": 0.997908203125,
+          "planReused": 0.8472141927083333,
+          "columnPlan": 0.144662109375
+        }
+      }
+    },
+    {
+      "scene": "dense",
+      "pair": 1,
+      "queries": {
+        "count": 192000,
+        "busyTicks": 3000,
+        "reduced": 192000,
+        "reasons": {
+          "shadow": 192000
+        },
+        "sums": {
+          "size": 18432000,
+          "candidates": 1804781,
+          "checks": 18432000,
+          "recomputes": 195,
+          "maintenanceNanos": 58826400,
+          "lookupNanos": 63970700,
+          "sortNanos": 0,
+          "checkNanos": 1329222400,
+          "recomputeNanos": 35948400,
+          "rosterReused": 3068,
+          "pathsReused": 592,
+          "indexReused": 188932,
+          "planReused": 137992,
+          "columnPlan": 47931
+        },
+        "outside": {
+          "queries": 38272,
+          "recomputes": 655
+        },
+        "mean": {
+          "size": 96,
+          "candidates": 9.399901041666666,
+          "checks": 96,
+          "recomputes": 0.001015625,
+          "maintenanceNanos": 306.3875,
+          "lookupNanos": 333.18072916666665,
+          "sortNanos": 0,
+          "checkNanos": 6923.033333333334,
+          "recomputeNanos": 187.23125,
+          "rosterReused": 0.015979166666666666,
+          "pathsReused": 0.0030833333333333333,
+          "indexReused": 0.9840208333333333,
+          "planReused": 0.7187083333333333,
+          "columnPlan": 0.249640625
+        }
+      }
+    },
+    {
+      "scene": "moving",
+      "pair": 1,
+      "queries": {
+        "count": 0,
+        "busyTicks": 0,
+        "reduced": 0,
+        "reasons": {},
+        "sums": {
+          "size": 0,
+          "candidates": 0,
+          "checks": 0,
+          "recomputes": 0,
+          "maintenanceNanos": 0,
+          "lookupNanos": 0,
+          "sortNanos": 0,
+          "checkNanos": 0,
+          "recomputeNanos": 0,
+          "rosterReused": 0,
+          "pathsReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        "outside": {
+          "queries": 0,
+          "recomputes": 0
+        },
+        "mean": null
+      }
+    },
+    {
+      "scene": "small",
+      "pair": 1,
+      "queries": {
+        "count": 400,
+        "busyTicks": 200,
+        "reduced": 400,
+        "reasons": {
+          "shadow": 400
+        },
+        "sums": {
+          "size": 2400,
+          "candidates": 1,
+          "checks": 2400,
+          "recomputes": 0,
+          "maintenanceNanos": 19022800,
+          "lookupNanos": 3928100,
+          "sortNanos": 0,
+          "checkNanos": 6853000,
+          "recomputeNanos": 917000,
+          "rosterReused": 247,
+          "pathsReused": 145,
+          "indexReused": 153,
+          "planReused": 152,
+          "columnPlan": 1
+        },
+        "outside": {
+          "queries": 84,
+          "recomputes": 19
+        },
+        "mean": {
+          "size": 6,
+          "candidates": 0.0025,
+          "checks": 6,
+          "recomputes": 0,
+          "maintenanceNanos": 47557,
+          "lookupNanos": 9820.25,
+          "sortNanos": 0,
+          "checkNanos": 17132.5,
+          "recomputeNanos": 2292.5,
+          "rosterReused": 0.6175,
+          "pathsReused": 0.3625,
+          "indexReused": 0.3825,
+          "planReused": 0.38,
+          "columnPlan": 0.0025
+        }
+      }
+    }
+  ]
+}

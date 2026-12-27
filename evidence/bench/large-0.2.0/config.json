@@ -1,0 +1,31 @@
+{
+  "target": "fabric-1.20.1",
+  "launch": [
+    "-XX:ActiveProcessorCount=3",
+    "-cp",
+    "libs/*;server.jar",
+    "net.fabricmc.loader.impl.launch.knot.KnotServer",
+    "nogui"
+  ],
+  "reusedSnapshot": true,
+  "version": "1.20.1",
+  "seed": "12001384",
+  "heap": "2G",
+  "pairs": 1,
+  "warmup": 280,
+  "ticks": 140,
+  "grid": 32,
+  "scenes": [
+    "large"
+  ],
+  "modes": [
+    "observe",
+    "shadow",
+    "active"
+  ],
+  "yielded": false,
+  "trace": false,
+  "fpuSha256": "61ae3199a7752328a304eafe94e44d59520681816f2676a93a0d0f5e74d12b27",
+  "otherMods": {},
+  "java": "openjdk 17.0.8 2023-07-18 LTS\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)"
+}

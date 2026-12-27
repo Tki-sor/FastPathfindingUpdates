@@ -1,0 +1,318 @@
+{
+  "sample": {
+    "warmup": 120,
+    "ticks": 160,
+    "pairs": 1,
+    "trace": false,
+    "grid": 32
+  },
+  "meetsSamplingMinimum": false,
+  "pairs": [
+    {
+      "scene": "split",
+      "pair": 1,
+      "sequence": [
+        "observe",
+        "active"
+      ],
+      "original": {
+        "mode": "observe",
+        "wallMs": 8182.918999999994,
+        "msptNanos": {
+          "total": 7957196600,
+          "mean": 49732478.75,
+          "p50": 26525800,
+          "p95": 172894900,
+          "p99": 506550200
+        },
+        "usedHeap": {
+          "total": 126378773536,
+          "mean": 789867334.6,
+          "p50": 805263872,
+          "p95": 872372736,
+          "p99": 884433408
+        },
+        "updates": 768,
+        "checks": 73728,
+        "recomputes": 108,
+        "selectionNanos": {
+          "total": 12316400,
+          "mean": 16036.979166666666,
+          "p50": 9700,
+          "p95": 46600,
+          "p99": 74000
+        },
+        "includingRecomputeNanos": {
+          "total": 39374500,
+          "mean": 51268.880208333336,
+          "p50": 9900,
+          "p95": 49900,
+          "p99": 980600
+        }
+      },
+      "active": {
+        "mode": "active",
+        "wallMs": 7232.1161999999895,
+        "msptNanos": {
+          "total": 6442910600,
+          "mean": 40268191.25,
+          "p50": 37598800,
+          "p95": 70759100,
+          "p99": 110202100
+        },
+        "usedHeap": {
+          "total": 130533211736,
+          "mean": 815832573.35,
+          "p50": 794820608,
+          "p95": 1036517376,
+          "p99": 1047529472
+        },
+        "updates": 768,
+        "checks": 21324,
+        "recomputes": 168,
+        "selectionNanos": {
+          "total": 87961500,
+          "mean": 114533.203125,
+          "p50": 64800,
+          "p95": 245900,
+          "p99": 1014900
+        },
+        "includingRecomputeNanos": {
+          "total": 143334100,
+          "mean": 186632.94270833334,
+          "p50": 65000,
+          "p95": 300600,
+          "p99": 2591500
+        }
+      },
+      "activeMinusOriginal": {
+        "p99MsptNanos": -396348100,
+        "selectionNanos": 75645100,
+        "includingRecomputeNanos": 103959600
+      }
+    },
+    {
+      "scene": "dense",
+      "pair": 1,
+      "sequence": [
+        "observe",
+        "active"
+      ],
+      "original": {
+        "mode": "observe",
+        "wallMs": 7266.28820000001,
+        "msptNanos": {
+          "total": 7205773900,
+          "mean": 45036086.875,
+          "p50": 40526400,
+          "p95": 77917300,
+          "p99": 114504100
+        },
+        "usedHeap": {
+          "total": 128947267624,
+          "mean": 805920422.65,
+          "p50": 814745600,
+          "p95": 984614912,
+          "p99": 1000865792
+        },
+        "updates": 5120,
+        "checks": 491520,
+        "recomputes": 177,
+        "selectionNanos": {
+          "total": 45853000,
+          "mean": 8955.6640625,
+          "p50": 4200,
+          "p95": 26300,
+          "p99": 60700
+        },
+        "includingRecomputeNanos": {
+          "total": 92679300,
+          "mean": 18101.42578125,
+          "p50": 4300,
+          "p95": 27100,
+          "p99": 88100
+        }
+      },
+      "active": {
+        "mode": "active",
+        "wallMs": 8835.630300000019,
+        "msptNanos": {
+          "total": 8622803000,
+          "mean": 53892518.75,
+          "p50": 41594700,
+          "p95": 116612300,
+          "p99": 249438100
+        },
+        "usedHeap": {
+          "total": 134768344832,
+          "mean": 842302155.2,
+          "p50": 859834368,
+          "p95": 1028655104,
+          "p99": 1044908032
+        },
+        "updates": 5120,
+        "checks": 186273,
+        "recomputes": 183,
+        "selectionNanos": {
+          "total": 316456200,
+          "mean": 61807.8515625,
+          "p50": 29500,
+          "p95": 104700,
+          "p99": 382400
+        },
+        "includingRecomputeNanos": {
+          "total": 369401400,
+          "mean": 72148.7109375,
+          "p50": 29500,
+          "p95": 106600,
+          "p99": 526900
+        }
+      },
+      "activeMinusOriginal": {
+        "p99MsptNanos": 134934000,
+        "selectionNanos": 270603200,
+        "includingRecomputeNanos": 276722100
+      }
+    },
+    {
+      "scene": "moving",
+      "pair": 1,
+      "sequence": [
+        "observe",
+        "active"
+      ],
+      "original": {
+        "mode": "observe",
+        "wallMs": 7994.769700000004,
+        "msptNanos": {
+          "total": 3202052900,
+          "mean": 20012830.625,
+          "p50": 9573500,
+          "p95": 66269000,
+          "p99": 157776900
+        },
+        "usedHeap": {
+          "total": 109446858752,
+          "mean": 684042867.2,
+          "p50": 684195840,
+          "p95": 715130880,
+          "p99": 718276608
+        },
+        "updates": 0,
+        "checks": 0,
+        "recomputes": 0,
+        "selectionNanos": null,
+        "includingRecomputeNanos": null
+      },
+      "active": {
+        "mode": "active",
+        "wallMs": 7704.512000000046,
+        "msptNanos": {
+          "total": 4576505100,
+          "mean": 28603156.875,
+          "p50": 7693000,
+          "p95": 106291100,
+          "p99": 381836400
+        },
+        "usedHeap": {
+          "total": 126070021712,
+          "mean": 787937635.7,
+          "p50": 802684928,
+          "p95": 833093632,
+          "p99": 836239360
+        },
+        "updates": 0,
+        "checks": 0,
+        "recomputes": 0,
+        "selectionNanos": null,
+        "includingRecomputeNanos": null
+      },
+      "activeMinusOriginal": {
+        "p99MsptNanos": 224059500
+      }
+    },
+    {
+      "scene": "small",
+      "pair": 1,
+      "sequence": [
+        "observe",
+        "active"
+      ],
+      "original": {
+        "mode": "observe",
+        "wallMs": 8077.073100000038,
+        "msptNanos": {
+          "total": 4244797400,
+          "mean": 26529983.75,
+          "p50": 8414400,
+          "p95": 87101100,
+          "p99": 317375400
+        },
+        "usedHeap": {
+          "total": 119806428808,
+          "mean": 748790180.05,
+          "p50": 747112448,
+          "p95": 760217600,
+          "p99": 761266176
+        },
+        "updates": 12,
+        "checks": 72,
+        "recomputes": 6,
+        "selectionNanos": {
+          "total": 504100,
+          "mean": 42008.333333333336,
+          "p50": 30500,
+          "p95": 149200,
+          "p99": 149200
+        },
+        "includingRecomputeNanos": {
+          "total": 24131100,
+          "mean": 2010925,
+          "p50": 33300,
+          "p95": 21479100,
+          "p99": 21479100
+        }
+      },
+      "active": {
+        "mode": "active",
+        "wallMs": 7970.680900000036,
+        "msptNanos": {
+          "total": 2509522800,
+          "mean": 15684517.5,
+          "p50": 8039400,
+          "p95": 51270100,
+          "p99": 118123500
+        },
+        "usedHeap": {
+          "total": 129022654048,
+          "mean": 806391587.8,
+          "p50": 805306368,
+          "p95": 817367040,
+          "p99": 818415616
+        },
+        "updates": 12,
+        "checks": 72,
+        "recomputes": 4,
+        "selectionNanos": {
+          "total": 928500,
+          "mean": 77375,
+          "p50": 50200,
+          "p95": 251800,
+          "p99": 251800
+        },
+        "includingRecomputeNanos": {
+          "total": 38935000,
+          "mean": 3244583.3333333335,
+          "p50": 51900,
+          "p95": 33453300,
+          "p99": 33453300
+        }
+      },
+      "activeMinusOriginal": {
+        "p99MsptNanos": -199251900,
+        "selectionNanos": 424400,
+        "includingRecomputeNanos": 14803900
+      }
+    }
+  ]
+}

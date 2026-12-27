@@ -1,0 +1,7 @@
+{
+  "method": "Each delta is active minus baseline. Wall time spans receipt of sprint start through receipt of its completion report. Native game means are rounded to 0.01 ms. Recent percentiles only cover the sample printed by tick query.",
+  "warmup": 1200,
+  "ticks": 6000,
+  "pairs": 1,
+  "comparisons": []
+}

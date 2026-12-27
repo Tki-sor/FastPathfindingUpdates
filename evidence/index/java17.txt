@@ -1,0 +1,6 @@
+java=17.0.8+7-LTS seed=1179669809 steps=100000
+fixed vectors, shared references, order, rollover, nesting, safety gates: PASS
+ordered projection, negative cells, extremes, reset, density gate: PASS
+grid=16 updates=104729 originalChecks=6429957 scanChecks=1406135 incrementalChecks=1560072 projectionChecks=1428796 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+grid=32 updates=104729 originalChecks=6429957 scanChecks=795490 incrementalChecks=975354 projectionChecks=806630 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0
+grid=64 updates=104729 originalChecks=6429957 scanChecks=756451 incrementalChecks=937921 projectionChecks=756906 scanFallbacks=4751 incrementalFallbacks=4751 projectionFallbacks=4749 recomputes=81401 differences=0

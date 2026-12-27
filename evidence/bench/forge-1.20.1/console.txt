@@ -1,0 +1,33 @@
+### initial-split
+[FPU] forge-1.20.1 mode=OFF stats=true disabled by configuration
+[19:31:56] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:0
+[19:32:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.677s)! For help, type "help"
+[19:32:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT
+[19:32:02] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+### split-1-observe
+[FPU] forge-1.20.1 mode=OBSERVE stats=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1
+[19:32:20] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:0
+[19:32:28] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.335s)! For help, type "help"
+[19:32:28] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: No route to host: no further information
+[19:32:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START
+[19:32:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH
+[19:32:40] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+### split-1-shadow
+[FPU] forge-1.20.1 mode=SHADOW stats=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1
+[19:33:17] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:0
+[19:33:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.921s)! For help, type "help"
+[19:33:25] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: No route to host: no further information
+[19:33:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START
+[19:33:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH
+[19:33:38] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+### split-1-active
+[FPU] forge-1.20.1 mode=ACTIVE stats=true
+[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1
+[19:34:19] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:0
+[19:34:28] [Server thread/INFO] [minecraft/DedicatedServer]: Done (8.739s)! For help, type "help"
+[19:34:28] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: No route to host: no further information
+[19:34:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START
+[19:34:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH
+[19:34:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server

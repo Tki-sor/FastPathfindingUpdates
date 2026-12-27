@@ -1,0 +1,181 @@
+import java.security.MessageDigest
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+plugins { id 'java' }
+version = '0.6.0'
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}
+def mcFile = file('.cache/mc/26.1.2.jar')
+def server = layout.buildDirectory.dir('compileServer')
+def locks = [
+  'asm': 'ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb',
+  'asm-commons':'6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895',
+  'asm-tree':'3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b',
+  'sponge-mixin':'03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d'
+]
+def jars = locks.collect { name, hash ->
+    file('.cache/deps/' + name + (name == 'sponge-mixin' ? '-0.17.5+mixin.0.8.7.jar' : '-9.10.1.jar'))
+}
+def download = { File dest, String url, String hash ->
+    def digest = { File f ->
+        MessageDigest.getInstance(hash.length() == 40 ? 'SHA-1' : 'SHA-256').digest(f.bytes).encodeHex().toString()
+    }
+    if (dest.isFile() && digest(dest) == hash) return
+    dest.parentFile.mkdirs()
+    def tmp = new File(dest.parent, dest.name + '.tmp')
+    providers.exec { commandLine 'curl', '-fLsS', '--retry', '3', '-o', tmp.absolutePath, url }.result.get().assertNormalExitValue()
+    if (digest(tmp) != hash) throw new GradleException("Checksum mismatch for $dest")
+    Files.move(tmp.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+}
+tasks.register('prepareCompile') {
+    outputs.files(jars + [mcFile])
+    inputs.property('dependencies', locks)
+    doLast {
+        locks.eachWithIndex { name, hash, i ->
+            def path = name == 'sponge-mixin' ? 'net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7' : "org/ow2/asm/$name/9.10.1"
+            download(jars[i], "https://maven.fabricmc.net/$path/" + jars[i].name, hash)
+        }
+        def sha = '97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51'
+        download(mcFile, "https://piston-data.mojang.com/v1/objects/$sha/server.jar", sha)
+    }
+}
+tasks.register('unpackApi', Sync) {
+    dependsOn 'prepareCompile'
+    from({ zipTree(mcFile) }) { include 'META-INF/versions/**/*.jar', 'META-INF/libraries/**/*.jar' }
+    into server
+}
+sourceSets { pack { java.srcDir 'tools/pack' } }
+def junit = file('.cache/test/junit-4.13.2.jar')
+def hamcrest = file('.cache/test/hamcrest-core-1.3.jar')
+tasks.register('prepareTest') {
+    outputs.files(junit, hamcrest)
+    doLast {
+        download(junit, 'https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar',
+            '8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3')
+        download(hamcrest, 'https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar',
+            '66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9')
+    }
+}
+dependencies {
+    compileOnly files(jars)
+    compileOnly fileTree(server) { include '**/*.jar' }
+    packImplementation files(jars)
+    testImplementation files(junit, hamcrest)
+    testImplementation files(jars)
+    testImplementation fileTree(server) { include '**/*.jar' }
+}
+tasks.compileJava.dependsOn 'unpackApi'
+tasks.compilePackJava.dependsOn 'prepareCompile'
+tasks.compileTestJava.dependsOn 'prepareTest'
+tasks.jar.enabled = false
+tasks.test {
+    useJUnit()
+    include '**/*VerificationTest.class'
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=3'
+    testLogging { events 'passed', 'failed'; showStandardStreams = true }
+}
+tasks.register('auditLoaders', JavaExec) {
+    group = 'verification'
+    description = 'Check every production JAR against installed dedicated server classes'
+    dependsOn 'assemble'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    classpath = files(jars)
+    mainClass = 'tools/loaders/Audit.java'
+    args layout.buildDirectory.file('loader-audit.csv').get().asFile, project.version
+}
+// Offline checks use only isolated test runtimes. No Minecraft or test
+// libraries enter the mod artifacts.
+def analysis = file('.cache/deps/asm-analysis-9.10.1.jar')
+tasks.register('prepareAudit') {
+    dependsOn 'prepareCompile'
+    outputs.file(analysis)
+    doLast {
+        download(analysis, 'https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar',
+            'dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc')
+    }
+}
+def checks = [
+    GateAudit:'gate-audit.csv', ShapeAudit:'shape-audit.csv',
+    PendingCheck:'pending-check.csv', MutationNegative:'mutation-negatives.csv'
+]
+def portAudits = checks.collect { source, csv ->
+    tasks.register("verify${source}", JavaExec) {
+        group = 'verification'
+        dependsOn 'prepareAudit', 'auditLoaders'
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+        classpath = files(jars, analysis)
+        mainClass = "tools/loaders/${source}.java"
+        args layout.buildDirectory.file(csv).get().asFile, project.version
+        jvmArgs '-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1'
+        maxHeapSize = '384m'
+    }
+}
+tasks.register('auditPorts') {
+    group = 'verification'
+    description = 'Audit each release against its game classes and exercise the mutation, AI and collision hooks'
+    dependsOn portAudits
+}
+tasks.register('indexTest', JavaExec) {
+    dependsOn 'testClasses'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.fpu.index.IndexTest'
+    enableAssertions = true
+}
+tasks.register('replaySnapshot', JavaExec) {
+    dependsOn 'testClasses'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.fpu.SnapshotReplay'
+    if (providers.gradleProperty('snapshot').isPresent()) args providers.gradleProperty('snapshot').get()
+}
+def targets = [
+  'forge-1.20.1':['47.4.10','1.20.1-srg'], 'fabric-1.20.1':['0.20.1','1.20.1-intermediary'],
+  'neoforge-1.21.1':['21.1.268','official'], 'fabric-1.21.1':['0.20.1','1.21.1-intermediary'],
+  'neoforge-26.1.2':['26.1.2.130','official'], 'fabric-26.1.2':['0.20.1','official'],
+  'neoforge-26.4.1':['26.4.1.0-beta','official'], 'fabric-26.4.1':['0.20.1','official'],
+  'neoforge-26.4':['26.4.0.34-beta','official'], 'fabric-26.4':['0.20.1','official']
+]
+targets.each { target, info ->
+    def out = layout.buildDirectory.dir("linked/$target")
+    def link = tasks.register("link-$target", JavaExec) {
+        dependsOn 'classes', 'packClasses'
+        classpath = sourceSets.pack.runtimeClasspath
+        mainClass = 'Pack'
+        inputs.files(sourceSets.main.output, fileTree('versions'))
+        inputs.property('link', [target,info,project.version])
+        outputs.dir out
+        args sourceSets.main.output.classesDirs.singleFile, out.get().asFile, target, info[0], info[1], project.version
+    }
+    def bundle = tasks.register("jar-$target", Jar) {
+        dependsOn link
+        archiveFileName = "fastpathfindingupdates-$target-" + project.version + ".jar"
+        from out
+        from sourceSets.main.output.resourcesDir
+        if (target.startsWith('forge-')) manifest.attributes('MixinConfigs':'fastpathfindingupdates.mixins.json')
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    tasks.assemble.dependsOn bundle
+}
+tasks.register('distribution', Zip) {
+    group = 'build'
+    includeEmptyDirs = false
+    description = 'Archive the project, evidence, and the ten server mods without game files'
+    dependsOn 'build'
+    archiveFileName = "fastpathfindingupdates-" + project.version + ".zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(projectDir) {
+        include 'README.md', '.gitignore', '.gitattributes', 'gradlew', 'gradlew.bat', 'gradle/wrapper/*'
+        include 'gradle.properties', '*.gradle', 'src/**', 'versions/**', 'tools/**', 'docs/**', 'evidence/**'
+    }
+    into('build/libs') {
+        from layout.buildDirectory.dir('libs')
+        include targets.keySet().collect { "fastpathfindingupdates-$it-" + project.version + '.jar' }
+    }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

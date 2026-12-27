@@ -1,0 +1,70 @@
+1.20.1 forge srg
+forge-1.20.1-47.4.10-server.jar sha256=1dcf74ad4961877f5c79d29b361596fd4222c8849f6db31fbcf663d1ba5ff072
+server-1.20.1-20230612.114412-srg.jar sha256=cba463381db0c98d6da71ab879c8eee4e66146cb1af5449cf1525f159f56bba2
+forge-1.20.1-47.4.10-universal.jar sha256=bb2f67fc423f09c30ac3d83ab629fa5cc6743a0ce1c2febae46602530f17c8f1
+classes=7026
+FIELD net/minecraft/server/level/ServerLevel.navigatingMobs=f_143246_:Ljava/util/Set;
+FIELD net/minecraft/world/entity/Entity.position=f_19825_:Lnet/minecraft/world/phys/Vec3;
+FIELD net/minecraft/world/entity/Entity.vehicle=f_19824_:Lnet/minecraft/world/entity/Entity;
+FIELD net/minecraft/world/entity/Mob.navigation=f_21344_:Lnet/minecraft/world/entity/ai/navigation/PathNavigation;
+FIELD net/minecraft/world/entity/ai/navigation/PathNavigation.hasDelayedRecomputation=f_26506_:Z
+FIELD net/minecraft/world/entity/ai/navigation/PathNavigation.path=f_26496_:Lnet/minecraft/world/level/pathfinder/Path;
+FIELD net/minecraft/world/level/pathfinder/Node.x=f_77271_:I
+FIELD net/minecraft/world/level/pathfinder/Node.y=f_77272_:I
+FIELD net/minecraft/world/level/pathfinder/Node.z=f_77273_:I
+FIELD net/minecraft/world/level/pathfinder/Path.nextNodeIndex=f_77366_:I
+FIELD net/minecraft/world/level/pathfinder/Path.nodes=f_77362_:Ljava/util/List;
+PUTFIELD={Entity.position=2, Entity.vehicle=2, Mob.navigation=4, Node.x=1, Node.y=1, Node.z=1, Path.nextNodeIndex=3, Path.nodes=1, PathNavigation.hasDelayedRecomputation=2, PathNavigation.path=5, ServerLevel.navigatingMobs=1}
+Callers use official class names with runtime method names and descriptors. # is zero-based instruction index.
+READ lists all reads of nodes and navigatingMobs. Collection calls are method-wide hints only.
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lnet/minecraft/core/BlockPos;Z)V #23 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lnet/minecraft/core/BlockPos;Z)V #25 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_164704_(Lnet/minecraft/network/FriendlyByteBuf;)V #49 collectionCallsInMethod=java/util/Set.isEmpty,java/util/Set.size,java/util/Set.forEach,java/util/List.size,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_164704_(Lnet/minecraft/network/FriendlyByteBuf;)V #54 collectionCallsInMethod=java/util/Set.isEmpty,java/util/Set.size,java/util/Set.forEach,java/util/List.size,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77375_(I)Lnet/minecraft/world/level/pathfinder/Node; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77377_(ILnet/minecraft/world/level/pathfinder/Node;)V #1 collectionCallsInMethod=java/util/List.set
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77382_(Lnet/minecraft/world/entity/Entity;I)Lnet/minecraft/world/phys/Vec3; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77385_(Lnet/minecraft/world/level/pathfinder/Path;)Z #17 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77385_(Lnet/minecraft/world/level/pathfinder/Path;)Z #21 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77385_(Lnet/minecraft/world/level/pathfinder/Path;)Z #27 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77385_(Lnet/minecraft/world/level/pathfinder/Path;)Z #5 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77385_(Lnet/minecraft/world/level/pathfinder/Path;)Z #8 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77388_(I)V #1 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77388_(I)V #6 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77388_(I)V #9 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77392_()Z #3 collectionCallsInMethod=java/util/List.size
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77395_()Lnet/minecraft/world/level/pathfinder/Node; #1 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77395_()Lnet/minecraft/world/level/pathfinder/Node; #5 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77395_()Lnet/minecraft/world/level/pathfinder/Node; #7 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77396_(I)Lnet/minecraft/core/BlockPos; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77398_()I #1 collectionCallsInMethod=java/util/List.size
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77400_()Lnet/minecraft/core/BlockPos; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77401_()Lnet/minecraft/world/level/pathfinder/Node; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.m_77402_()Lnet/minecraft/world/level/pathfinder/Node; #4 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.toString()Ljava/lang/String; #1 collectionCallsInMethod=java/util/List.size
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel$EntityCallbacks.m_141981_(Lnet/minecraft/world/entity/Entity;)V #40 collectionCallsInMethod=java/util/List.remove,java/util/Set.remove
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel$EntityCallbacks.m_141985_(Lnet/minecraft/world/entity/Entity;)V #40 collectionCallsInMethod=java/util/List.add,java/util/Set.add
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V #35 collectionCallsInMethod=java/util/Set.iterator,java/util/Iterator.hasNext,java/util/Iterator.next,java/util/List.add,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+WRITE Entity.position net/minecraft/world/entity/Entity.<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V #122
+WRITE Entity.position net/minecraft/world/entity/Entity.m_20343_(DDD)V #25
+WRITE Entity.vehicle net/minecraft/world/entity/Entity.m_6038_()V #14
+WRITE Entity.vehicle net/minecraft/world/entity/Entity.m_7998_(Lnet/minecraft/world/entity/Entity;Z)Z #53
+WRITE Mob.navigation net/minecraft/world/entity/Mob.<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V #75
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.m_32360_(Lnet/minecraft/world/entity/monster/Drowned;Lnet/minecraft/world/entity/ai/navigation/PathNavigation;)Lnet/minecraft/world/entity/ai/navigation/PathNavigation; #3 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.m_5844_()V #16 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.m_5844_()V #24 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Node.x net/minecraft/world/level/pathfinder/Node.<init>(III)V #10
+WRITE Node.y net/minecraft/world/level/pathfinder/Node.<init>(III)V #13
+WRITE Node.z net/minecraft/world/level/pathfinder/Node.<init>(III)V #16
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.m_77374_()V #5
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.m_77390_(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/world/level/pathfinder/Path; #102
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.m_77393_(I)V #2
+WRITE Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lnet/minecraft/core/BlockPos;Z)V #12
+WRITE PathNavigation.hasDelayedRecomputation net/minecraft/world/entity/ai/navigation/PathNavigation.m_26569_()V #30
+WRITE PathNavigation.hasDelayedRecomputation net/minecraft/world/entity/ai/navigation/PathNavigation.m_26569_()V #34
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.m_26536_(Lnet/minecraft/world/level/pathfinder/Path;D)Z #14
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.m_26536_(Lnet/minecraft/world/level/pathfinder/Path;D)Z #4
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.m_26569_()V #14
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.m_26569_()V #22
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.m_26573_()V #2
+WRITE ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel.<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;Lnet/minecraft/server/level/progress/ChunkProgressListener;ZJLjava/util/List;ZLnet/minecraft/world/RandomSequences;)V #48

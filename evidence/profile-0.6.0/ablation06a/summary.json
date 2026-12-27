@@ -1,0 +1,134 @@
+{
+  "purpose": "Diagnostics only. JVM instrumentation enabled. Do not pool with production measurements.",
+  "config": {
+    "plan": false,
+    "configs": [
+      {
+        "target": "fabric-1.20.1",
+        "loader": "fabric",
+        "mc": "1.20.1",
+        "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+        "mode": "pulse",
+        "jar": "fastpathfindingupdates-fabric-1.20.1-0.6.0.jar",
+        "release": "0.6.0",
+        "groupOrder": [
+          "active",
+          "loader",
+          "noShapes",
+          "noColumns",
+          "nav"
+        ],
+        "seed": "12001384",
+        "pairs": 1,
+        "heap": "2G",
+        "processors": 3,
+        "warmup": 1200,
+        "ticks": 6000,
+        "changes": 5000,
+        "pulseWarmup": 96,
+        "samples": 240,
+        "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+        "meterSha256": "e54bb024808d0a3abeaf59f708829ba3d2cf5aba8b7115f96422f1b09221c337",
+        "profile": "meter",
+        "args": [
+          "-Xms2G",
+          "-Xmx2G",
+          "-XX:ActiveProcessorCount=3",
+          "-javaagent:thread-meter.jar",
+          "-cp",
+          "libs/*;server.jar",
+          "net.fabricmc.loader.impl.launch.knot.KnotServer",
+          "nogui"
+        ],
+        "entry": "server.jar",
+        "entrySha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0",
+        "loaderSha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+        "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "fabric-1.20.1-1-active",
+      "mode": "pulse",
+      "profile": "meter",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+      "switches": [],
+      "consoleSha256": "a233576d92d1805f31ddaa545f9933715187ddc61b2ed95c27edfe8e4486fa3b",
+      "cpuMs": 7875,
+      "wallMs": 17343.429099999998,
+      "bytes": 1310029416,
+      "work": 1200000,
+      "nsPerUnit": 6562.5,
+      "bytesPerUnit": 1091.69118
+    },
+    {
+      "name": "fabric-1.20.1-1-loader",
+      "mode": "pulse",
+      "profile": "meter",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": null,
+      "switches": [],
+      "consoleSha256": "d7c8802d4bce1e49a36ecf72431d7653627c760edc7b17929a981854adaec47c",
+      "cpuMs": 9921.875,
+      "wallMs": 13477.37849999998,
+      "bytes": 1960084048,
+      "work": 1200000,
+      "nsPerUnit": 8268.229166666666,
+      "bytesPerUnit": 1633.4033733333333
+    },
+    {
+      "name": "fabric-1.20.1-1-noShapes",
+      "mode": "pulse",
+      "profile": "meter",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+      "switches": [
+        "-Dfpu.shapes=false"
+      ],
+      "consoleSha256": "498b95e1bb6d1d195416dd619ce21b2d322d5d5474ebd7f7c04b1435e31b1ec2",
+      "cpuMs": 7953.125,
+      "wallMs": 18465.15129999999,
+      "bytes": 1930659024,
+      "work": 1200000,
+      "nsPerUnit": 6627.604166666667,
+      "bytesPerUnit": 1608.88252
+    },
+    {
+      "name": "fabric-1.20.1-1-noColumns",
+      "mode": "pulse",
+      "profile": "meter",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+      "switches": [
+        "-Dfpu.columns=false"
+      ],
+      "consoleSha256": "bf6d339989cb41d930b187d89536a2caa50c0a3d4fd42c0705debbc64978f205",
+      "cpuMs": 6187.5,
+      "wallMs": 14765.456496999994,
+      "bytes": 1326168912,
+      "work": 1200000,
+      "nsPerUnit": 5156.25,
+      "bytesPerUnit": 1105.14076
+    },
+    {
+      "name": "fabric-1.20.1-1-nav",
+      "mode": "pulse",
+      "profile": "meter",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+      "switches": [
+        "-Dfpu.brain=false",
+        "-Dfpu.collisions=false"
+      ],
+      "consoleSha256": "2dfa5b9934700ba44fde193628158f3d42275dbb47af61bae38bd562857c218e",
+      "cpuMs": 9140.625,
+      "wallMs": 13188.081398999999,
+      "bytes": 1962875872,
+      "work": 1200000,
+      "nsPerUnit": 7617.1875,
+      "bytesPerUnit": 1635.7298933333334
+    }
+  ]
+}

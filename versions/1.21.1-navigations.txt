@@ -1,0 +1,10 @@
+net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation
+net.minecraft.world.entity.ai.navigation.FlyingPathNavigation
+net.minecraft.world.entity.ai.navigation.GroundPathNavigation
+net.minecraft.world.entity.ai.navigation.WallClimberNavigation
+net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation
+net.minecraft.world.entity.animal.Bee$1
+net.minecraft.world.entity.animal.Turtle$TurtlePathNavigation
+net.minecraft.world.entity.animal.frog.Frog$FrogPathNavigation
+net.minecraft.world.entity.monster.Strider$StriderPathNavigation
+net.minecraft.world.entity.monster.warden.Warden$1

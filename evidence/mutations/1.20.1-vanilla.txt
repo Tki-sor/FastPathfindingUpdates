@@ -1,0 +1,68 @@
+1.20.1 vanilla obf
+server-1.20.1.jar sha256=80db52b203ac5de6e5fc1c5082259df440fb2b5390b4c61d474e8fbc63cc41f5
+classes=5460
+FIELD net/minecraft/server/level/ServerLevel.navigatingMobs=T:Ljava/util/Set;
+FIELD net/minecraft/world/entity/Entity.position=u:Leei;
+FIELD net/minecraft/world/entity/Entity.vehicle=s:Lbfj;
+FIELD net/minecraft/world/entity/Mob.navigation=bN:Lbpj;
+FIELD net/minecraft/world/entity/ai/navigation/PathNavigation.hasDelayedRecomputation=m:Z
+FIELD net/minecraft/world/entity/ai/navigation/PathNavigation.path=c:Ldxt;
+FIELD net/minecraft/world/level/pathfinder/Node.x=a:I
+FIELD net/minecraft/world/level/pathfinder/Node.y=b:I
+FIELD net/minecraft/world/level/pathfinder/Node.z=c:I
+FIELD net/minecraft/world/level/pathfinder/Path.nextNodeIndex=e:I
+FIELD net/minecraft/world/level/pathfinder/Path.nodes=a:Ljava/util/List;
+PUTFIELD={Entity.position=2, Entity.vehicle=2, Mob.navigation=4, Node.x=1, Node.y=1, Node.z=1, Path.nextNodeIndex=3, Path.nodes=1, PathNavigation.hasDelayedRecomputation=2, PathNavigation.path=5, ServerLevel.navigatingMobs=1}
+Callers use official class names with runtime method names and descriptors. # is zero-based instruction index.
+READ lists all reads of nodes and navigatingMobs. Collection calls are method-wide hints only.
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lgu;Z)V #23 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lgu;Z)V #25 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(I)Ldxr; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(ILdxr;)V #1 collectionCallsInMethod=java/util/List.set
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Lbfj;I)Leei; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Ldxt;)Z #17 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Ldxt;)Z #21 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Ldxt;)Z #27 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Ldxt;)Z #5 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Ldxt;)Z #8 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.size,java/util/List.get,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Lsf;)V #49 collectionCallsInMethod=java/util/Set.isEmpty,java/util/Set.size,java/util/Set.forEach,java/util/List.size,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.a(Lsf;)V #54 collectionCallsInMethod=java/util/Set.isEmpty,java/util/Set.size,java/util/Set.forEach,java/util/List.size,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.b(I)V #1 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.b(I)V #6 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.b(I)V #9 collectionCallsInMethod=java/util/List.size,java/util/List.size,java/util/List.subList,java/util/List.clear
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.c()Z #3 collectionCallsInMethod=java/util/List.size
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.d()Ldxr; #1 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.d()Ldxr; #5 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.d()Ldxr; #7 collectionCallsInMethod=java/util/List.isEmpty,java/util/List.size,java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.d(I)Lgu; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.e()I #1 collectionCallsInMethod=java/util/List.size
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.g()Lgu; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.h()Ldxr; #1 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.i()Ldxr; #4 collectionCallsInMethod=java/util/List.get
+READ Path.nodes net/minecraft/world/level/pathfinder/Path.toString()Ljava/lang/String; #1 collectionCallsInMethod=java/util/List.size
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel$EntityCallbacks.e(Lbfj;)V #40 collectionCallsInMethod=java/util/List.add,java/util/Set.add
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel$EntityCallbacks.f(Lbfj;)V #40 collectionCallsInMethod=java/util/List.remove,java/util/Set.remove
+READ ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel.a(Lgu;Ldcb;Ldcb;I)V #36 collectionCallsInMethod=java/util/Set.iterator,java/util/Iterator.hasNext,java/util/Iterator.next,java/util/List.add,java/util/List.iterator,java/util/Iterator.hasNext,java/util/Iterator.next
+WRITE Entity.position net/minecraft/world/entity/Entity.<init>(Lbfn;Lcmm;)V #101
+WRITE Entity.position net/minecraft/world/entity/Entity.p(DDD)V #25
+WRITE Entity.vehicle net/minecraft/world/entity/Entity.a(Lbfj;Z)Z #48
+WRITE Entity.vehicle net/minecraft/world/entity/Entity.bA()V #8
+WRITE Mob.navigation net/minecraft/world/entity/Mob.<init>(Lbfn;Lcmm;)V #72
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.a(Lbvq;Lbpj;)Lbpj; #3 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.ba()V #16 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Mob.navigation net/minecraft/world/entity/monster/Drowned.ba()V #24 fieldOwner=net/minecraft/world/entity/monster/Drowned
+WRITE Node.x net/minecraft/world/level/pathfinder/Node.<init>(III)V #10
+WRITE Node.y net/minecraft/world/level/pathfinder/Node.<init>(III)V #13
+WRITE Node.z net/minecraft/world/level/pathfinder/Node.<init>(III)V #16
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.a()V #5
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.b(Lsf;)Ldxt; #102
+WRITE Path.nextNodeIndex net/minecraft/world/level/pathfinder/Path.c(I)V #2
+WRITE Path.nodes net/minecraft/world/level/pathfinder/Path.<init>(Ljava/util/List;Lgu;Z)V #12
+WRITE PathNavigation.hasDelayedRecomputation net/minecraft/world/entity/ai/navigation/PathNavigation.i()V #30
+WRITE PathNavigation.hasDelayedRecomputation net/minecraft/world/entity/ai/navigation/PathNavigation.i()V #34
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.a(Ldxt;D)Z #14
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.a(Ldxt;D)Z #4
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.i()V #14
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.i()V #22
+WRITE PathNavigation.path net/minecraft/world/entity/ai/navigation/PathNavigation.n()V #2
+WRITE ServerLevel.navigatingMobs net/minecraft/server/level/ServerLevel.<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Ldyy$c;Ldzd;Lacp;Ldfl;Laio;ZJLjava/util/List;ZLbed;)V #48

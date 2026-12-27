@@ -1,0 +1,32 @@
+{
+  "version": "1.20.1",
+  "launch": [
+    "-XX:ActiveProcessorCount=3",
+    "-cp",
+    "libs/*;server.jar",
+    "net.fabricmc.loader.impl.launch.knot.KnotServer",
+    "nogui"
+  ],
+  "seed": "12001384",
+  "heap": "1800M",
+  "pairs": 1,
+  "warmup": 120,
+  "ticks": 160,
+  "grid": 32,
+  "scenes": [
+    "split",
+    "dense",
+    "moving",
+    "small"
+  ],
+  "modes": [
+    "observe",
+    "active"
+  ],
+  "yielded": false,
+  "trace": false,
+  "reuse": "D:\\mcmodDemo\\优化mod\\FastPathfindingUpdates\\.servers\\bench-fab1",
+  "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+  "fpuSha256": "efd832ac640039b7c8fec94440fa4ff3d7f583ccda218b4defa0243c66824794",
+  "otherMods": {}
+}

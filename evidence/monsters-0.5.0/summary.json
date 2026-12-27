@@ -1,0 +1,249 @@
+{
+  "version": "26.4.1",
+  "seed": "12001384",
+  "runtime": "java 25.0.5.0.3 2026-10-25 LTS\r\nJava(TM) SE Runtime Environment (build 25.0.5.0.3+1-LTS-2)\r\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.5.0.3+1-LTS-2, mixed mode, sharing)",
+  "jar": "fastpathfindingupdates-fabric-26.4.1-0.5.0.jar",
+  "modSha256": "0139bc278788a6d26c0114ea27df7725fb313f6a0c067166bdb3d2fc2d644072",
+  "serverSha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96",
+  "difficulty": "normal",
+  "time": 18000,
+  "spawnMobs": false,
+  "arenas": [
+    {
+      "x": 0,
+      "mob": "zombie"
+    },
+    {
+      "x": 128,
+      "mob": "skeleton"
+    },
+    {
+      "x": 256,
+      "mob": "creeper"
+    }
+  ],
+  "count": 32,
+  "cycles": 8,
+  "updatesPerPulse": 128,
+  "scope": "Independent diagnostic worlds. Live AI and RNG. Counts refer to the arena where the block changed, not the identity of a recomputed mob.",
+  "results": [
+    {
+      "mode": "shadow",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.mode=shadow",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "zombie",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 4456,
+          "checks": 98304,
+          "recomputes": 45,
+          "indexedHits": 45,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            45,
+            60,
+            75,
+            90,
+            105,
+            120,
+            135,
+            150
+          ]
+        },
+        {
+          "mob": "skeleton",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 6528,
+          "checks": 98304,
+          "recomputes": 51,
+          "indexedHits": 51,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            50,
+            65,
+            80,
+            95,
+            110,
+            125,
+            140,
+            155
+          ]
+        },
+        {
+          "mob": "creeper",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 6816,
+          "checks": 98304,
+          "recomputes": 59,
+          "indexedHits": 59,
+          "reduced": 1024,
+          "reasons": {
+            "shadow": 1024
+          },
+          "ticks": [
+            55,
+            70,
+            85,
+            100,
+            115,
+            130,
+            145,
+            160
+          ]
+        }
+      ],
+      "messages": [
+        "[15:28:32] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=SHADOW stats=true reuse=true brain=false collisions=false",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[15:28:47] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[15:28:48] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[15:28:49] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[15:28:49] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[15:28:49] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[15:28:49] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[15:28:56] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[15:28:56] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[15:28:56] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[15:28:56] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    },
+    {
+      "mode": "active",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "zombie",
+          "x": 0,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 8625,
+          "checks": 8625,
+          "recomputes": 43,
+          "indexedHits": 42,
+          "reduced": 980,
+          "reasons": {
+            "first": 1,
+            "active": 980,
+            "churn": 1,
+            "bypass": 42
+          },
+          "ticks": [
+            65,
+            80,
+            95,
+            110,
+            125,
+            140,
+            155,
+            170
+          ]
+        },
+        {
+          "mob": "skeleton",
+          "x": 128,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 13052,
+          "checks": 13052,
+          "recomputes": 34,
+          "indexedHits": 32,
+          "reduced": 916,
+          "reasons": {
+            "active": 916,
+            "churn": 2,
+            "bypass": 106
+          },
+          "ticks": [
+            70,
+            85,
+            100,
+            115,
+            130,
+            145,
+            160,
+            175
+          ]
+        },
+        {
+          "mob": "creeper",
+          "x": 256,
+          "updates": 1024,
+          "original": 98304,
+          "candidates": 29678,
+          "checks": 29678,
+          "recomputes": 54,
+          "indexedHits": 44,
+          "reduced": 754,
+          "reasons": {
+            "active": 754,
+            "churn": 3,
+            "bypass": 267
+          },
+          "ticks": [
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165,
+            180
+          ]
+        }
+      ],
+      "messages": [
+        "[15:29:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=ACTIVE stats=true reuse=true brain=true collisions=true",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[15:29:09] [main/INFO]: [STDOUT]: [FPU] behavior order installed",
+        "[15:29:11] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[15:29:14] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[15:29:15] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[15:29:15] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[15:29:15] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[15:29:15] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[15:29:15] [Server thread/INFO]: [STDOUT]: [FPU] collision anchors=7",
+        "[15:29:22] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_zombie_32",
+        "[15:29:22] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_skeleton_32",
+        "[15:29:22] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_creeper_32",
+        "[15:29:22] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ]
+    }
+  ]
+}

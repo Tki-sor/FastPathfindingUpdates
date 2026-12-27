@@ -1,0 +1,3 @@
+{"dir":".servers/bench-forge-native2/split-1-observe","count":1128,"checks":101376,"recomputes":322}
+{"dir":".servers/bench-forge-native2/split-1-shadow","count":1128,"checks":94848,"recomputes":294}
+{"dir":".servers/bench-forge-native2/split-1-active","count":1128,"checks":35856,"recomputes":285}

@@ -1,0 +1,356 @@
+{
+  "mod": "fastpathfindingupdates-fabric-26.4.1-0.5.0.jar",
+  "fpuSha256": "0139bc278788a6d26c0114ea27df7725fb313f6a0c067166bdb3d2fc2d644072",
+  "results": [
+    {
+      "scene": "split",
+      "rounds": 5,
+      "ticksPerMode": 30000,
+      "baselineMs": 82164.78700000001,
+      "activeMs": 68411.30529999998,
+      "wallChange": -16.73890020551022,
+      "baselineMspt": 2.728,
+      "activeMspt": 2.268,
+      "faster": 5,
+      "lowerMean": 5,
+      "lowerRecentP99": 4,
+      "trials": [
+        {
+          "startOffsetMs": 110,
+          "overlapMs": 14725.657958984375,
+          "pair": 1,
+          "baselineWallMs": 17799.2306,
+          "activeWallMs": 14725.657899999998,
+          "deltaWallMs": -3073.5727000000006,
+          "deltaWallPercent": -17.26800876437884,
+          "baselineGameMeanMspt": 2.95,
+          "activeGameMeanMspt": 2.44,
+          "deltaGameMeanMspt": -0.5100000000000002,
+          "batch": "duel-0.5.0",
+          "round": 1,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 1.9,
+              "p95": 3.3,
+              "p99": 4.1,
+              "sample": 100
+            },
+            "active": {
+              "p50": 2.1,
+              "p95": 3.5,
+              "p99": 4,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -198,
+          "overlapMs": 14839.718505859375,
+          "pair": 1,
+          "baselineWallMs": 17455.5884,
+          "activeWallMs": 15037.718499999999,
+          "deltaWallMs": -2417.8699000000015,
+          "deltaWallPercent": -13.851551976328691,
+          "baselineGameMeanMspt": 2.9,
+          "activeGameMeanMspt": 2.49,
+          "deltaGameMeanMspt": -0.4099999999999997,
+          "batch": "duel-more-0.5.0",
+          "round": 2,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 1.8,
+              "p95": 3.4,
+              "p99": 4.5,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 1.5,
+              "p95": 2.6,
+              "p99": 6.7,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -1151,
+          "overlapMs": 12594.427978515625,
+          "pair": 2,
+          "baselineWallMs": 16765.689999999995,
+          "activeWallMs": 13745.427899999995,
+          "deltaWallMs": -3020.2621,
+          "deltaWallPercent": -18.014541006066565,
+          "baselineGameMeanMspt": 2.78,
+          "activeGameMeanMspt": 2.28,
+          "deltaGameMeanMspt": -0.5,
+          "batch": "duel-more-0.5.0",
+          "round": 3,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 1.6,
+              "p95": 2.5,
+              "p99": 2.7,
+              "sample": 100
+            },
+            "active": {
+              "p50": 1.9,
+              "p95": 5,
+              "p99": 6.1,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -973,
+          "overlapMs": 13078.669189453125,
+          "pair": 3,
+          "baselineWallMs": 16370.536500000002,
+          "activeWallMs": 14051.6691,
+          "deltaWallMs": -2318.867400000003,
+          "deltaWallPercent": -14.164883356144141,
+          "baselineGameMeanMspt": 2.72,
+          "activeGameMeanMspt": 2.33,
+          "deltaGameMeanMspt": -0.3900000000000001,
+          "batch": "duel-more-0.5.0",
+          "round": 4,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 1.4,
+              "p95": 2.5,
+              "p99": 3.6,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 1.6,
+              "p95": 3,
+              "p99": 4.8,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": 1036,
+          "overlapMs": 10850.831787109375,
+          "pair": 4,
+          "baselineWallMs": 13773.741500000004,
+          "activeWallMs": 10850.83189999999,
+          "deltaWallMs": -2922.9096000000136,
+          "deltaWallPercent": -21.22088322915029,
+          "baselineGameMeanMspt": 2.29,
+          "activeGameMeanMspt": 1.8,
+          "deltaGameMeanMspt": -0.49,
+          "batch": "duel-more-0.5.0",
+          "round": 5,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 1.6,
+              "p95": 3.2,
+              "p99": 4.3,
+              "sample": 100
+            },
+            "active": {
+              "p50": 1.5,
+              "p95": 2.8,
+              "p99": 3.5,
+              "sample": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "array",
+      "rounds": 5,
+      "ticksPerMode": 30000,
+      "baselineMs": 331289.2834000001,
+      "activeMs": 259882.58510000003,
+      "wallChange": -21.554182968781188,
+      "baselineMspt": 11.032,
+      "activeMspt": 8.65,
+      "faster": 5,
+      "lowerMean": 5,
+      "lowerRecentP99": 3,
+      "trials": [
+        {
+          "startOffsetMs": -1915,
+          "overlapMs": 46634.51953125,
+          "pair": 1,
+          "baselineWallMs": 68012.1188,
+          "activeWallMs": 48549.5196,
+          "deltaWallMs": -19462.599199999997,
+          "deltaWallPercent": -28.61636946973044,
+          "baselineGameMeanMspt": 11.32,
+          "activeGameMeanMspt": 8.08,
+          "deltaGameMeanMspt": -3.24,
+          "batch": "duel-0.5.0",
+          "round": 1,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 13.7,
+              "p95": 23.6,
+              "p99": 24.4,
+              "sample": 100
+            },
+            "active": {
+              "p50": 7.7,
+              "p95": 13.3,
+              "p99": 21,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -3099,
+          "overlapMs": 41576.56640625,
+          "pair": 1,
+          "baselineWallMs": 56842.562399999995,
+          "activeWallMs": 44675.566500000015,
+          "deltaWallMs": -12166.99589999998,
+          "deltaWallPercent": -21.404728052864808,
+          "baselineGameMeanMspt": 9.46,
+          "activeGameMeanMspt": 7.43,
+          "deltaGameMeanMspt": -2.030000000000001,
+          "batch": "duel-more-0.5.0",
+          "round": 2,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 7,
+              "p95": 11,
+              "p99": 16.3,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 8.1,
+              "p95": 10.7,
+              "p99": 18.4,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -3357,
+          "overlapMs": 54360.912353515625,
+          "pair": 2,
+          "baselineWallMs": 69916.72480000003,
+          "activeWallMs": 57717.91229999997,
+          "deltaWallMs": -12198.812500000058,
+          "deltaWallPercent": -17.44763150003853,
+          "baselineGameMeanMspt": 11.64,
+          "activeGameMeanMspt": 9.61,
+          "deltaGameMeanMspt": -2.030000000000001,
+          "batch": "duel-more-0.5.0",
+          "round": 3,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 8.2,
+              "p95": 13.2,
+              "p99": 20.7,
+              "sample": 100
+            },
+            "active": {
+              "p50": 8.7,
+              "p95": 14.9,
+              "p99": 21.1,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -3176,
+          "overlapMs": 49995.87890625,
+          "pair": 3,
+          "baselineWallMs": 64595.38010000001,
+          "activeWallMs": 53171.879000000015,
+          "deltaWallMs": -11423.501099999994,
+          "deltaWallPercent": -17.684702965313136,
+          "baselineGameMeanMspt": 10.76,
+          "activeGameMeanMspt": 8.85,
+          "deltaGameMeanMspt": -1.9100000000000001,
+          "batch": "duel-more-0.5.0",
+          "round": 4,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 9.8,
+              "p95": 15.4,
+              "p99": 22.2,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 8.3,
+              "p95": 11.5,
+              "p99": 18.6,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -2994,
+          "overlapMs": 52773.707763671875,
+          "pair": 4,
+          "baselineWallMs": 71922.49730000005,
+          "activeWallMs": 55767.70770000003,
+          "deltaWallMs": -16154.789600000018,
+          "deltaWallPercent": -22.46138580619058,
+          "baselineGameMeanMspt": 11.98,
+          "activeGameMeanMspt": 9.28,
+          "deltaGameMeanMspt": -2.700000000000001,
+          "batch": "duel-more-0.5.0",
+          "round": 5,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 11,
+              "p95": 16.6,
+              "p99": 25,
+              "sample": 100
+            },
+            "active": {
+              "p50": 10.5,
+              "p95": 16.7,
+              "p99": 20.5,
+              "sample": 100
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

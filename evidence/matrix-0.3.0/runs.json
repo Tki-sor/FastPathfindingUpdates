@@ -1,0 +1,2482 @@
+[
+  {
+    "target": "forge-1.20.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:49:51] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.053s)! For help, type \"help\"",
+      "[19:49:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:50:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": true,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "forge-1.20.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "canary-mc1.20.1-0.3.3.jar": "51f6d78dd6c7874657e5757fd2f5d780aa3cd415052ad071077b8894c6430942"
+    },
+    "links": 0,
+    "messages": [
+      "[19:38:32] [Server thread/INFO] [minecraft/DedicatedServer]: Done (8.482s)! For help, type \"help\"",
+      "[19:38:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:38:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": true,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "forge-1.20.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-forge-1.20.1-0.3.0.jar": "19c78f8b96243f6d95eb548467cd7d79eb0e8d03943c5290c373102ae869bcdb"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] forge-1.20.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:39] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.205s)! For help, type \"help\"",
+      "[21:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:04:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "forge-1.20.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "canary-mc1.20.1-0.3.3.jar": "51f6d78dd6c7874657e5757fd2f5d780aa3cd415052ad071077b8894c6430942",
+      "fastpathfindingupdates-forge-1.20.1-0.3.0.jar": "19c78f8b96243f6d95eb548467cd7d79eb0e8d03943c5290c373102ae869bcdb"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] forge-1.20.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to canary",
+      "[21:06:48] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.442s)! For help, type \"help\"",
+      "[21:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "forge-1.20.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-forge-1.20.1-0.3.0.jar": "19c78f8b96243f6d95eb548467cd7d79eb0e8d03943c5290c373102ae869bcdb"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] forge-1.20.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:03] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.271s)! For help, type \"help\"",
+      "[21:06:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16236,
+      "checks": 44928,
+      "recomputes": 208,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 438,
+      "planReused": 416,
+      "rosterReused": 29,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "forge-1.20.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-forge-1.20.1-0.3.0.jar": "19c78f8b96243f6d95eb548467cd7d79eb0e8d03943c5290c373102ae869bcdb"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] forge-1.20.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.m_7260_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:19] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.865s)! For help, type \"help\"",
+      "[21:05:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 15866,
+      "checks": 15866,
+      "recomputes": 203,
+      "reasons": {
+        "active": 468
+      },
+      "reducedQueries": 468,
+      "indexReused": 440,
+      "planReused": 420,
+      "rosterReused": 27,
+      "pathsReused": 2
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:49:38] [Server thread/INFO]: Done (9.238s)! For help, type \"help\"",
+      "[19:49:41] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:49:46] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:49:49] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-fabric-mc1.20.1-0.11.4.jar": "76133efe92aea907cf75562d9e26517deb170e2580e1ecd4979da2c8902de782"
+    },
+    "links": 0,
+    "messages": [
+      "[19:38:25] [Server thread/INFO]: Done (6.454s)! For help, type \"help\"",
+      "[19:38:28] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:38:30] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:38:33] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.20.1-0.3.0.jar": "28a755ae4bfacb9acb6fe39f2b2b3ce3f95fe5d3a2aab3f731ae43718c5ff748"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.20.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true",
+      "[20:48:14] [Server thread/INFO]: Done (8.377s)! For help, type \"help\"",
+      "[20:48:18] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:48:28] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.20.1-0.3.0.jar": "28a755ae4bfacb9acb6fe39f2b2b3ce3f95fe5d3a2aab3f731ae43718c5ff748",
+      "lithium-fabric-mc1.20.1-0.11.4.jar": "76133efe92aea907cf75562d9e26517deb170e2580e1ecd4979da2c8902de782"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] fabric-1.20.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:37] [Server thread/INFO]: Done (2.347s)! For help, type \"help\"",
+      "[21:07:38] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:40] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:07:43] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-together03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.20.1-0.3.0.jar": "28a755ae4bfacb9acb6fe39f2b2b3ce3f95fe5d3a2aab3f731ae43718c5ff748"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.20.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false",
+      "[20:47:13] [Server thread/INFO]: Done (13.971s)! For help, type \"help\"",
+      "[20:47:20] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:47:28] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:47:30] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16836,
+      "checks": 44928,
+      "recomputes": 206,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 437,
+      "planReused": 416,
+      "rosterReused": 30,
+      "pathsReused": 3
+    },
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.20.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.20.1-0.3.0.jar": "28a755ae4bfacb9acb6fe39f2b2b3ce3f95fe5d3a2aab3f731ae43718c5ff748"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.20.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false",
+      "[20:48:54] [Server thread/INFO]: Done (3.656s)! For help, type \"help\"",
+      "[20:48:55] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:48:57] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:49:00] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16009,
+      "checks": 16009,
+      "recomputes": 202,
+      "reasons": {
+        "active": 468
+      },
+      "reducedQueries": 468,
+      "indexReused": 438,
+      "planReused": 418,
+      "rosterReused": 29,
+      "pathsReused": 1
+    },
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:50:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.951s)! For help, type \"help\"",
+      "[19:50:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:50:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:50:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": true,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-neoforge-0.15.4+mc1.21.1.jar": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+    },
+    "links": 0,
+    "messages": [
+      "[19:39:38] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.316s)! For help, type \"help\"",
+      "[19:39:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:39:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:39:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": true,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-1.21.1-0.3.0.jar": "27e0e7ead340dea53e8e95fe7c78a9b72dbdb1e6dbf879e440160cde590bc30f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-1.21.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:36] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.934s)! For help, type \"help\"",
+      "[21:04:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-1.21.1-0.3.0.jar": "27e0e7ead340dea53e8e95fe7c78a9b72dbdb1e6dbf879e440160cde590bc30f",
+      "lithium-neoforge-0.15.4+mc1.21.1.jar": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] neoforge-1.21.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:06:50] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.131s)! For help, type \"help\"",
+      "[21:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-1.21.1-0.3.0.jar": "27e0e7ead340dea53e8e95fe7c78a9b72dbdb1e6dbf879e440160cde590bc30f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-1.21.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:05] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.837s)! For help, type \"help\"",
+      "[21:06:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18408,
+      "checks": 44928,
+      "recomputes": 215,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 439,
+      "planReused": 419,
+      "rosterReused": 28,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-1.21.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-1.21.1-0.3.0.jar": "27e0e7ead340dea53e8e95fe7c78a9b72dbdb1e6dbf879e440160cde590bc30f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-1.21.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:21] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.878s)! For help, type \"help\"",
+      "[21:05:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16632,
+      "checks": 16632,
+      "recomputes": 209,
+      "reasons": {
+        "active": 468
+      },
+      "reducedQueries": 468,
+      "indexReused": 440,
+      "planReused": 420,
+      "rosterReused": 27,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:50:46] [Server thread/INFO]: Done (1.458s)! For help, type \"help\"",
+      "[19:50:49] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:50:53] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:50:55] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-fabric-0.15.4+mc1.21.1.jar": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa"
+    },
+    "links": 0,
+    "messages": [
+      "[19:39:36] [Server thread/INFO]: Done (3.044s)! For help, type \"help\"",
+      "[19:39:40] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:39:45] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:39:47] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.21.1-0.3.0.jar": "7d5584f8849920b3cc472bd4831cb030cab886575c8bc86a4a8e75dbb84f5c12"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.21.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:34] [Server thread/INFO]: Done (0.606s)! For help, type \"help\"",
+      "[21:04:35] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:04:37] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:04:40] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.21.1-0.3.0.jar": "7d5584f8849920b3cc472bd4831cb030cab886575c8bc86a4a8e75dbb84f5c12",
+      "lithium-fabric-0.15.4+mc1.21.1.jar": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] fabric-1.21.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:06:49] [Server thread/INFO]: Done (0.658s)! For help, type \"help\"",
+      "[21:06:50] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:52] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:06:55] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.21.1-0.3.0.jar": "7d5584f8849920b3cc472bd4831cb030cab886575c8bc86a4a8e75dbb84f5c12"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.21.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:05] [Server thread/INFO]: Done (0.664s)! For help, type \"help\"",
+      "[21:06:07] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:09] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:06:12] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18121,
+      "checks": 44928,
+      "recomputes": 223,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 441,
+      "planReused": 420,
+      "rosterReused": 26,
+      "pathsReused": 2
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-1.21.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-1.21.1-0.3.0.jar": "7d5584f8849920b3cc472bd4831cb030cab886575c8bc86a4a8e75dbb84f5c12"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-1.21.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:24] [Server thread/INFO]: Done (0.547s)! For help, type \"help\"",
+      "[21:05:26] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:28] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:05:31] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16847,
+      "checks": 16847,
+      "recomputes": 192,
+      "reasons": {
+        "active": 448,
+        "churn": 1,
+        "bypass": 19
+      },
+      "reducedQueries": 448,
+      "indexReused": 422,
+      "planReused": 403,
+      "rosterReused": 25,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:51:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.659s)! For help, type \"help\"",
+      "[19:51:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:51:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:51:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-neoforge-0.24.7+mc26.1.2.jar": "814b1afb97522066b83d82d76ea8150e3de03a7e346593d3e4380368972f4337"
+    },
+    "links": 0,
+    "messages": [
+      "[19:40:40] [Server thread/INFO] [minecraft/DedicatedServer]: Done (2.001s)! For help, type \"help\"",
+      "[19:40:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:40:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:40:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.1.2-0.3.0.jar": "6cd6ec7bd406c7e6dbbec6cf73c3ec02307275dee2d8985fb40efe414d4231fe"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.1.2 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:35] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.599s)! For help, type \"help\"",
+      "[21:04:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:04:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.1.2-0.3.0.jar": "6cd6ec7bd406c7e6dbbec6cf73c3ec02307275dee2d8985fb40efe414d4231fe",
+      "lithium-neoforge-0.24.7+mc26.1.2.jar": "814b1afb97522066b83d82d76ea8150e3de03a7e346593d3e4380368972f4337"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] neoforge-26.1.2 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:06:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.603s)! For help, type \"help\"",
+      "[21:06:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.1.2-0.3.0.jar": "6cd6ec7bd406c7e6dbbec6cf73c3ec02307275dee2d8985fb40efe414d4231fe"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.1.2 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:13] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.620s)! For help, type \"help\"",
+      "[21:06:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16176,
+      "checks": 44928,
+      "recomputes": 201,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 437,
+      "planReused": 416,
+      "rosterReused": 30,
+      "pathsReused": 0
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.1.2",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.1.2-0.3.0.jar": "6cd6ec7bd406c7e6dbbec6cf73c3ec02307275dee2d8985fb40efe414d4231fe"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.1.2 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:28] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.586s)! For help, type \"help\"",
+      "[21:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18367,
+      "checks": 18367,
+      "recomputes": 209,
+      "reasons": {
+        "active": 450,
+        "churn": 1,
+        "bypass": 17
+      },
+      "reducedQueries": 450,
+      "indexReused": 424,
+      "planReused": 404,
+      "rosterReused": 25,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.1.2.130/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:51:39] [Server thread/INFO]: Done (1.461s)! For help, type \"help\"",
+      "[19:51:43] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:51:48] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:51:51] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-fabric-0.24.7+mc26.1.2.jar": "a155b26df2593772e80a9f935837ba3319c68a3e774ba5e1b3a21eb64d477e86"
+    },
+    "links": 0,
+    "messages": [
+      "[19:40:37] [Server thread/INFO]: Done (2.153s)! For help, type \"help\"",
+      "[19:40:41] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:40:44] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:40:47] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.1.2-0.3.0.jar": "d2d692eb7b600481c845d555f211564bc1e1cfcdb2ac054f5329f12235f0833f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.1.2 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:53] [Server thread/INFO]: Done (0.472s)! For help, type \"help\"",
+      "[21:04:54] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:04:56] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:04:59] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.1.2-0.3.0.jar": "d2d692eb7b600481c845d555f211564bc1e1cfcdb2ac054f5329f12235f0833f",
+      "lithium-fabric-0.24.7+mc26.1.2.jar": "a155b26df2593772e80a9f935837ba3319c68a3e774ba5e1b3a21eb64d477e86"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] fabric-26.1.2 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:07] [Server thread/INFO]: Done (0.581s)! For help, type \"help\"",
+      "[21:07:08] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:11] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:07:14] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.1.2-0.3.0.jar": "d2d692eb7b600481c845d555f211564bc1e1cfcdb2ac054f5329f12235f0833f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.1.2 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:22] [Server thread/INFO]: Done (0.469s)! For help, type \"help\"",
+      "[21:06:24] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:26] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:06:29] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16464,
+      "checks": 44928,
+      "recomputes": 191,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 439,
+      "planReused": 419,
+      "rosterReused": 28,
+      "pathsReused": 3
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.1.2",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.1.2-0.3.0.jar": "d2d692eb7b600481c845d555f211564bc1e1cfcdb2ac054f5329f12235f0833f"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.1.2 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:38] [Server thread/INFO]: Done (0.451s)! For help, type \"help\"",
+      "[21:05:40] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:42] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:05:45] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 17004,
+      "checks": 17004,
+      "recomputes": 210,
+      "reasons": {
+        "active": 468
+      },
+      "reducedQueries": 468,
+      "indexReused": 439,
+      "planReused": 418,
+      "rosterReused": 28,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:52:33] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.648s)! For help, type \"help\"",
+      "[19:52:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:52:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:52:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-neoforge-0.27.1+mc26.4.jar": "83dd10859fdc9c13e03468418070a6b01c07fa4508b93b8fd3f46a77253b941b"
+    },
+    "links": 0,
+    "messages": [
+      "[19:41:50] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.260s)! For help, type \"help\"",
+      "[19:41:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:42:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:42:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": true,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4.1-0.3.0.jar": "92a38296a0a3c8085499f5fbed0342de4b12e6bd2d6aeaa93ef423c967ebae72"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:56] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.559s)! For help, type \"help\"",
+      "[21:04:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4.1-0.3.0.jar": "92a38296a0a3c8085499f5fbed0342de4b12e6bd2d6aeaa93ef423c967ebae72",
+      "lithium-neoforge-0.27.1+mc26.4.jar": "83dd10859fdc9c13e03468418070a6b01c07fa4508b93b8fd3f46a77253b941b"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] neoforge-26.4.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:10] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.768s)! For help, type \"help\"",
+      "[21:07:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:07:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4.1-0.3.0.jar": "92a38296a0a3c8085499f5fbed0342de4b12e6bd2d6aeaa93ef423c967ebae72"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.552s)! For help, type \"help\"",
+      "[21:06:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18588,
+      "checks": 44928,
+      "recomputes": 218,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 438,
+      "planReused": 416,
+      "rosterReused": 29,
+      "pathsReused": 2
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4.1-0.3.0.jar": "92a38296a0a3c8085499f5fbed0342de4b12e6bd2d6aeaa93ef423c967ebae72"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:42] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.551s)! For help, type \"help\"",
+      "[21:05:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 17826,
+      "checks": 17826,
+      "recomputes": 205,
+      "reasons": {
+        "active": 450,
+        "churn": 1,
+        "bypass": 17
+      },
+      "reducedQueries": 450,
+      "indexReused": 423,
+      "planReused": 403,
+      "rosterReused": 26,
+      "pathsReused": 2
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.4.1.0-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:52:38] [Server thread/INFO]: Done (1.846s)! For help, type \"help\"",
+      "[19:52:41] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:52:46] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:52:50] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-fabric-0.27.1+mc26.4.jar": "bacc39d892276ee41d9936f1eb6b192a7c47bb430ff35eefa1cc6b05d270e927"
+    },
+    "links": 0,
+    "messages": [
+      "[19:41:47] [Server thread/INFO]: Done (2.589s)! For help, type \"help\"",
+      "[19:41:55] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:41:59] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:42:02] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4.1-0.3.0.jar": "472509bc077d3e7a90ac1e3e3fd09194d12a262f62ed4f4978cdc13748b8123d"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4.1 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[20:48:18] [Server thread/INFO]: Done (1.831s)! For help, type \"help\"",
+      "[20:48:24] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:48:30] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:48:34] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4.1-0.3.0.jar": "472509bc077d3e7a90ac1e3e3fd09194d12a262f62ed4f4978cdc13748b8123d",
+      "lithium-fabric-0.27.1+mc26.4.jar": "bacc39d892276ee41d9936f1eb6b192a7c47bb430ff35eefa1cc6b05d270e927"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] fabric-26.4.1 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:37] [Server thread/INFO]: Done (0.547s)! For help, type \"help\"",
+      "[21:07:39] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:41] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:07:44] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-together03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4.1-0.3.0.jar": "472509bc077d3e7a90ac1e3e3fd09194d12a262f62ed4f4978cdc13748b8123d"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4.1 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[20:47:10] [Server thread/INFO]: Done (2.498s)! For help, type \"help\"",
+      "[20:47:17] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:47:26] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:47:28] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 15612,
+      "checks": 44928,
+      "recomputes": 186,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 441,
+      "planReused": 421,
+      "rosterReused": 26,
+      "pathsReused": 1
+    },
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4.1",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4.1-0.3.0.jar": "472509bc077d3e7a90ac1e3e3fd09194d12a262f62ed4f4978cdc13748b8123d"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4.1 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[20:48:56] [Server thread/INFO]: Done (0.629s)! For help, type \"help\"",
+      "[20:49:04] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[20:49:06] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[20:49:09] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18586,
+      "checks": 18586,
+      "recomputes": 219,
+      "reasons": {
+        "active": 447,
+        "churn": 1,
+        "bypass": 20
+      },
+      "reducedQueries": 447,
+      "indexReused": 419,
+      "planReused": 400,
+      "rosterReused": 27,
+      "pathsReused": 1
+    },
+    "batch": "smoke-early03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:53:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.524s)! For help, type \"help\"",
+      "[19:53:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:53:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-neoforge-0.27.1+mc26.4.jar": "83dd10859fdc9c13e03468418070a6b01c07fa4508b93b8fd3f46a77253b941b"
+    },
+    "links": 0,
+    "messages": [
+      "[19:43:06] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.747s)! For help, type \"help\"",
+      "[19:43:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[19:43:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[19:43:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4-0.3.0.jar": "fbbf851e8f9ab3f743084ed9dbc5327a1d1b8995b84e60c21eb090b4c14ed054"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.527s)! For help, type \"help\"",
+      "[21:05:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": true,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4-0.3.0.jar": "fbbf851e8f9ab3f743084ed9dbc5327a1d1b8995b84e60c21eb090b4c14ed054",
+      "lithium-neoforge-0.27.1+mc26.4.jar": "83dd10859fdc9c13e03468418070a6b01c07fa4508b93b8fd3f46a77253b941b"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] neoforge-26.4 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:12] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.687s)! For help, type \"help\"",
+      "[21:07:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:07:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4-0.3.0.jar": "fbbf851e8f9ab3f743084ed9dbc5327a1d1b8995b84e60c21eb090b4c14ed054"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.531s)! For help, type \"help\"",
+      "[21:06:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:06:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 17622,
+      "checks": 44928,
+      "recomputes": 211,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 439,
+      "planReused": 418,
+      "rosterReused": 28,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "neoforge-26.4",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-neoforge-26.4-0.3.0.jar": "fbbf851e8f9ab3f743084ed9dbc5327a1d1b8995b84e60c21eb090b4c14ed054"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] neoforge-26.4 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.588s)! For help, type \"help\"",
+      "[21:05:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_START",
+      "[21:05:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 17125,
+      "checks": 17125,
+      "recomputes": 209,
+      "reasons": {
+        "active": 468
+      },
+      "reducedQueries": 468,
+      "indexReused": 440,
+      "planReused": 419,
+      "rosterReused": 27,
+      "pathsReused": 2
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": true,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "@libraries/net/neoforged/neoforge/26.4.0.34-beta/win_args.txt",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "vanilla",
+    "ok": true,
+    "jars": {},
+    "links": 0,
+    "messages": [
+      "[19:53:27] [Server thread/INFO]: Done (1.074s)! For help, type \"help\"",
+      "[19:53:30] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:53:33] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:53:35] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": false
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "control",
+    "ok": true,
+    "jars": {
+      "lithium-fabric-0.27.1+mc26.4.jar": "bacc39d892276ee41d9936f1eb6b192a7c47bb430ff35eefa1cc6b05d270e927"
+    },
+    "links": 0,
+    "messages": [
+      "[19:43:04] [Server thread/INFO]: Done (5.149s)! For help, type \"help\"",
+      "[19:43:11] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[19:43:16] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[19:43:18] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "batch": "smoke-b",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "files": [],
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "default",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4-0.3.0.jar": "417a5ca0a67cfb4401796b8518d5f4f51503392b7382c33575602fe1cade77a2"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4 mode=ACTIVE stats=false reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=true",
+      "[21:04:59] [Server thread/INFO]: Done (0.360s)! For help, type \"help\"",
+      "[21:05:03] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:05] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:05:08] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "together",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4-0.3.0.jar": "417a5ca0a67cfb4401796b8518d5f4f51503392b7382c33575602fe1cade77a2",
+      "lithium-fabric-0.27.1+mc26.4.jar": "bacc39d892276ee41d9936f1eb6b192a7c47bb430ff35eefa1cc6b05d270e927"
+    },
+    "links": 0,
+    "messages": [
+      "[FPU] fabric-26.4 mode=ACTIVE stats=false reuse=false yielding navigation loop to lithium",
+      "[21:07:17] [Server thread/INFO]: Done (0.513s)! For help, type \"help\"",
+      "[21:07:21] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:07:23] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:07:26] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [],
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": false,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "shadow",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4-0.3.0.jar": "417a5ca0a67cfb4401796b8518d5f4f51503392b7382c33575602fe1cade77a2"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4 mode=SHADOW stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:06:33] [Server thread/INFO]: Done (0.413s)! For help, type \"help\"",
+      "[21:06:39] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:06:40] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:06:43] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 16392,
+      "checks": 44928,
+      "recomputes": 199,
+      "reasons": {
+        "shadow": 468
+      },
+      "reducedQueries": 0,
+      "indexReused": 439,
+      "planReused": 418,
+      "rosterReused": 28,
+      "pathsReused": 0
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": false,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "SHADOW",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.mode=shadow",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  },
+  {
+    "target": "fabric-26.4",
+    "mode": "active",
+    "ok": true,
+    "jars": {
+      "fastpathfindingupdates-fabric-26.4-0.3.0.jar": "417a5ca0a67cfb4401796b8518d5f4f51503392b7382c33575602fe1cade77a2"
+    },
+    "links": 1,
+    "messages": [
+      "[FPU] fabric-26.4 mode=ACTIVE stats=true reuse=true ",
+      "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+      "[21:05:48] [Server thread/INFO]: Done (0.424s)! For help, type \"help\"",
+      "[21:05:54] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT",
+      "[21:05:56] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+      "[21:05:59] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+    ],
+    "files": [
+      "fpu-queries.csv",
+      "fpu-ticks.csv"
+    ],
+    "results": {
+      "updates": 468,
+      "original": 44928,
+      "candidates": 18956,
+      "checks": 18956,
+      "recomputes": 215,
+      "reasons": {
+        "active": 448,
+        "churn": 1,
+        "bypass": 19
+      },
+      "reducedQueries": 448,
+      "indexReused": 419,
+      "planReused": 400,
+      "rosterReused": 28,
+      "pathsReused": 1
+    },
+    "batch": "smoke-gate03",
+    "diagnostics": {
+      "nettyDebugAppender": false,
+      "authService": true,
+      "lanWarning": false,
+      "behind": true
+    },
+    "runtimeMode": "ACTIVE",
+    "stats": true,
+    "args": [
+      "-Xms512M",
+      "-Xmx1700M",
+      "-XX:TieredStopAtLevel=1",
+      "-XX:ActiveProcessorCount=3",
+      "-Dfpu.stats=true",
+      "-Dfpu.trace=false",
+      "-cp",
+      "libs/*;server.jar",
+      "net.fabricmc.loader.impl.launch.knot.KnotServer",
+      "nogui"
+    ]
+  }
+]

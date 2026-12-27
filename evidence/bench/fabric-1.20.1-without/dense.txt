@@ -1,0 +1,14 @@
+### initial-dense
+[19:23:36] [main/INFO]: Loading Minecraft 1.20.1 with Fabric Loader 0.20.1
+[19:24:30] [main/ERROR]: No key layers in MapLike[{}]
+[19:24:40] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:24:50] [Server thread/INFO]: Done (7.148s)! For help, type "help"
+[19:24:52] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT
+[19:24:53] [Server thread/INFO]: Stopping server
+### dense-1-without
+[19:25:15] [main/INFO]: Loading Minecraft 1.20.1 with Fabric Loader 0.20.1
+[19:26:02] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:26:10] [Server thread/INFO]: Done (6.692s)! For help, type "help"
+[19:26:15] [Server thread/INFO]: [Not Secure] [Server] FPU_START
+[19:26:19] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH
+[19:26:19] [Server thread/INFO]: Stopping server

@@ -1,0 +1,104 @@
+{
+  "purpose": "Diagnostics only. JVM instrumentation enabled. Do not pool with production measurements.",
+  "config": {
+    "plan": false,
+    "configs": [
+      {
+        "target": "fabric-1.20.1",
+        "loader": "fabric",
+        "mc": "1.20.1",
+        "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+        "mode": "pulse",
+        "jar": "fastpathfindingupdates-fabric-1.20.1-0.6.0.jar",
+        "release": "0.6.0",
+        "groupOrder": [
+          "active"
+        ],
+        "seed": "12001384",
+        "pairs": 1,
+        "heap": "2G",
+        "processors": 3,
+        "warmup": 960,
+        "ticks": 3600,
+        "changes": 5000,
+        "pulseWarmup": 72,
+        "samples": 180,
+        "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+        "profile": "jfr",
+        "args": [
+          "-Xms2G",
+          "-Xmx2G",
+          "-XX:ActiveProcessorCount=3",
+          "-XX:FlightRecorderOptions=stackdepth=96",
+          "-XX:StartFlightRecording=filename=ticks.jfr,settings=profile,jdk.ExecutionSample#period=2ms,jdk.ObjectAllocationSample#throttle=500/s,jdk.ThreadCPULoad#period=100ms",
+          "-cp",
+          "libs/*;server.jar",
+          "net.fabricmc.loader.impl.launch.knot.KnotServer",
+          "nogui"
+        ],
+        "entry": "server.jar",
+        "entrySha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0",
+        "loaderSha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+        "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457"
+      },
+      {
+        "target": "neoforge-1.21.1",
+        "loader": "neoforge",
+        "mc": "1.21.1",
+        "java": "java 21.0.12.1 2026-08-18 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)",
+        "mode": "sprint",
+        "jar": "fastpathfindingupdates-neoforge-1.21.1-0.6.0.jar",
+        "release": "0.6.0",
+        "groupOrder": [
+          "active"
+        ],
+        "seed": "12001384",
+        "pairs": 1,
+        "heap": "2G",
+        "processors": 3,
+        "warmup": 960,
+        "ticks": 3600,
+        "changes": 5000,
+        "pulseWarmup": 72,
+        "samples": 180,
+        "fpuSha256": "c805c82f12fc0f829635870f578552e53b11573a79c8d882e685ed0c3692ba95",
+        "profile": "jfr",
+        "args": [
+          "-Xms2G",
+          "-Xmx2G",
+          "-XX:ActiveProcessorCount=3",
+          "-XX:FlightRecorderOptions=stackdepth=96",
+          "-XX:StartFlightRecording=filename=ticks.jfr,settings=profile,jdk.ExecutionSample#period=2ms,jdk.ObjectAllocationSample#throttle=500/s,jdk.ThreadCPULoad#period=100ms",
+          "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+          "nogui"
+        ],
+        "entry": "libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+        "entrySha256": "85c7ec52e0ff70f940a029defc9b1f8e4eaa74c40a23767b6fee179e94b382cf",
+        "loaderSha256": "e6fcccbf378ebe0c8a400292f92f5308429ec18b620a024e5eb3a8801f5e43d5",
+        "worldSha256": "3275a224e9ac6dc1f2165c3865119429eaa256fbe4b70a5717f52913a6219c37"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "fabric-1.20.1-1-active",
+      "mode": "pulse",
+      "profile": "jfr",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457",
+      "fpuSha256": "19e3cdf6d8040efdaa3f0eeb69f9ca03f58f41c00d42f109457178a68911ce8f",
+      "switches": [],
+      "consoleSha256": "d0154dc9bb889c4b82002e03fe6648942e13fb5bab0db3644a451e368e4885a5",
+      "recordingSha256": "06b23d0fef273ea2cecbd1c800eb430f7d0ead84b092d76a4d03f610dfdeeee7"
+    },
+    {
+      "name": "neoforge-1.21.1-1-active",
+      "mode": "sprint",
+      "profile": "jfr",
+      "worldSha256": "3275a224e9ac6dc1f2165c3865119429eaa256fbe4b70a5717f52913a6219c37",
+      "fpuSha256": "c805c82f12fc0f829635870f578552e53b11573a79c8d882e685ed0c3692ba95",
+      "switches": [],
+      "consoleSha256": "5fb2f0934161a7c7acaca1db5e752c3ff97e7e5b5c133167ce17c2fde40df2ad",
+      "recordingSha256": "a410f3348636ce8c52e8cb668d1198b97200a97444767046c935618bfd18e527"
+    }
+  ]
+}

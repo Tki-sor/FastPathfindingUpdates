@@ -1,0 +1,96 @@
+{
+  "sample": {
+    "warmup": 280,
+    "ticks": 140,
+    "pairs": 1,
+    "trace": false,
+    "grid": 32
+  },
+  "meetsSamplingMinimum": false,
+  "pairs": [
+    {
+      "scene": "large",
+      "pair": 1,
+      "sequence": [
+        "observe",
+        "shadow",
+        "active"
+      ],
+      "original": {
+        "mode": "observe",
+        "wallMs": 6991.349500000004,
+        "msptNanos": {
+          "total": 2435253100,
+          "mean": 17394665,
+          "p50": 15687400,
+          "p95": 28580700,
+          "p99": 34352600
+        },
+        "usedHeap": {
+          "total": 188028695080,
+          "mean": 1343062107.7142856,
+          "p50": 1339555840,
+          "p95": 1642072064,
+          "p99": 1670905856
+        },
+        "updates": 672,
+        "checks": 193536,
+        "recomputes": 62,
+        "selectionNanos": {
+          "total": 4402600,
+          "mean": 6551.488095238095,
+          "p50": 2900,
+          "p95": 24400,
+          "p99": 45900
+        },
+        "includingRecomputeNanos": {
+          "total": 4606000,
+          "mean": 6854.166666666667,
+          "p50": 2900,
+          "p95": 24600,
+          "p99": 48100
+        }
+      },
+      "active": {
+        "mode": "active",
+        "wallMs": 6992.551699999996,
+        "msptNanos": {
+          "total": 1749886000,
+          "mean": 12499185.714285715,
+          "p50": 11757400,
+          "p95": 16765900,
+          "p99": 20558900
+        },
+        "usedHeap": {
+          "total": 141498744360,
+          "mean": 1010705316.8571428,
+          "p50": 1008730112,
+          "p95": 1307574272,
+          "p99": 1335363584
+        },
+        "updates": 672,
+        "checks": 19649,
+        "recomputes": 56,
+        "selectionNanos": {
+          "total": 4346600,
+          "mean": 6468.1547619047615,
+          "p50": 600,
+          "p95": 52500,
+          "p99": 84200
+        },
+        "includingRecomputeNanos": {
+          "total": 4654400,
+          "mean": 6926.190476190476,
+          "p50": 600,
+          "p95": 52800,
+          "p99": 86900
+        }
+      },
+      "activeMinusOriginal": {
+        "p99MsptNanos": -13793700,
+        "selectionNanos": -56000,
+        "includingRecomputeNanos": 48400
+      }
+    }
+  ]
+}

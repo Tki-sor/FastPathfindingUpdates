@@ -1,0 +1,6 @@
+"Target","PatchedJar","PatchedSha256","Update","Predicate","Container","IteratorBCI","GetNavigationBCI","PredicateBCI","RecomputeBCI"
+"forge-1.20.1","forge-1.20.1-47.4.10-server.jar","1DCF74AD4961877F5C79D29B361596FD4222C8849F6DB31FBCF663D1BA5FF072","m_7260_","m_200903_","ObjectOpenHashSet","78","109","117","174"
+"neoforge-1.21.1","neoforge-21.1.268-server.jar","1E2D1236B58E4A975382A365FC6B91E2F2583A18FB3C4119700E17724B5F6331","sendBlockUpdated","shouldRecomputePath","ObjectOpenHashSet","86","117","125","182"
+"neoforge-26.1.2","minecraft-server-patched-26.1.2.130.jar","1ECCE46DC8B88974B41CD4778D6EFF072E878D251F0CC5E23C02D7DDB0A5C627","sendBlockUpdated","shouldRecomputePath","ObjectOpenHashSet","86","117","125","182"
+"neoforge-26.4.1","minecraft-server-patched-26.4.1.0-beta.jar","F8720B7DD6F616CB82B8D66726C63C364E32B13BE14F18BE1F7B453388F78D10","sendBlockUpdated","shouldRecomputePath","ObjectOpenHashSet","86","117","125","182"
+"neoforge-26.4","minecraft-server-patched-26.4.0.34-beta.jar","CFE26179E52F62E2032515846EEA2F808C7CAC998531715B23E180FF2980BF6E","sendBlockUpdated","shouldRecomputePath","ObjectOpenHashSet","86","117","125","182"

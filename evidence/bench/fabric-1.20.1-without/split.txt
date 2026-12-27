@@ -1,0 +1,14 @@
+### initial-split
+[19:20:17] [main/INFO]: Loading Minecraft 1.20.1 with Fabric Loader 0.20.1
+[19:20:53] [main/ERROR]: No key layers in MapLike[{}]
+[19:21:04] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:21:16] [Server thread/INFO]: Done (10.398s)! For help, type "help"
+[19:21:19] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT
+[19:21:19] [Server thread/INFO]: Stopping server
+### split-1-without
+[19:21:28] [main/INFO]: Loading Minecraft 1.20.1 with Fabric Loader 0.20.1
+[19:23:00] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:23:08] [Server thread/INFO]: Done (6.315s)! For help, type "help"
+[19:23:12] [Server thread/INFO]: [Not Secure] [Server] FPU_START
+[19:23:17] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH
+[19:23:17] [Server thread/INFO]: Stopping server

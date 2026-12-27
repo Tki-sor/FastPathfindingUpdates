@@ -1,0 +1,487 @@
+{
+  "method": "External elapsed time from receipt of PULSE_BEGIN to PULSE_END per fixed batch. All measured samples are included. Warmups are retained separately and excluded from comparisons. p50/p95/p99 use nearest rank. Median averages the middle pair for even counts. Overall percentiles pool measured samples. Median of medians weights each round equally. Ratios are FPU divided by baseline. Negative changePercent means less elapsed time. The totalMs ratios use summed measured times.",
+  "verification": "The seed tree is hashed before comparison. Saved worlds are checked by generation seed, datapacks and the original set of villager UUIDs. Server saves change region files. Markers verify pulse counts and order, not independent nanosecond timing.",
+  "snapshot": {
+    "seed": 12001384,
+    "villagers": 288,
+    "villagerIdsSha256": "e8cd04f771a15c23edfaaa106845df96a27621ea432be80a451afc076d6a0927",
+    "datapacksSha256": "92d0bb43509c594431250f6d2d172c17fa2a82a5cdfad91d4e3be63af28604d0"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "groups": {
+        "vanilla": {
+          "run": 1,
+          "n": 40,
+          "p50Ms": 39.9748,
+          "p95Ms": 58.6838,
+          "p99Ms": 59.7019,
+          "medianMs": 40.04895,
+          "totalMs": 1663.5877
+        },
+        "fabric": {
+          "run": 2,
+          "n": 40,
+          "p50Ms": 39.0259,
+          "p95Ms": 54.0811,
+          "p99Ms": 65.8295,
+          "medianMs": 39.3334,
+          "totalMs": 1652.4994
+        },
+        "fpu": {
+          "run": 3,
+          "n": 40,
+          "p50Ms": 16.2368,
+          "p95Ms": 22.8474,
+          "p99Ms": 38.7458,
+          "medianMs": 16.4043,
+          "totalMs": 698.4768
+        }
+      },
+      "fpuVs": {
+        "vanilla": {
+          "p50Ms": {
+            "ratio": 0.406175890811211,
+            "changePercent": -59.382410918878904
+          },
+          "p95Ms": {
+            "ratio": 0.38933061594511603,
+            "changePercent": -61.0669384054884
+          },
+          "p99Ms": {
+            "ratio": 0.6489877206588065,
+            "changePercent": -35.10122793411935
+          },
+          "medianMs": {
+            "ratio": 0.4096062443584663,
+            "changePercent": -59.039375564153374
+          },
+          "totalMs": {
+            "ratio": 0.4198617241519639,
+            "changePercent": -58.013827584803614
+          }
+        },
+        "fabric": {
+          "p50Ms": {
+            "ratio": 0.4160519039919643,
+            "changePercent": -58.39480960080357
+          },
+          "p95Ms": {
+            "ratio": 0.42246551937737953,
+            "changePercent": -57.753448062262045
+          },
+          "p99Ms": {
+            "ratio": 0.588578069102758,
+            "changePercent": -41.1421930897242
+          },
+          "medianMs": {
+            "ratio": 0.41705776769869884,
+            "changePercent": -58.294223230130115
+          },
+          "totalMs": {
+            "ratio": 0.42267900369585615,
+            "changePercent": -57.73209963041439
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "groups": {
+        "fpu": {
+          "run": 4,
+          "n": 40,
+          "p50Ms": 16.972,
+          "p95Ms": 24.7692,
+          "p99Ms": 27.0819,
+          "medianMs": 17.02825,
+          "totalMs": 720.0797
+        },
+        "fabric": {
+          "run": 5,
+          "n": 40,
+          "p50Ms": 39.7112,
+          "p95Ms": 50.5222,
+          "p99Ms": 57.6156,
+          "medianMs": 39.723,
+          "totalMs": 1621.8858
+        },
+        "vanilla": {
+          "run": 6,
+          "n": 40,
+          "p50Ms": 42.6193,
+          "p95Ms": 57.3997,
+          "p99Ms": 60.84,
+          "medianMs": 43.239,
+          "totalMs": 1772.64
+        }
+      },
+      "fpuVs": {
+        "vanilla": {
+          "p50Ms": {
+            "ratio": 0.39822334012994115,
+            "changePercent": -60.17766598700589
+          },
+          "p95Ms": {
+            "ratio": 0.43152141910149355,
+            "changePercent": -56.84785808985065
+          },
+          "p99Ms": {
+            "ratio": 0.44513313609467453,
+            "changePercent": -55.48668639053255
+          },
+          "medianMs": {
+            "ratio": 0.3938169245357201,
+            "changePercent": -60.618307546427985
+          },
+          "totalMs": {
+            "ratio": 0.40621880359238194,
+            "changePercent": -59.37811964076181
+          }
+        },
+        "fabric": {
+          "p50Ms": {
+            "ratio": 0.4273857249340237,
+            "changePercent": -57.26142750659763
+          },
+          "p95Ms": {
+            "ratio": 0.49026368606276055,
+            "changePercent": -50.97363139372395
+          },
+          "p99Ms": {
+            "ratio": 0.47004457126194993,
+            "changePercent": -52.995542873805014
+          },
+          "medianMs": {
+            "ratio": 0.42867482315031596,
+            "changePercent": -57.132517684968406
+          },
+          "totalMs": {
+            "ratio": 0.4439768200695758,
+            "changePercent": -55.602317993042426
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "groups": {
+        "vanilla": {
+          "run": 7,
+          "n": 40,
+          "p50Ms": 42.9006,
+          "p95Ms": 61.5225,
+          "p99Ms": 68.1386,
+          "medianMs": 43.1987,
+          "totalMs": 1778.9182
+        },
+        "fabric": {
+          "run": 8,
+          "n": 40,
+          "p50Ms": 45.0258,
+          "p95Ms": 66.3088,
+          "p99Ms": 76.7628,
+          "medianMs": 45.2463,
+          "totalMs": 1915.6017
+        },
+        "fpu": {
+          "run": 9,
+          "n": 40,
+          "p50Ms": 18.86,
+          "p95Ms": 25.011,
+          "p99Ms": 38.7602,
+          "medianMs": 18.9044,
+          "totalMs": 790.4294
+        }
+      },
+      "fpuVs": {
+        "vanilla": {
+          "p50Ms": {
+            "ratio": 0.4396208910831084,
+            "changePercent": -56.03791089168916
+          },
+          "p95Ms": {
+            "ratio": 0.406534194806778,
+            "changePercent": -59.3465805193222
+          },
+          "p99Ms": {
+            "ratio": 0.5688435042692395,
+            "changePercent": -43.115649573076055
+          },
+          "medianMs": {
+            "ratio": 0.4376150208223858,
+            "changePercent": -56.23849791776142
+          },
+          "totalMs": {
+            "ratio": 0.444331504394075,
+            "changePercent": -55.5668495605925
+          }
+        },
+        "fabric": {
+          "p50Ms": {
+            "ratio": 0.41887095842827893,
+            "changePercent": -58.11290415717211
+          },
+          "p95Ms": {
+            "ratio": 0.3771897546027073,
+            "changePercent": -62.281024539729266
+          },
+          "p99Ms": {
+            "ratio": 0.5049346819032136,
+            "changePercent": -49.50653180967864
+          },
+          "medianMs": {
+            "ratio": 0.4178109591281497,
+            "changePercent": -58.21890408718503
+          },
+          "totalMs": {
+            "ratio": 0.4126272178605814,
+            "changePercent": -58.737278213941856
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "groups": {
+        "fpu": {
+          "run": 10,
+          "n": 40,
+          "p50Ms": 17.6626,
+          "p95Ms": 24.5737,
+          "p99Ms": 27.1176,
+          "medianMs": 17.71455,
+          "totalMs": 751.851
+        },
+        "fabric": {
+          "run": 11,
+          "n": 40,
+          "p50Ms": 42.2597,
+          "p95Ms": 63.8866,
+          "p99Ms": 64.9126,
+          "medianMs": 42.47155,
+          "totalMs": 1819.179
+        },
+        "vanilla": {
+          "run": 12,
+          "n": 40,
+          "p50Ms": 60.457,
+          "p95Ms": 78.3533,
+          "p99Ms": 179.3797,
+          "medianMs": 60.6704,
+          "totalMs": 2419.7294
+        }
+      },
+      "fpuVs": {
+        "vanilla": {
+          "p50Ms": {
+            "ratio": 0.29215144648262403,
+            "changePercent": -70.78485535173759
+          },
+          "p95Ms": {
+            "ratio": 0.3136268670241074,
+            "changePercent": -68.63731329758926
+          },
+          "p99Ms": {
+            "ratio": 0.15117429675710237,
+            "changePercent": -84.88257032428976
+          },
+          "medianMs": {
+            "ratio": 0.2919801089163744,
+            "changePercent": -70.80198910836256
+          },
+          "totalMs": {
+            "ratio": 0.31071697521218694,
+            "changePercent": -68.9283024787813
+          }
+        },
+        "fabric": {
+          "p50Ms": {
+            "ratio": 0.41795374789693257,
+            "changePercent": -58.20462521030674
+          },
+          "p95Ms": {
+            "ratio": 0.38464560643390006,
+            "changePercent": -61.53543935660999
+          },
+          "p99Ms": {
+            "ratio": 0.417755566715861,
+            "changePercent": -58.2244433284139
+          },
+          "medianMs": {
+            "ratio": 0.41709214756701835,
+            "changePercent": -58.29078524329816
+          },
+          "totalMs": {
+            "ratio": 0.41329138034245116,
+            "changePercent": -58.67086196575488
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "groups": {
+        "vanilla": {
+          "run": 13,
+          "n": 40,
+          "p50Ms": 40.1469,
+          "p95Ms": 50.617,
+          "p99Ms": 56.518,
+          "medianMs": 40.20765,
+          "totalMs": 1647.2306
+        },
+        "fabric": {
+          "run": 14,
+          "n": 40,
+          "p50Ms": 45.7992,
+          "p95Ms": 66.1932,
+          "p99Ms": 116.5211,
+          "medianMs": 45.96855,
+          "totalMs": 1978.3864
+        },
+        "fpu": {
+          "run": 15,
+          "n": 40,
+          "p50Ms": 18.5421,
+          "p95Ms": 23.3644,
+          "p99Ms": 43.9526,
+          "medianMs": 18.5539,
+          "totalMs": 782.6268
+        }
+      },
+      "fpuVs": {
+        "vanilla": {
+          "p50Ms": {
+            "ratio": 0.4618563326184587,
+            "changePercent": -53.81436673815413
+          },
+          "p95Ms": {
+            "ratio": 0.46159195527194424,
+            "changePercent": -53.84080447280557
+          },
+          "p99Ms": {
+            "ratio": 0.7776743692275027,
+            "changePercent": -22.232563077249733
+          },
+          "medianMs": {
+            "ratio": 0.46145198737056253,
+            "changePercent": -53.85480126294375
+          },
+          "totalMs": {
+            "ratio": 0.47511672014835077,
+            "changePercent": -52.488327985164915
+          }
+        },
+        "fabric": {
+          "p50Ms": {
+            "ratio": 0.4048564167059687,
+            "changePercent": -59.51435832940313
+          },
+          "p95Ms": {
+            "ratio": 0.3529728129173389,
+            "changePercent": -64.70271870826612
+          },
+          "p99Ms": {
+            "ratio": 0.37720721826347325,
+            "changePercent": -62.27927817365268
+          },
+          "medianMs": {
+            "ratio": 0.4036216065114083,
+            "changePercent": -59.63783934885917
+          },
+          "totalMs": {
+            "ratio": 0.3955884452096921,
+            "changePercent": -60.4411554790308
+          }
+        }
+      }
+    }
+  ],
+  "overall": {
+    "groups": {
+      "vanilla": {
+        "n": 200,
+        "p50Ms": 42.6193,
+        "p95Ms": 65.6883,
+        "p99Ms": 78.3533,
+        "medianMs": 42.67385,
+        "totalMs": 9282.1059,
+        "medianOfMediansMs": 43.1987
+      },
+      "fabric": {
+        "n": 200,
+        "p50Ms": 42.351,
+        "p95Ms": 63.7838,
+        "p99Ms": 76.7628,
+        "medianMs": 42.38985,
+        "totalMs": 8987.5523,
+        "medianOfMediansMs": 42.47155
+      },
+      "fpu": {
+        "n": 200,
+        "p50Ms": 17.6144,
+        "p95Ms": 24.956,
+        "p99Ms": 38.7458,
+        "medianMs": 17.62025,
+        "totalMs": 3743.4637,
+        "medianOfMediansMs": 17.71455
+      }
+    },
+    "fpuVs": {
+      "vanilla": {
+        "p50Ms": {
+          "ratio": 0.41329632349663176,
+          "changePercent": -58.67036765033682
+        },
+        "p95Ms": {
+          "ratio": 0.3799154491743583,
+          "changePercent": -62.00845508256416
+        },
+        "p99Ms": {
+          "ratio": 0.49450118884590694,
+          "changePercent": -50.5498811154093
+        },
+        "medianMs": {
+          "ratio": 0.41290509293161964,
+          "changePercent": -58.70949070683804
+        },
+        "totalMs": {
+          "ratio": 0.40329896473169946,
+          "changePercent": -59.670103526830054
+        },
+        "medianOfMediansMs": {
+          "ratio": 0.4100713678883855,
+          "changePercent": -58.99286321116145
+        }
+      },
+      "fabric": {
+        "p50Ms": {
+          "ratio": 0.4159146183088947,
+          "changePercent": -58.408538169110535
+        },
+        "p95Ms": {
+          "ratio": 0.3912592225612146,
+          "changePercent": -60.874077743878544
+        },
+        "p99Ms": {
+          "ratio": 0.5047470910388887,
+          "changePercent": -49.52529089611113
+        },
+        "medianMs": {
+          "ratio": 0.4156714402150514,
+          "changePercent": -58.43285597849486
+        },
+        "totalMs": {
+          "ratio": 0.41651648580670847,
+          "changePercent": -58.34835141932915
+        },
+        "medianOfMediansMs": {
+          "ratio": 0.41709214756701835,
+          "changePercent": -58.29078524329816
+        }
+      }
+    }
+  }
+}

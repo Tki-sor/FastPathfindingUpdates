@@ -1,0 +1,14 @@
+[
+  "-Xms2G",
+  "-Xmx2G",
+  "-Dfpu.mode=observe",
+  "-Dfpu.stats=true",
+  "-Dfpu.sampleRate=1",
+  "-Dfpu.grid=32",
+  "-Dfpu.trace=false",
+  "-XX:ActiveProcessorCount=3",
+  "-cp",
+  "libs/*;server.jar",
+  "net.fabricmc.loader.impl.launch.knot.KnotServer",
+  "nogui"
+]

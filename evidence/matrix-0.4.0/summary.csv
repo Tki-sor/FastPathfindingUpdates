@@ -1,0 +1,11 @@
+target,control,shadowQueries,shadowHits,activeQueries,activeSize,activeChecks,reducedQueries,activeRecomputes,sha256,defaultMode,defaultLinks,defaultFiles,togetherMode,togetherLinks,togetherFiles,activeIndexReused,activePlanReused,shadowIndexReused,shadowPlanReused,activeRosterReused,activePathsReused,shadowRosterReused,shadowPathsReused
+forge-1.20.1,canary-mc1.20.1-0.3.3.jar,468,191,468,44928,18282,450,221,e46ef2c8c9669b23b0a56f8241c244ce262cf83c89dba1d862973ee3c7b66122,ACTIVE,1,0,ACTIVE,0,0,422,402,440,420,27,3,27,2
+fabric-1.20.1,lithium-fabric-mc1.20.1-0.11.4.jar,468,196,468,44928,16806,447,193,ccc24c6026fa7098b228ea125429fa8868901537120064b1e71d643215be373d,ACTIVE,1,0,ACTIVE,0,0,418,398,438,418,28,1,29,1
+neoforge-1.21.1,lithium-neoforge-0.15.4+mc1.21.1.jar,468,216,468,44928,17420,449,204,49f9c74dc8c72b912dc44d634f92f6b1ae846f0aaa4a09a09c73b39555d382ae,ACTIVE,1,0,ACTIVE,0,0,418,399,441,421,30,0,26,2
+fabric-1.21.1,lithium-fabric-0.15.4+mc1.21.1.jar,468,194,468,44928,16242,447,193,db1b76b8c66f41c07ac30a22b245e68727a2a1e883fd6687e167855b7c5fde9b,ACTIVE,1,0,ACTIVE,0,0,421,402,437,417,25,1,30,0
+neoforge-26.1.2,lithium-neoforge-0.24.7+mc26.1.2.jar,468,203,468,44928,17388,468,206,fe74307b1a4b66459c076ff2445727c881ad770f3f6365d9cc3ec0f9c2775b85,ACTIVE,1,0,ACTIVE,0,0,442,422,439,418,25,2,28,3
+fabric-26.1.2,lithium-fabric-0.24.7+mc26.1.2.jar,468,211,468,44928,17400,448,202,6c817f0d8c5cfb2d5536ff0cffe34becabf47d8b6f2bf71b6d4a5b1e49665044,ACTIVE,1,0,ACTIVE,0,0,418,399,440,420,29,2,27,1
+neoforge-26.4.1,lithium-neoforge-0.27.1+mc26.4.jar,468,198,468,44928,18124,448,203,dca221ed0058124e4cef1561264ef319ab02d723c728ff9c2d6a8db3203721f8,ACTIVE,1,0,ACTIVE,0,0,420,401,439,418,27,3,28,3
+fabric-26.4.1,lithium-fabric-0.27.1+mc26.4.jar,468,209,468,44928,18330,450,203,4002dc8acb3731fe8433314d4cc977bde79d2a4082aeb9a6e33c0e8e03192f8b,ACTIVE,1,0,ACTIVE,0,0,425,406,442,422,24,2,25,1
+neoforge-26.4,lithium-neoforge-0.27.1+mc26.4.jar,468,205,468,44928,18066,450,209,4a6c59e91b0141fb0a04c763eb4ffff50fb4165f5e814cf7540bc428da8478f0,ACTIVE,1,0,ACTIVE,0,0,423,404,439,419,26,1,28,2
+fabric-26.4,lithium-fabric-0.27.1+mc26.4.jar,468,211,468,44928,18010,447,198,f8dca0c1e70dbeb1fcd4707056738f2b8e7d071435af023504477db60e67f62a,ACTIVE,1,0,ACTIVE,0,0,420,401,437,417,26,1,30,2

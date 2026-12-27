@@ -1,0 +1,128 @@
+{
+  "method": "Each delta is active minus baseline. Wall time spans receipt of sprint start through receipt of its completion report. Native game means are rounded to 0.01 ms. Recent percentiles only cover the sample printed by tick query.",
+  "warmup": 1200,
+  "ticks": 6000,
+  "pairs": 1,
+  "comparisons": [
+    {
+      "scene": "split",
+      "baseline": "vanilla",
+      "pairs": [
+        {
+          "pair": 1,
+          "baselineWallMs": 18820.935,
+          "activeWallMs": 22040.3606,
+          "deltaWallMs": 3219.4255999999987,
+          "deltaWallPercent": 17.10555612672802,
+          "baselineGameMeanMspt": 3.12,
+          "activeGameMeanMspt": 3.66,
+          "deltaGameMeanMspt": 0.54
+        }
+      ],
+      "summary": {
+        "baselineWallMs": {
+          "median": 18820.935,
+          "mean": 18820.935,
+          "min": 18820.935,
+          "max": 18820.935
+        },
+        "activeWallMs": {
+          "median": 22040.3606,
+          "mean": 22040.3606,
+          "min": 22040.3606,
+          "max": 22040.3606
+        },
+        "deltaWallMs": {
+          "median": 3219.4255999999987,
+          "mean": 3219.4255999999987,
+          "min": 3219.4255999999987,
+          "max": 3219.4255999999987
+        },
+        "deltaWallPercent": {
+          "median": 17.10555612672802,
+          "mean": 17.10555612672802,
+          "min": 17.10555612672802,
+          "max": 17.10555612672802
+        },
+        "baselineGameMeanMspt": {
+          "median": 3.12,
+          "mean": 3.12,
+          "min": 3.12,
+          "max": 3.12
+        },
+        "activeGameMeanMspt": {
+          "median": 3.66,
+          "mean": 3.66,
+          "min": 3.66,
+          "max": 3.66
+        },
+        "deltaGameMeanMspt": {
+          "median": 0.54,
+          "mean": 0.54,
+          "min": 0.54,
+          "max": 0.54
+        }
+      }
+    },
+    {
+      "scene": "split",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "pair": 1,
+          "baselineWallMs": 20664.949399999983,
+          "activeWallMs": 22040.3606,
+          "deltaWallMs": 1375.4112000000168,
+          "deltaWallPercent": 6.655768535295903,
+          "baselineGameMeanMspt": 3.43,
+          "activeGameMeanMspt": 3.66,
+          "deltaGameMeanMspt": 0.22999999999999998
+        }
+      ],
+      "summary": {
+        "baselineWallMs": {
+          "median": 20664.949399999983,
+          "mean": 20664.949399999983,
+          "min": 20664.949399999983,
+          "max": 20664.949399999983
+        },
+        "activeWallMs": {
+          "median": 22040.3606,
+          "mean": 22040.3606,
+          "min": 22040.3606,
+          "max": 22040.3606
+        },
+        "deltaWallMs": {
+          "median": 1375.4112000000168,
+          "mean": 1375.4112000000168,
+          "min": 1375.4112000000168,
+          "max": 1375.4112000000168
+        },
+        "deltaWallPercent": {
+          "median": 6.655768535295903,
+          "mean": 6.655768535295903,
+          "min": 6.655768535295903,
+          "max": 6.655768535295903
+        },
+        "baselineGameMeanMspt": {
+          "median": 3.43,
+          "mean": 3.43,
+          "min": 3.43,
+          "max": 3.43
+        },
+        "activeGameMeanMspt": {
+          "median": 3.66,
+          "mean": 3.66,
+          "min": 3.66,
+          "max": 3.66
+        },
+        "deltaGameMeanMspt": {
+          "median": 0.22999999999999998,
+          "mean": 0.22999999999999998,
+          "min": 0.22999999999999998,
+          "max": 0.22999999999999998
+        }
+      }
+    }
+  ]
+}

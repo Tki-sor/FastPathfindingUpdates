@@ -1,0 +1,76 @@
+{
+  "configs": [
+    {
+      "target": "neoforge-1.21.1",
+      "loader": "neoforge",
+      "mc": "1.21.1",
+      "java": "java 21.0.12.1 2026-08-18 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)",
+      "mode": "sprint",
+      "jar": "fastpathfindingupdates-neoforge-1.21.1-0.5.0.jar",
+      "release": "0.5.0",
+      "groupOrder": [
+        "active",
+        "loader"
+      ],
+      "seed": "12001384",
+      "pairs": 1,
+      "heap": "2G",
+      "processors": 3,
+      "warmup": 1200,
+      "ticks": 6000,
+      "changes": 5000,
+      "pulseWarmup": 24,
+      "samples": 40,
+      "fpuSha256": "4c95638e0915d9491e5dc028bb5430d31a174daa9becff72a045b0448e910532",
+      "simultaneous": true,
+      "args": [
+        "-Xms2G",
+        "-Xmx2G",
+        "-XX:ActiveProcessorCount=3",
+        "@libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+        "nogui"
+      ],
+      "entry": "libraries/net/neoforged/neoforge/21.1.268/win_args.txt",
+      "entrySha256": "85c7ec52e0ff70f940a029defc9b1f8e4eaa74c40a23767b6fee179e94b382cf",
+      "loaderSha256": "e6fcccbf378ebe0c8a400292f92f5308429ec18b620a024e5eb3a8801f5e43d5",
+      "worldSha256": "3275a224e9ac6dc1f2165c3865119429eaa256fbe4b70a5717f52913a6219c37"
+    },
+    {
+      "target": "fabric-1.21.1",
+      "loader": "fabric",
+      "mc": "1.21.1",
+      "java": "java 21.0.12.1 2026-08-18 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)",
+      "mode": "sprint",
+      "jar": "fastpathfindingupdates-fabric-1.21.1-0.5.0.jar",
+      "release": "0.5.0",
+      "groupOrder": [
+        "active",
+        "loader"
+      ],
+      "seed": "12001384",
+      "pairs": 1,
+      "heap": "2G",
+      "processors": 3,
+      "warmup": 1200,
+      "ticks": 6000,
+      "changes": 5000,
+      "pulseWarmup": 24,
+      "samples": 40,
+      "fpuSha256": "a9d03943fcbc00d824deebdf8150afbc2eb76c1dca44d95e58e54788aeb25742",
+      "simultaneous": true,
+      "args": [
+        "-Xms2G",
+        "-Xmx2G",
+        "-XX:ActiveProcessorCount=3",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "entry": "server.jar",
+      "entrySha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+      "loaderSha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+      "worldSha256": "b043c55ce9934703dfc7c4a1eee008ee8f3155f40482c047265913a8671a332a"
+    }
+  ]
+}

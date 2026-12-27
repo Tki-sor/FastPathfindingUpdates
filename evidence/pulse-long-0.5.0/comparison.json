@@ -1,0 +1,41 @@
+{
+  "method": "New JVM per trial. Loader only vs the same loader with one FPU JAR. Wall change is (active/loader - 1) * 100. Sprint covers a fixed number of live ticks. Recent percentiles are limited to the native sample. Pulse sums external clock intervals for the measured block batches only.",
+  "comparisons": [
+    {
+      "target": "fabric-1.20.1",
+      "pair": 1,
+      "mode": "pulse",
+      "order": [
+        "active",
+        "loader"
+      ],
+      "loader": {
+        "wallMs": 1193.6461000000563,
+        "p50Ms": 30.705300000001444
+      },
+      "active": {
+        "wallMs": 1270.2423999999955,
+        "p50Ms": 29.387399999999616
+      },
+      "wallTimeChangePercent": 6.4170024934472325
+    },
+    {
+      "target": "fabric-1.20.1",
+      "pair": 2,
+      "mode": "pulse",
+      "order": [
+        "loader",
+        "active"
+      ],
+      "loader": {
+        "wallMs": 743.9026000000013,
+        "p50Ms": 16.845999999990454
+      },
+      "active": {
+        "wallMs": 873.5791000000318,
+        "p50Ms": 20.57839999999851
+      },
+      "wallTimeChangePercent": 17.43191917867073
+    }
+  ]
+}

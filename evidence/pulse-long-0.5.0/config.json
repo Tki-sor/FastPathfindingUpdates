@@ -1,0 +1,40 @@
+{
+  "configs": [
+    {
+      "target": "fabric-1.20.1",
+      "loader": "fabric",
+      "mc": "1.20.1",
+      "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+      "mode": "pulse",
+      "jar": "fastpathfindingupdates-fabric-1.20.1-0.5.0.jar",
+      "release": "0.5.0",
+      "groupOrder": [
+        "active",
+        "loader"
+      ],
+      "seed": "12001384",
+      "pairs": 2,
+      "heap": "2G",
+      "processors": 3,
+      "warmup": 1200,
+      "ticks": 6000,
+      "changes": 5000,
+      "pulseWarmup": 96,
+      "samples": 40,
+      "fpuSha256": "916f996dfe9df27f8739ef65ef454a60af295ed76bd5c5d5f9c102037bdac99f",
+      "args": [
+        "-Xms2G",
+        "-Xmx2G",
+        "-XX:ActiveProcessorCount=3",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "entry": "server.jar",
+      "entrySha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0",
+      "loaderSha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+      "worldSha256": "5521287b80ad5cf235854af7097396ef5f2f3c372460536d739f6e0b1da7a457"
+    }
+  ]
+}

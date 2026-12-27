@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.fpu.mixin",
+  "plugin": "dev.fpu.bootstrap.Plugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["LevelMixin", "NavigationMixin", "PathMixin", "EntityMixin", "CallbacksMixin", "TickMixin"],
+  "injectors": {"defaultRequire": 1}
+}

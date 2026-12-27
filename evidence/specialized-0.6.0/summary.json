@@ -1,0 +1,739 @@
+{
+  "version": "26.4.1",
+  "seed": "12001384",
+  "runtime": "java 25.0.5.0.3 2026-10-25 LTS\r\nJava(TM) SE Runtime Environment (build 25.0.5.0.3+1-LTS-2)\r\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.5.0.3+1-LTS-2, mixed mode, sharing)",
+  "jar": "fastpathfindingupdates-fabric-26.4.1-0.6.0.jar",
+  "modSha256": "351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211",
+  "serverSha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96",
+  "difficulty": "normal",
+  "time": 18000,
+  "spawnMobs": false,
+  "arenas": [
+    {
+      "x": 0,
+      "mob": "spider",
+      "type": "net.minecraft.world.entity.monster.spider.Spider",
+      "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation"
+    },
+    {
+      "x": 128,
+      "mob": "cave_spider",
+      "type": "net.minecraft.world.entity.monster.spider.CaveSpider",
+      "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation"
+    },
+    {
+      "x": 256,
+      "mob": "bee",
+      "type": "net.minecraft.world.entity.animal.bee.Bee",
+      "navigation": "net.minecraft.world.entity.animal.bee.Bee$1"
+    },
+    {
+      "x": 384,
+      "mob": "villager",
+      "type": "net.minecraft.world.entity.npc.villager.Villager",
+      "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+    }
+  ],
+  "population": "specialized",
+  "count": 32,
+  "cycles": 16,
+  "updatesPerPulse": 128,
+  "repeatedPerColumn": 128,
+  "scope": "Independent diagnostic worlds. Live AI and RNG. Areas count block coordinates. Species and navigation counters come from each actual predicate call. Repeated-column trials are reported separately.",
+  "results": [
+    {
+      "mode": "shadow",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.mode=shadow",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "spider",
+          "x": 0,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 3456,
+          "checks": 262144,
+          "recomputes": 34,
+          "indexedHits": 34,
+          "reduced": 2048,
+          "reasons": {
+            "shadow": 2048
+          },
+          "ticks": [
+            45,
+            65,
+            85,
+            105,
+            125,
+            145,
+            165,
+            185,
+            205,
+            225,
+            245,
+            265,
+            285,
+            305,
+            325,
+            345
+          ]
+        },
+        {
+          "mob": "cave_spider",
+          "x": 128,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 4480,
+          "checks": 262144,
+          "recomputes": 49,
+          "indexedHits": 49,
+          "reduced": 2048,
+          "reasons": {
+            "shadow": 2048
+          },
+          "ticks": [
+            50,
+            70,
+            90,
+            110,
+            130,
+            150,
+            170,
+            190,
+            210,
+            230,
+            250,
+            270,
+            290,
+            310,
+            330,
+            350
+          ]
+        },
+        {
+          "mob": "bee",
+          "x": 256,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 17960,
+          "checks": 262144,
+          "recomputes": 159,
+          "indexedHits": 159,
+          "reduced": 2048,
+          "reasons": {
+            "shadow": 2048
+          },
+          "ticks": [
+            55,
+            75,
+            95,
+            115,
+            135,
+            155,
+            175,
+            195,
+            215,
+            235,
+            255,
+            275,
+            295,
+            315,
+            335,
+            355
+          ]
+        },
+        {
+          "mob": "villager",
+          "x": 384,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 20944,
+          "checks": 262144,
+          "recomputes": 211,
+          "indexedHits": 211,
+          "reduced": 2048,
+          "reasons": {
+            "shadow": 2048
+          },
+          "ticks": [
+            60,
+            80,
+            100,
+            120,
+            140,
+            160,
+            180,
+            200,
+            220,
+            240,
+            260,
+            280,
+            300,
+            320,
+            340,
+            360
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "spider",
+          "type": "net.minecraft.world.entity.monster.spider.Spider",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+          "checks": 262144,
+          "planned": 3456,
+          "hits": 34,
+          "indexedHits": 34,
+          "observed": 8192
+        },
+        {
+          "mob": "cave_spider",
+          "type": "net.minecraft.world.entity.monster.spider.CaveSpider",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+          "checks": 262144,
+          "planned": 4480,
+          "hits": 49,
+          "indexedHits": 49,
+          "observed": 8192
+        },
+        {
+          "mob": "bee",
+          "type": "net.minecraft.world.entity.animal.bee.Bee",
+          "navigation": "net.minecraft.world.entity.animal.bee.Bee$1",
+          "checks": 262144,
+          "planned": 17960,
+          "hits": 159,
+          "indexedHits": 159,
+          "observed": 8192
+        },
+        {
+          "mob": "villager",
+          "type": "net.minecraft.world.entity.npc.villager.Villager",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 262144,
+          "planned": 20944,
+          "hits": 211,
+          "indexedHits": 211,
+          "observed": 8192
+        }
+      ],
+      "repeated": {
+        "updates": 512,
+        "columns": 253,
+        "checks": 65536,
+        "planned": 410,
+        "hits": 2,
+        "species": [
+          {
+            "mob": "spider",
+            "type": "net.minecraft.world.entity.monster.spider.Spider",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+            "checks": 16384,
+            "planned": 0,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 512
+          },
+          {
+            "mob": "cave_spider",
+            "type": "net.minecraft.world.entity.monster.spider.CaveSpider",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+            "checks": 16384,
+            "planned": 0,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 512
+          },
+          {
+            "mob": "bee",
+            "type": "net.minecraft.world.entity.animal.bee.Bee",
+            "navigation": "net.minecraft.world.entity.animal.bee.Bee$1",
+            "checks": 16384,
+            "planned": 134,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 512
+          },
+          {
+            "mob": "villager",
+            "type": "net.minecraft.world.entity.npc.villager.Villager",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 16384,
+            "planned": 276,
+            "hits": 2,
+            "indexedHits": 2,
+            "observed": 512
+          }
+        ]
+      },
+      "messages": [
+        "[11:11:09] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=SHADOW stats=true reuse=true brain=false collisions=false shapes=false columns=true requirements=false pending=false",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[11:11:58] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[11:12:05] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[11:12:11] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_INITIAL",
+        "[11:12:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_spider_32",
+        "[11:12:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cave_spider_32",
+        "[11:12:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_bee_32",
+        "[11:12:12] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_villager_32",
+        "[11:12:12] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_BEFORE",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_BOAT",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_AFTER",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_spider_32",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cave_spider_32",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_bee_32",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_villager_32",
+        "[11:12:33] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ],
+      "vehicle": [
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14857,
+          "reason": "shadow",
+          "candidates": 11,
+          "checks": 128,
+          "hits": 1,
+          "rosterReused": 1,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14858,
+          "reason": "shadow",
+          "candidates": 2,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 1,
+          "planReused": 0,
+          "columnPlan": 1
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14859,
+          "reason": "passenger",
+          "candidates": 128,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14860,
+          "reason": "passenger",
+          "candidates": 128,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 387,
+          "x": 394,
+          "serial": 14861,
+          "reason": "shadow",
+          "candidates": 10,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 387,
+          "x": 394,
+          "serial": 14862,
+          "reason": "shadow",
+          "candidates": 2,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 1,
+          "planReused": 0,
+          "columnPlan": 1
+        }
+      ]
+    },
+    {
+      "mode": "active",
+      "args": [
+        "-Xms512M",
+        "-Xmx1700M",
+        "-XX:TieredStopAtLevel=1",
+        "-XX:ActiveProcessorCount=3",
+        "-Dfpu.stats=true",
+        "-Dfpu.trace=false",
+        "-Dfpu.species=true",
+        "-cp",
+        "libs/*;server.jar",
+        "net.fabricmc.loader.impl.launch.knot.KnotServer",
+        "nogui"
+      ],
+      "areas": [
+        {
+          "mob": "spider",
+          "x": 0,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 44601,
+          "checks": 44601,
+          "recomputes": 67,
+          "indexedHits": 56,
+          "reduced": 1726,
+          "reasons": {
+            "first": 1,
+            "active": 1726,
+            "churn": 4,
+            "bypass": 317
+          },
+          "ticks": [
+            45,
+            65,
+            85,
+            105,
+            125,
+            145,
+            165,
+            185,
+            205,
+            225,
+            245,
+            265,
+            285,
+            305,
+            325,
+            345
+          ]
+        },
+        {
+          "mob": "cave_spider",
+          "x": 128,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 33343,
+          "checks": 33343,
+          "recomputes": 39,
+          "indexedHits": 36,
+          "reduced": 1803,
+          "reasons": {
+            "active": 1803,
+            "churn": 2,
+            "bypass": 243
+          },
+          "ticks": [
+            50,
+            70,
+            90,
+            110,
+            130,
+            150,
+            170,
+            190,
+            210,
+            230,
+            250,
+            270,
+            290,
+            310,
+            330,
+            350
+          ]
+        },
+        {
+          "mob": "bee",
+          "x": 256,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 77696,
+          "checks": 77696,
+          "recomputes": 144,
+          "indexedHits": 82,
+          "reduced": 1530,
+          "reasons": {
+            "active": 1530,
+            "churn": 8,
+            "bypass": 510
+          },
+          "ticks": [
+            55,
+            75,
+            95,
+            115,
+            135,
+            155,
+            175,
+            195,
+            215,
+            235,
+            255,
+            275,
+            295,
+            315,
+            335,
+            355
+          ]
+        },
+        {
+          "mob": "villager",
+          "x": 384,
+          "updates": 2048,
+          "original": 262144,
+          "candidates": 105749,
+          "checks": 105749,
+          "recomputes": 205,
+          "indexedHits": 154,
+          "reduced": 1312,
+          "reasons": {
+            "active": 1312,
+            "churn": 8,
+            "bypass": 728
+          },
+          "ticks": [
+            60,
+            80,
+            100,
+            120,
+            140,
+            160,
+            180,
+            200,
+            220,
+            240,
+            260,
+            280,
+            300,
+            320,
+            340,
+            360
+          ]
+        }
+      ],
+      "species": [
+        {
+          "mob": "spider",
+          "type": "net.minecraft.world.entity.monster.spider.Spider",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+          "checks": 61657,
+          "planned": 61657,
+          "hits": 67,
+          "indexedHits": 56,
+          "observed": 2587
+        },
+        {
+          "mob": "cave_spider",
+          "type": "net.minecraft.world.entity.monster.spider.CaveSpider",
+          "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+          "checks": 60255,
+          "planned": 60255,
+          "hits": 39,
+          "indexedHits": 36,
+          "observed": 2504
+        },
+        {
+          "mob": "bee",
+          "type": "net.minecraft.world.entity.animal.bee.Bee",
+          "navigation": "net.minecraft.world.entity.animal.bee.Bee$1",
+          "checks": 69664,
+          "planned": 69664,
+          "hits": 144,
+          "indexedHits": 82,
+          "observed": 3351
+        },
+        {
+          "mob": "villager",
+          "type": "net.minecraft.world.entity.npc.villager.Villager",
+          "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+          "checks": 69813,
+          "planned": 69813,
+          "hits": 205,
+          "indexedHits": 154,
+          "observed": 3133
+        }
+      ],
+      "repeated": {
+        "updates": 512,
+        "columns": 254,
+        "checks": 267,
+        "planned": 267,
+        "hits": 1,
+        "species": [
+          {
+            "mob": "spider",
+            "type": "net.minecraft.world.entity.monster.spider.Spider",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+            "checks": 0,
+            "planned": 0,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 0
+          },
+          {
+            "mob": "cave_spider",
+            "type": "net.minecraft.world.entity.monster.spider.CaveSpider",
+            "navigation": "net.minecraft.world.entity.ai.navigation.WallClimberNavigation",
+            "checks": 0,
+            "planned": 0,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 0
+          },
+          {
+            "mob": "bee",
+            "type": "net.minecraft.world.entity.animal.bee.Bee",
+            "navigation": "net.minecraft.world.entity.animal.bee.Bee$1",
+            "checks": 132,
+            "planned": 132,
+            "hits": 0,
+            "indexedHits": 0,
+            "observed": 128
+          },
+          {
+            "mob": "villager",
+            "type": "net.minecraft.world.entity.npc.villager.Villager",
+            "navigation": "net.minecraft.world.entity.ai.navigation.GroundPathNavigation",
+            "checks": 135,
+            "planned": 135,
+            "hits": 1,
+            "indexedHits": 1,
+            "observed": 128
+          }
+        ]
+      },
+      "messages": [
+        "[11:12:53] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[FPU] fabric-26.4.1 mode=ACTIVE stats=true reuse=true brain=true collisions=true shapes=true columns=true requirements=true pending=true",
+        "[FPU] shape anchors=1",
+        "[FPU] linked net/minecraft/server/level/ServerLevel.sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V source=1 check=1 recompute=1 fast=false",
+        "[FPU] pending anchors=3",
+        "[FPU] shape grid access installed",
+        "[11:13:48] [main/INFO]: [STDOUT]: [FPU] behavior order installed",
+        "[11:14:03] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[11:14:08] [Server thread/INFO]: System chat: The difficulty is Normal",
+        "[11:14:12] [Server thread/INFO]: [STDOUT]: [FPU] requirements anchors=1",
+        "[11:14:12] [Server thread/INFO]: [STDOUT]: [FPU] gate anchors=4",
+        "[11:14:12] [Server thread/INFO]: [STDOUT]: [FPU] competitor anchors=6",
+        "[11:14:12] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_INITIAL",
+        "[11:14:13] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_spider_32",
+        "[11:14:13] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cave_spider_32",
+        "[11:14:13] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_bee_32",
+        "[11:14:13] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_villager_32",
+        "[11:14:13] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[11:14:13] [Server thread/INFO]: [STDOUT]: [FPU] collision anchors=7",
+        "[11:14:29] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_BEFORE",
+        "[11:14:29] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_BOAT",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Villager] FPU_SEAT_AFTER",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_spider_32",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_cave_spider_32",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_bee_32",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Server] FPU_COUNT_villager_32",
+        "[11:14:30] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ],
+      "vehicle": [
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14857,
+          "reason": "active",
+          "candidates": 8,
+          "checks": 8,
+          "hits": 2,
+          "rosterReused": 1,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14858,
+          "reason": "active",
+          "candidates": 8,
+          "checks": 8,
+          "hits": 2,
+          "rosterReused": 1,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14859,
+          "reason": "passenger",
+          "candidates": 128,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 385,
+          "x": 394,
+          "serial": 14860,
+          "reason": "bypass",
+          "candidates": 128,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 387,
+          "x": 394,
+          "serial": 14861,
+          "reason": "first",
+          "candidates": 128,
+          "checks": 128,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        {
+          "tick": 387,
+          "x": 394,
+          "serial": 14862,
+          "reason": "active",
+          "candidates": 8,
+          "checks": 8,
+          "hits": 0,
+          "rosterReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        }
+      ]
+    }
+  ]
+}

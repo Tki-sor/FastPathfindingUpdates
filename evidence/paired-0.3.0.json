@@ -1,0 +1,86 @@
+{
+  "ticksPerTrial": 6000,
+  "warmup": 1200,
+  "worlds": {
+    "split": "893ecf3e111769e9d65f7ec4b72f4c6752cc4fbaa2d41f42b86a3348e4450dbd"
+  },
+  "modSha256": "472509bc077d3e7a90ac1e3e3fd09194d12a262f62ed4f4978cdc13748b8123d",
+  "trials": [
+    {
+      "pair": 1,
+      "order": [
+        "vanilla",
+        "active"
+      ],
+      "wallMs": {
+        "vanilla": 18820.935,
+        "active": 22040.3606,
+        "fabric": 20664.949399999983
+      },
+      "percentChange": 17.10555612672802
+    },
+    {
+      "pair": 2,
+      "order": [
+        "active",
+        "vanilla"
+      ],
+      "wallMs": {
+        "active": 22379.937700000002,
+        "vanilla": 15069.603900000002
+      },
+      "percentChange": 48.51045753100385
+    },
+    {
+      "pair": 3,
+      "order": [
+        "vanilla",
+        "active"
+      ],
+      "wallMs": {
+        "vanilla": 17275.938500000004,
+        "active": 10837.524399999995
+      },
+      "percentChange": -37.26810036977156
+    },
+    {
+      "pair": 4,
+      "order": [
+        "active",
+        "vanilla"
+      ],
+      "wallMs": {
+        "active": 10977.775400000013,
+        "vanilla": 10826.483100000012
+      },
+      "percentChange": 1.39742794222808
+    },
+    {
+      "pair": 5,
+      "order": [
+        "vanilla",
+        "active"
+      ],
+      "wallMs": {
+        "vanilla": 10629.619000000006,
+        "active": 10269.544599999994
+      },
+      "percentChange": -3.3874628996581335
+    }
+  ],
+  "summary": {
+    "vanilla": {
+      "totalMs": 72622.57950000002,
+      "medianMs": 15069.603900000002,
+      "wallMsPerTick": 2.4207526500000007
+    },
+    "active": {
+      "totalMs": 76505.1427,
+      "medianMs": 10977.775400000013,
+      "wallMsPerTick": 2.550171423333333
+    },
+    "faster": 2,
+    "pairedMedianPercentChange": 1.39742794222808,
+    "totalPercentChange": 5.346220454755368
+  }
+}

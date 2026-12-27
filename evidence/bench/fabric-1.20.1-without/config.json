@@ -1,0 +1,27 @@
+{
+  "version": "1.20.1",
+  "launch": [
+    "-cp",
+    "libs/*;server.jar",
+    "net.fabricmc.loader.impl.launch.knot.KnotServer",
+    "nogui"
+  ],
+  "seed": "12001384",
+  "heap": "2G",
+  "pairs": 1,
+  "warmup": 80,
+  "ticks": 100,
+  "grid": 32,
+  "scenes": [
+    "split",
+    "dense",
+    "moving",
+    "small"
+  ],
+  "modes": [
+    "without"
+  ],
+  "yielded": false,
+  "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+  "otherMods": {}
+}

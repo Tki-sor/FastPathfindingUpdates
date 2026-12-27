@@ -1,0 +1,7 @@
+[FPU] fabric-1.20.1 mode=ACTIVE stats=true 
+[FPU] linked net/minecraft/class_3218.method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V source=1 check=1 recompute=1
+[19:44:34] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:44:51] [Server thread/INFO]: Done (12.845s)! For help, type "help"
+[19:44:57] [Server thread/INFO]: [Not Secure] [Server] FPU_START
+[19:45:05] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH
+[19:45:05] [Server thread/INFO]: Stopping server

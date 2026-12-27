@@ -1,0 +1,177 @@
+Server thread under MinecraftServer.tickServer or tickChildren. Overloads grouped by name.
+Stack must contain sendBlockUpdated.
+
+jdk.ExecutionSample  server=3131  tick=250  excludedTruncated=4  total=250 samples
+dev.fpu.* 4 (1.600%)   ServerLevel.sendBlockUpdated 250 (100.000%)   both 4 (1.600%)
+
+Self
+            93   37.200%  net.minecraft.server.level.ServerLevel.sendBlockUpdated
+            55   22.000%  net.minecraft.world.phys.shapes.DiscreteVoxelShape.getSize
+            27   10.800%  java.util.Objects.equals
+            12    4.800%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$1
+             9    3.600%  java.util.concurrent.CompletableFuture.reportJoin
+             8    3.200%  net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty
+             8    3.200%  net.minecraft.world.phys.shapes.VoxelShape.get
+             5    2.000%  net.minecraft.world.phys.shapes.DiscreteCubeMerger.forMergedIndexes
+             5    2.000%  net.minecraft.world.phys.shapes.VoxelShape.max
+             4    1.600%  net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape.lastFull
+             4    1.600%  net.minecraft.world.phys.shapes.Shapes.createIndexMerger
+             3    1.200%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$2
+             3    1.200%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$3
+             2    0.800%  it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap.get
+             2    0.800%  net.minecraft.world.phys.shapes.CubeVoxelShape.getCoords
+             2    0.800%  net.minecraft.world.phys.shapes.VoxelShape.min
+             1    0.400%  dev.fpu.Preflight.cached
+             1    0.400%  dev.fpu.Preflight.select
+             1    0.400%  dev.fpu.Query.fast
+             1    0.400%  dev.fpu.index.OrderedProjection.plan
+             1    0.400%  it.unimi.dsi.fastutil.shorts.ShortOpenHashSet.<init>
+             1    0.400%  net.minecraft.server.level.ServerChunkCache.getChunkNow
+             1    0.400%  net.minecraft.world.entity.Entity.getControlledVehicle
+             1    0.400%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getCollisionShape
+
+Inclusive
+           250  100.000%  java.lang.Thread.run
+           250  100.000%  net.minecraft.server.MinecraftServer$$Lambda$4798+0x0000000100b47850.1966168003.run
+           250  100.000%  net.minecraft.server.MinecraftServer.lambda$spin$2
+           250  100.000%  net.minecraft.server.MinecraftServer.runServer
+           250  100.000%  net.minecraft.server.MinecraftServer.tickChildren
+           250  100.000%  net.minecraft.server.MinecraftServer.tickServer
+           250  100.000%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+           250  100.000%  net.minecraft.server.level.ServerLevel.sendBlockUpdated
+           250  100.000%  net.minecraft.server.level.ServerLevel.tick
+           250  100.000%  net.minecraft.world.level.Level.setBlock
+           249   99.600%  com.mojang.brigadier.CommandDispatcher.execute
+           249   99.600%  java.util.Optional.ifPresent
+           249   99.600%  net.minecraft.class_231$$Lambda$5490+0x0000000100cb6ac0.665149228.accept
+           249   99.600%  net.minecraft.class_3119$$Lambda$4274+0x0000000100a83298.1748202253.run
+           249   99.600%  net.minecraft.commands.CommandFunction$CommandEntry.execute
+           249   99.600%  net.minecraft.commands.arguments.blocks.BlockInput.place
+           249   99.600%  net.minecraft.server.ServerFunctionManager$ExecutionContext.runTopCommand
+           249   99.600%  net.minecraft.server.ServerFunctionManager$QueuedCommand.execute
+           249   99.600%  net.minecraft.server.ServerFunctionManager.execute
+           249   99.600%  net.minecraft.server.commands.SetBlockCommand.lambda$register$1
+           249   99.600%  net.minecraft.server.commands.SetBlockCommand.setBlock
+           249   99.600%  net.minecraft.server.level.ServerLevel.tickTime
+           249   99.600%  net.minecraft.world.level.timers.FunctionCallback.handle
+           249   99.600%  net.minecraft.world.level.timers.FunctionCallback.lambda$handle$0
+           249   99.600%  net.minecraft.world.level.timers.TimerQueue.tick
+           138   55.200%  net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty
+            55   22.000%  net.minecraft.world.phys.shapes.DiscreteVoxelShape.getSize
+            48   19.200%  net.minecraft.world.phys.shapes.VoxelShape.get
+            47   18.800%  net.minecraft.world.phys.shapes.CubeVoxelShape.getCoords
+            36   14.400%  net.minecraft.world.phys.shapes.VoxelShape.max
+            33   13.200%  net.minecraft.world.phys.shapes.VoxelShape.min
+            31   12.400%  net.minecraft.world.phys.shapes.Shapes.createIndexMerger
+            27   10.800%  java.util.Objects.equals
+            23    9.200%  net.minecraft.world.phys.shapes.DiscreteCubeMerger.forMergedIndexes
+            21    8.400%  net.minecraft.class_259$$Lambda$949+0x000000010058b260.1190150603.merge
+            21    8.400%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$3
+            17    6.800%  net.minecraft.class_259$$Lambda$950+0x000000010058b480.1228179933.merge
+            17    6.800%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$2
+            12    4.800%  net.minecraft.class_259$$Lambda$951+0x000000010058b6a0.2123460034.merge
+            12    4.800%  net.minecraft.server.level.ServerChunkCache.blockChanged
+            12    4.800%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$1
+            10    4.000%  net.minecraft.server.level.ChunkHolder.blockChanged
+             9    3.600%  java.util.concurrent.CompletableFuture.getNow
+             9    3.600%  java.util.concurrent.CompletableFuture.reportJoin
+             9    3.600%  net.minecraft.server.level.ChunkHolder.getTickingChunk
+             4    1.600%  dev.fpu.Query.fast
+             4    1.600%  net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape.lastFull
+             2    0.800%  dev.fpu.Preflight.select
+             2    0.800%  it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap.get
+             2    0.800%  net.minecraft.server.level.ChunkMap.getVisibleChunkIfPresent
+
+jdk.NativeMethodSample  server=36  tick=0  excludedTruncated=0  total=0 samples
+
+jdk.CPUTimeSample  server=0  tick=0  excludedTruncated=0  total=0 samples
+
+jdk.ObjectAllocationSample  server=11230  tick=2070  excludedTruncated=9  total=715880992 sampled weight (estimated bytes)
+dev.fpu.* 21040864 (2.939%)   ServerLevel.sendBlockUpdated 715880992 (100.000%)   both 21040864 (2.939%)
+
+Allocated classes
+     396372248   55.368%  net.minecraft.world.phys.shapes.CubePointRange
+      84339480   11.781%  net.minecraft.world.phys.shapes.DiscreteCubeMerger
+      59369216    8.293%  net.minecraft.class_259$$Lambda$951+0x000000010058b6a0.2123460034
+      47253832    6.601%  net.minecraft.class_259$$Lambda$950+0x000000010058b480.1228179933
+      39176968    5.473%  it.unimi.dsi.fastutil.objects.ObjectArrayList$1
+      37683296    5.264%  net.minecraft.class_259$$Lambda$949+0x000000010058b260.1190150603
+      27221920    3.803%  it.unimi.dsi.fastutil.objects.ObjectArrayList
+      20517160    2.866%  java.util.ArrayList$Itr
+       1045360    0.146%  [B
+        525176    0.073%  java.util.Optional
+        523712    0.073%  net.minecraft.world.phys.Vec3
+        523704    0.073%  org.objectweb.asm.SymbolTable$Entry
+        523656    0.073%  net.minecraft.world.level.pathfinder.Node
+        521656    0.073%  net.minecraft.core.BlockPos
+        282152    0.039%  java.util.HashMap$KeyIterator
+          1456    0.000%  net.minecraft.class_8$$Lambda$5428+0x0000000100c9ee20.163913723
+
+Self
+     336461576   47.000%  net.minecraft.world.phys.shapes.CubeVoxelShape.getCoords
+     144306344   20.158%  java.lang.invoke.DirectMethodHandle.allocateInstance
+      84339480   11.781%  net.minecraft.world.phys.shapes.Shapes.createIndexMerger
+      59910672    8.369%  net.minecraft.world.phys.shapes.DiscreteCubeMerger.<init>
+      39176968    5.473%  it.unimi.dsi.fastutil.objects.ObjectArrayList.listIterator
+      27221920    3.803%  net.minecraft.server.level.ServerLevel.sendBlockUpdated
+      20517160    2.866%  java.util.ArrayList.iterator
+       1045360    0.146%  java.lang.StringUTF16.compress
+        525176    0.073%  java.util.Optional.of
+        523712    0.073%  net.minecraft.world.entity.ai.navigation.PathNavigation.shouldRecomputePath
+        523704    0.073%  org.objectweb.asm.SymbolTable.addConstantNameAndType
+        523656    0.073%  net.minecraft.world.level.pathfinder.NodeEvaluator.lambda$getNode$0
+        521656    0.073%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors
+        282152    0.039%  java.util.HashMap$KeySet.iterator
+          1456    0.000%  jdk.internal.misc.Unsafe.allocateInstance
+
+Inclusive
+     715880992  100.000%  java.lang.Thread.run
+     715880992  100.000%  net.minecraft.server.MinecraftServer$$Lambda$4798+0x0000000100b47850.1966168003.run
+     715880992  100.000%  net.minecraft.server.MinecraftServer.lambda$spin$2
+     715880992  100.000%  net.minecraft.server.MinecraftServer.runServer
+     715880992  100.000%  net.minecraft.server.MinecraftServer.tickChildren
+     715880992  100.000%  net.minecraft.server.MinecraftServer.tickServer
+     715880992  100.000%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+     715880992  100.000%  net.minecraft.server.level.ServerLevel.sendBlockUpdated
+     715880992  100.000%  net.minecraft.server.level.ServerLevel.tick
+     715880992  100.000%  net.minecraft.world.level.Level.setBlock
+     712983008   99.595%  com.mojang.brigadier.CommandDispatcher.execute
+     712983008   99.595%  java.util.Optional.ifPresent
+     712983008   99.595%  net.minecraft.class_231$$Lambda$5490+0x0000000100cb6ac0.665149228.accept
+     712983008   99.595%  net.minecraft.class_3119$$Lambda$4274+0x0000000100a83298.1748202253.run
+     712983008   99.595%  net.minecraft.commands.CommandFunction$CommandEntry.execute
+     712983008   99.595%  net.minecraft.commands.arguments.blocks.BlockInput.place
+     712983008   99.595%  net.minecraft.server.ServerFunctionManager$ExecutionContext.runTopCommand
+     712983008   99.595%  net.minecraft.server.ServerFunctionManager$QueuedCommand.execute
+     712983008   99.595%  net.minecraft.server.ServerFunctionManager.execute
+     712983008   99.595%  net.minecraft.server.commands.SetBlockCommand.lambda$register$1
+     712983008   99.595%  net.minecraft.server.commands.SetBlockCommand.setBlock
+     712983008   99.595%  net.minecraft.server.level.ServerLevel.tickTime
+     712983008   99.595%  net.minecraft.world.level.timers.FunctionCallback.handle
+     712983008   99.595%  net.minecraft.world.level.timers.FunctionCallback.lambda$handle$0
+     712983008   99.595%  net.minecraft.world.level.timers.TimerQueue.tick
+     625018072   87.308%  net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty
+     336461576   47.000%  net.minecraft.world.phys.shapes.CubeVoxelShape.getCoords
+     221286848   30.911%  net.minecraft.world.phys.shapes.VoxelShape.get
+     144307800   20.158%  java.lang.invoke.DirectMethodHandle.allocateInstance
+     144250152   20.150%  net.minecraft.world.phys.shapes.Shapes.createIndexMerger
+     112967512   15.780%  net.minecraft.world.phys.shapes.VoxelShape.min
+     108319336   15.131%  net.minecraft.world.phys.shapes.VoxelShape.max
+     106623048   14.894%  net.minecraft.class_259$$Lambda$949+0x000000010058b260.1190150603.merge
+     106623048   14.894%  net.minecraft.world.phys.shapes.DiscreteCubeMerger.forMergedIndexes
+     106623048   14.894%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$3
+      59910672    8.369%  net.minecraft.world.phys.shapes.DiscreteCubeMerger.<init>
+      59369216    8.293%  java.lang.invoke.LambdaForm$DMH+0x0000000100589c00.437839498.newInvokeSpecial
+      59369216    8.293%  java.lang.invoke.LambdaForm$MH+0x0000000100323400.1287606099.linkToTargetMethod
+      59369216    8.293%  net.minecraft.class_259$$Lambda$950+0x000000010058b480.1228179933.merge
+      59369216    8.293%  net.minecraft.world.phys.shapes.Shapes.lambda$joinIsNotEmpty$2
+      47253832    6.601%  java.lang.invoke.LambdaForm$DMH+0x0000000100588c00.861438042.newInvokeSpecial
+      47253832    6.601%  java.lang.invoke.LambdaForm$MH+0x0000000100589400.1680568790.linkToTargetMethod
+      39176968    5.473%  it.unimi.dsi.fastutil.objects.AbstractObjectList.iterator
+      39176968    5.473%  it.unimi.dsi.fastutil.objects.AbstractObjectList.listIterator
+      39176968    5.473%  it.unimi.dsi.fastutil.objects.ObjectArrayList.listIterator
+      37683296    5.264%  java.lang.invoke.Invokers$Holder.linkToTargetMethod
+      37683296    5.264%  java.lang.invoke.LambdaForm$DMH+0x0000000100385400.1138845999.newInvokeSpecial
+      21040864    2.939%  dev.fpu.Query.fast
+      20517160    2.866%  java.util.ArrayList.iterator
+       2897984    0.405%  net.minecraft.class_2667$$Lambda$5087+0x0000000100c15000.705610224.tick

@@ -1,0 +1,13 @@
+### initial-split
+[19:21:56] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[19:23:33] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:23:36] [Server thread/INFO]: Done (2.155s)! For help, type "help"
+[19:23:39] [Server thread/INFO]: [Not Secure] [Server] FPU_BUILT
+[19:23:39] [Server thread/INFO]: Stopping server
+### split-1-without
+[19:23:55] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[19:25:15] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0
+[19:25:17] [Server thread/INFO]: Done (1.497s)! For help, type "help"
+[19:25:22] [Server thread/INFO]: [Not Secure] [Server] FPU_START
+[19:25:27] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH
+[19:25:27] [Server thread/INFO]: Stopping server

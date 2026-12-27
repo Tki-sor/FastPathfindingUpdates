@@ -1,0 +1,35 @@
+{
+  "mode": "external clock",
+  "order": [
+    "vanilla",
+    "fabric",
+    "fpu"
+  ],
+  "version": "0.3.0",
+  "changes": 5000,
+  "warmup": 24,
+  "samples": 40,
+  "rounds": 5,
+  "heap": "2G",
+  "cpu": 3,
+  "mc": "1.20.1",
+  "pos": "1 100 1",
+  "villages": [
+    0,
+    192,
+    384
+  ],
+  "villagers": 288,
+  "burstSha256": "323b572525782ce77dde40f096d972c87aecdd270d30e2e80f9b0ed9be29926a",
+  "java": "openjdk 17.0.8 2023-07-18 LTS\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+  "serverSha1": "84194a2f286ef7c14ed7ce0090dba59902951553",
+  "modSha256": "28a755ae4bfacb9acb6fe39f2b2b3ce3f95fe5d3a2aab3f731ae43718c5ff748",
+  "loaderSha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+  "worldSha256": "5d792023e6883eb9275778904b59298644a9b97f46931d4503a1580af392a5a3",
+  "settling": {
+    "initialTicks": 120,
+    "retryTicks": 10,
+    "loadedChunkChecks": 48,
+    "consecutiveChecks": 3
+  }
+}

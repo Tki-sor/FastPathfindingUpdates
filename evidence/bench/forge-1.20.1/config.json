@@ -1,0 +1,28 @@
+{
+  "version": "1.20.1",
+  "launch": [
+    "-XX:TieredStopAtLevel=1",
+    "-XX:ActiveProcessorCount=3",
+    "@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt",
+    "nogui"
+  ],
+  "seed": "12001384",
+  "heap": "2G",
+  "pairs": 1,
+  "warmup": 150,
+  "ticks": 100,
+  "grid": 32,
+  "scenes": [
+    "split"
+  ],
+  "modes": [
+    "observe",
+    "shadow",
+    "active"
+  ],
+  "yielded": false,
+  "trace": true,
+  "java": "openjdk 17.0.8 2023-07-18 LTS\r\nOpenJDK Runtime Environment Microsoft-8035246 (build 17.0.8+7-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-8035246 (build 17.0.8+7-LTS, mixed mode)",
+  "fpuSha256": "fed3f5ac138ba77f12de067281fe544c06958946bd4a44d9d30bef4a38e5f161",
+  "otherMods": {}
+}

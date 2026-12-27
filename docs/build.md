@@ -38,7 +38,7 @@ foreach ($v in '1.20.1','1.21.1','26.1.2','26.4.1','26.4') {
 ./tools/loaders/controls.ps1
 ./tools/loaders/inspect.ps1
 ./gradlew.bat build
-node --test tools/bench/test.mjs
+node --test tools/bench/test.mjs tools/bench/port-summary-test.mjs tools/bench/instrument-test.mjs
 ```
 
 `setup.mjs` 校验下载的官方捆绑包并解开内层专用服，建立 `.servers/fabric-<游戏版本>/`。Forge 和 NeoForge 由各自的安装器生成目录。控制组的 Lithium 与 Canary 保存在 `.cache/compat/`。这些脚本不会修改系统 Java 或将模组安装到现有游戏。为每个服务器模板准备用户已经接受的 [Minecraft EULA](https://aka.ms/MinecraftEULA) 后才能运行下列测试。

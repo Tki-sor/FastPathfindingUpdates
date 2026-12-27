@@ -1,27 +1,33 @@
-✔ the two clocks around each sprint must agree and both groups must be distinct (47.439ms)
-✔ exactly 6000 consecutive measured ticks, excluding both ordinary tails (113.556ms)
-✔ Data.Time must be a unique top-level long in the Data compound (3.1777ms)
-✔ only measured queries count, nested serials may finish out of order (2.9931ms)
-✔ missing and reversed pairs cannot enter a summary (1.1675ms)
-✔ combined reports require identical inputs, unique trials and alternating starts (10167.0854ms)
-✔ pulse plans use the current project version or an explicit older release (4780.2966ms)
-✔ sprint reports validate the installed release and its expected hooks (15821.8971ms)
-✔ partial diagnostic groups validate only enabled, version-matched hooks (2.6035ms)
-✔ CPU and allocation diagnostics require synchronous ordered Server thread events (29.721ms)
-✔ two isolated servers synchronize commands and measure only actual intersection (2.3515ms)
-✔ per-class evidence preserves exact hit, candidate and check counts (3.9675ms)
-✔ generate complete functions for each supported target and scene (733.1313ms)
-✔ nearest rank, exact window, raw counters, no fake samples (38.7088ms)
-✔ 1.20.1 tick history recovers every ring phase, wraps and equal time slots (131.5144ms)
-✔ 1.20.1 history refuses ambiguous, missing, stale, malformed and out-of-band writes (12.6501ms)
-✔ 1.20.1 timing pack uses live AI, checks every piston and rejects fractional windows (134.4839ms)
-✔ mounted plan invalidates in the same tick and only comes back on the exact cart (10.2808ms)
-✔ tick comparison needs matching artifacts, paired order, raw history and overlapping windows (41.9394ms)
-ℹ tests 19
+✔ the two clocks around each sprint must agree and both groups must be distinct (15.7179ms)
+✔ exactly 6000 consecutive measured ticks, excluding both ordinary tails (45.064ms)
+✔ Data.Time must be a unique top-level long in the Data compound (4.943ms)
+✔ only measured queries count, nested serials may finish out of order (4.4944ms)
+✔ missing and reversed pairs cannot enter a summary (1.9742ms)
+✔ summaries expose a launch-order effect and a win driven by a single pair (20.7477ms)
+✔ pulse vanilla summary recomputes timing and cross-checks raw logs (15.1066ms)
+✔ pulse loader summary recomputes timing and cross-checks raw logs (5.115ms)
+✔ sprint vanilla summary recomputes timing and cross-checks raw logs (7.3754ms)
+✔ sprint loader summary recomputes timing and cross-checks raw logs (5.1305ms)
+✔ combined reports require identical inputs, unique trials and alternating starts (1604.636ms)
+✔ pulse plans use the current project version or an explicit older release (792.3622ms)
+✔ sprint reports validate the installed release and its expected hooks (5315.8639ms)
+✔ partial diagnostic groups validate only enabled, version-matched hooks (4.6388ms)
+✔ CPU and allocation diagnostics require synchronous ordered Server thread events (73.0926ms)
+✔ two isolated servers synchronize commands and measure only actual intersection (5.545ms)
+✔ per-class evidence preserves exact hit, candidate and check counts (10.5161ms)
+✔ generate complete functions for each supported target and scene (2100.4202ms)
+✔ nearest rank, exact window, raw counters, no fake samples (56.721ms)
+✔ 1.20.1 tick history recovers every ring phase, wraps and equal time slots (413.4818ms)
+✔ 1.20.1 history refuses ambiguous, missing, stale, malformed and out-of-band writes (88.7892ms)
+✔ 1.20.1 timing pack uses live AI, checks every piston and rejects fractional windows (345.6141ms)
+✔ mounted plan invalidates in the same tick and only comes back on the exact cart (39.5183ms)
+✔ tick comparison needs matching artifacts, paired order, raw history and overlapping windows (118.1392ms)
+✔ independent sprint histories bind game markers, agent hash and exact tick range (96.891ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 19
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 32687.0392
+ℹ duration_ms 11669.9228

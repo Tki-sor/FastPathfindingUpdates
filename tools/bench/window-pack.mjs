@@ -32,21 +32,25 @@ export function windowPack(folder,cfg) {
   fn('run',['schedule function fpu_bench:on 20t replace','schedule function fpu_bench:warm '+cfg.warmup+'t replace']);
   fn('warm',[...check,'say PORT_WARM']);
   fn('go',['schedule function fpu_bench:begin 2t replace']);
-  fn('begin',['scoreboard players set #part fpubench 0',
+  timingFunctions(fn,cfg.ticks,'begin');
+  fn('finish',[...check,'say PORT_FINISH']);
+}
+
+export function timingFunctions(fn,ticks,first) {
+  const parts=ticks/stride;
+  assert(Number.isInteger(parts) && parts>0);
+  fn(first,['scoreboard players set #part fpubench 0',
     'execute store result score #last fpubench run time query gametime','say FPU_TICKS_BEGIN',
     'schedule function fpu_bench:sample '+stride+'t replace']);
-  const parts=cfg.ticks/stride;
-  assert(Number.isInteger(parts) && parts>0);
   fn('sample',[
     'execute store result score #now fpubench run time query gametime',
     'scoreboard players operation #gap fpubench = #now fpubench',
     'scoreboard players operation #gap fpubench -= #last fpubench',
-    'execute unless score #gap fpubench matches '+stride+' run say PORT_INVALID_INTERVAL',
+    'execute unless score #gap fpubench matches '+stride+' run say '+(first==='begin'?'PORT':'FPU')+'_INVALID_INTERVAL',
     'scoreboard players operation #last fpubench = #now fpubench',
     'scoreboard players add #part fpubench 1',
     'execute if score #part fpubench matches '+parts+' run say FPU_TICKS_END',
     'execute unless score #part fpubench matches '+parts+' run say FPU_TICKS_SAMPLE',
     'execute unless score #part fpubench matches '+parts+' run schedule function fpu_bench:sample '+stride+'t replace'
   ]);
-  fn('finish',[...check,'say PORT_FINISH']);
 }

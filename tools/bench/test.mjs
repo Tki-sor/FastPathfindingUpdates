@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { compareWindows } from './sprint-window-report.mjs';
 import { createHash } from 'node:crypto';
 import { passengerSummary } from './vehicle.mjs';
 import { windowSummary } from './window-report.mjs';
@@ -360,5 +361,50 @@ test('tick comparison needs matching artifacts, paired order, raw history and ov
     const damaged=structuredClone(rows);
     change(damaged);
     assert.throws(()=>validate(damaged));
+  }
+});
+
+test('independent sprint histories bind game markers, agent hash and exact tick range',()=>{
+  const base=['-Xms2G','-Xmx2G','-XX:ActiveProcessorCount=3','-javaagent:tick-window.jar'];
+  const cfg={version:'26.4.1',scenes:['split'],modes:['vanilla','active'],pairs:1,
+    mod:'fastpathfindingupdates-fabric-26.4.1-0.6.0.jar',profile:'window',independentStarts:true,aligned:false,
+    lanes:'auto',rigChecks:'extended',windowSha256:'e'.repeat(64),warmup:1200,ticks:120,
+    serverSha256:'ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96',
+    heap:'2G',processors:3,args:{active:[...base,'-cp','libs/*;server.jar','net.fabricmc.loader.impl.launch.knot.KnotServer','nogui'],
+      vanilla:[...base,'-jar','server.jar','nogui']}};
+  const rows=[],raw=new Map();
+  const command='tick sprint 120t',clock='time query gametime';
+  const gameTime='The game time is 2000 tick(s)',sprint='The game is sprinting';
+  const completion='Sprint completed with 100 ticks per second, or 10.00 ms per tick';
+  for(const [lane,mode] of cfg.modes.entries()) {
+    const bytes=Buffer.from(serialize(syntheticHistory(19+lane,3).frames));
+    raw.set(mode,bytes);
+    const messages=['Starting Minecraft server on 127.0.0.1:0','FPU_READY 96',sprint,completion,
+      'FPU_RIG 96 12','FPU_START',gameTime,sprint,gameTime,'FPU_TICKS_BEGIN','FPU_TICKS_SAMPLE',
+      'FPU_TICKS_SAMPLE',completion,'FPU_TICKS_END','FPU_RIG 96 12','FPU_FINISH'];
+    if(mode==='active') messages.unshift('Loading Minecraft 26.4.1 with Fabric Loader',
+      '[FPU] fabric-26.4.1 mode=ACTIVE stats=false','[FPU] linked source=1 check=1 recompute=1 fast=true',
+      ...hotMarkers('0.6.0').map(h=>'[FPU] '+h));
+    const measure=ticks=>({ticks,gameTps:100,gameMeanMspt:10,wallMs:ticks*10});
+    rows.push({scene:'split',mode,pair:1,lane,timedStart:700+lane*11,
+      waitMs:{warmup:0,ticks:0},warmup:measure(1200),ticks:measure(120),messages,
+      commands:['function fpu_bench:trial','tick sprint 1200t','function fpu_bench:start',
+        clock,'schedule function fpu_bench:capture 1t replace',command,clock,'tick query','function fpu_bench:finish','stop'],
+      windowSha256:createHash('sha256').update(bytes).digest('hex'),history:tickWindow(bytes.toString(),cfg.ticks)});
+  }
+  const run=(c,r)=>compareWindows(c,r,item=>raw.get(item.mode))[0];
+  const found=run(cfg,rows);
+  assert.equal(found.all.vanilla.ticks,120);
+  assert.equal(found.withoutMarkers.active.ticks,117);
+  assert.equal(found.trials[0].overlapMs,1189);
+  for (const edit of [
+    c=>c.args.active.unshift('-Dfpu.stats=true'),
+    (c,r)=>r[1].history.all.p99++,(c,r)=>r[0].messages[8]='The game time is 2001 tick(s)',
+    (c,r)=>r[0].messages.splice(10,1),(c,r)=>r[0].messages[4]='FPU_RIG 96 11',
+    (c,r)=>r[1].waitMs.ticks=1,(c,r)=>r[1].commands[4]='wrong schedule'
+  ]) {
+    const copy=structuredClone([cfg,rows]);
+    edit(...copy);
+    assert.throws(()=>run(...copy));
   }
 });

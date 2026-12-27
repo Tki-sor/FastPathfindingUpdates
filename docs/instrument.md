@@ -15,7 +15,7 @@
 
 ```powershell
 $mod = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar'
-$base = @('--java', "$env:JAVA25_HOME/bin/java.exe", '--mod', $mod, '--reuse', '.servers/duel06b', '--scenes', 'split,array')
+$base = @('--java', "$env:JAVA25_HOME/bin/java.exe", '--mod', $mod, '--reuse', '.servers/duel06f', '--scenes', 'split,array')
 node tools/bench/instrument.mjs @base --plan
 node tools/bench/instrument.mjs @base --out .servers/instrument06 --warmup 1200 --ticks 6000 --pairs 1
 node tools/bench/instrument-report.mjs .servers/instrument06/evidence
@@ -42,3 +42,26 @@ node --test tools/bench/instrument-test.mjs
 - `fpu-queries.csv.gz` 保留候选前集合大小、候选数、实际判定数、判定命中并进入重算的次数，以及维护、查找、排序、判定、重算五阶段的纳秒数。重算次数不代表成功找到新路径。`queries.sums` 和 `queries.mean` 分别为测量区间总数和每次更新的均值。校验按世界追踪连续查询序号，允许嵌套查询先结束。`moving` 无活塞，active 测量区间应有零次更新。
 
 若日志提示 `Sprint command straddled two game ticks`、实验中断或数据不一致，请检查对应试验的 `console.log`。只汇总全部配对均通过校验的批次。
+
+## 公开记录与本机记录
+
+`instrument-public.mjs` 在本机先验证完整记录、存档和日志，再导出供复算的最小集合。只保留刻号、时间标记、原始计时与查询值、摘要和哈希。查询 CSV 按最多 125,000 条一份拆开，每份各有一行表头。发布目录不含世界文件或完整控制台。没有原始存档时仍可从标记和连续刻号复算统计值，无法独立读取存档中的 `Data.Time`。
+
+```powershell
+node tools/bench/instrument-public.mjs .servers/instrument06/evidence build/instrument-public
+node tools/bench/instrument-public.mjs build/instrument-public
+```
+
+## 关闭模组统计的完整分位数
+
+另有一组官方原版与默认 FPU 双端测试，沿用[整服测试](bench.md)的游戏、Java、存档和场地检查，额外在两边加载同一个只读探针。它使用游戏内置 `tickTimes` 记录，不启用模组统计或查询回调。这里两个进程同时启动，各自就绪后直接开始预热和计时。这样预热较快的进程不会为了等另一侧而多运行数秒。启动先后交替，计时区间可能只部分重叠。
+
+```powershell
+./tools/bench/window.ps1
+$jar = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar'
+node tools/bench/sprint.mjs --java "$env:JAVA25_HOME/bin/java.exe" --mod $jar --out .servers/full06 --reuse .servers/worlds06 --warmup 1200 --ticks 6000 --pairs 3 --scenes 'split,array' --modes 'vanilla,active' --lanes auto --profile window
+node tools/bench/sprint-window-report.mjs .servers/full06 build/full06
+node tools/bench/sprint-window-report.mjs build/full06
+```
+
+在同一刻内发出起止时间查询、下一刻开始取样的调度命令和 `tick sprint`。第一帧在加速的第一刻内读取前一个已完成刻的历史。之后每隔 40 刻读取一次，最后一帧包含最后一个测量刻。验证两次命令时间一致、每次采样相距 40 刻、环中只有相应连续区间被改写。本机读数探针不会更改类、安装字节码变换或打开远程 JMX。主结果取全部样本，另算去掉所有取样刻后的分位数。两组均有采样开销，与无探针对照分开存放。

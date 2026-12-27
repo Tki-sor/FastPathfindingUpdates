@@ -1,5 +1,7 @@
 // Console-only measurements on unmodified 26.4.1 and Fabric. Each trial
 // gets a fresh JVM and a fresh copy of the same loaded scenario.
+import { timingFunctions } from './window-pack.mjs';
+import { stride,tickWindow } from './history.mjs';
 import { PairGate } from './paired.mjs';
 import { hotMarkers } from './markers.mjs';
 import { strict as assert } from 'node:assert';
@@ -7,7 +9,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   appendFileSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync,
-  readFileSync, readdirSync, realpathSync, writeFileSync
+  readFileSync, readdirSync, realpathSync, renameSync, writeFileSync
 } from 'node:fs';
 import { basename, delimiter, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -52,7 +54,7 @@ assert(/^\d+[MG]$/i.test(cfg.heap), 'Invalid heap');
 // scheduler remains in control unless two explicit Windows masks are given.
 if (flags.lanes) {
   assert.equal(cfg.modes.length, 2);
-  assert(!flags.profile);
+  assert(!flags.profile || flags.profile==='window');
   cfg.lanes = flags.lanes;
   cfg.aligned = true;
 }
@@ -67,7 +69,17 @@ if (flags.lanes && flags.lanes !== 'auto') {
   assert.equal(cfg.lanes[0] & cfg.lanes[1], 0);
 }
 if (flags.profile) {
-  assert.equal(flags.profile, 'jfr');
+  assert(['window','jfr'].includes(flags.profile));
+  if(flags.profile==='window') {
+    assert(flags.lanes==='auto' && cfg.ticks%stride===0 && cfg.warmup>=100);
+    assert.deepEqual(cfg.modes.toSorted(),['active','vanilla']);
+    cfg.windowSha256=digest('build/tick-window.jar');
+    // Complement the shared-start trials: both JVMs launch together but
+    // each proceeds as soon as its own rig and warmup have passed. A
+    // faster warmup cannot add dozens of seconds of uncounted AI ticks.
+    cfg.aligned=false;
+    cfg.independentStarts=true;
+  }
   cfg.profile = flags.profile;
 }
 assert(/^eula=true\s*$/mi.test(read(join(template, 'eula.txt'))), 'Use an EULA-approved server template');
@@ -142,6 +154,7 @@ function sprintPack(world, scene) {
       fn('validated_'+name,['schedule clear fpu_bench:'+name,'function fpu_bench:rig',...checks]);
     } else fn(name,['function fpu_bench:rig',...checks]);
   }
+  if(cfg.profile==='window') timingFunctions(fn,cfg.ticks,'capture');
   fn('load', ['# Started by the external controller after server initialization.']);
   fn('trial', [...trial.filter(s => s.startsWith('forceload add ')), 'schedule function fpu_bench:ready 20t']);
   fn('ready', [
@@ -176,6 +189,11 @@ for (const mode of cfg.modes) {
   copyFileSync(server, join(dir, 'server.jar'));
   copyFileSync(join(template, 'eula.txt'), join(dir, 'eula.txt'));
   const args = [`-Xms${cfg.heap}`, `-Xmx${cfg.heap}`, `-XX:ActiveProcessorCount=${cfg.processors}`];
+  if(cfg.profile==='window') {
+    copyFileSync('build/tick-window.jar',join(dir,'tick-window.jar'));
+    assert.equal(digest(join(dir,'tick-window.jar')),cfg.windowSha256);
+    args.push('-javaagent:tick-window.jar');
+  }
   if (mode === 'vanilla') {
     args.push('-jar', 'server.jar');
   } else {
@@ -204,7 +222,9 @@ async function trial(scene, pair, mode, lane, gate) {
   const world = join(dir, name);
   cpSync(join(out, 'initial-' + scene), world, { recursive: true });
   assert.equal(treeDigest(world), cfg.worlds[scene], 'Snapshot changed');
-  writeFileSync(join(dir, 'server.properties'), properties(name, cfg.seed));
+  const history=cfg.profile==='window';
+  if(history) assert(!existsSync(join(dir,'tick-window.csv')),'Stale timing snapshots');
+  writeFileSync(join(dir, 'server.properties'),properties(name,cfg.seed)+(history?'enable-jmx-monitoring=true\n':''));
   if (mode !== 'vanilla') {
     assert.deepEqual(readdirSync(join(dir, 'mods')).filter(f => f.endsWith('.jar')), mode === 'active' ? [cfg.mod] : []);
     if (mode === 'active') assert.equal(digest(join(dir,'mods',cfg.mod)), cfg.fpuSha256);
@@ -214,15 +234,15 @@ async function trial(scene, pair, mode, lane, gate) {
   console.log(new Date().toISOString(), name);
   await new Promise((resolve, reject) => {
     const args = cfg.args[mode].slice();
-    if (flags.profile) {
+    if (flags.profile==='jfr') {
       args.unshift('-XX:FlightRecorderOptions=stackdepth=96',
         '-XX:StartFlightRecording=settings=profile,jdk.ExecutionSample#period=2ms,dumponexit=true,filename=../' + name + '/ticks.jfr');
     }
     const child = spawn(java, args, { cwd: dir, windowsHide: true });
     let state = 'boot', sent, began, timer, kill, failure;
-    function send(command) {
-      row.commands.push(command);
-      child.stdin.write(command + '\n');
+    function send(...commands) {
+      row.commands.push(...commands);
+      child.stdin.write(commands.join('\n') + '\n');
     }
     function stop(error) {
       failure ??= error;
@@ -245,6 +265,10 @@ async function trial(scene, pair, mode, lane, gate) {
     }
     function align(phase) {
       if (!gate) return sprint(phase);
+      if (cfg.independentStarts) {
+        row.waitMs[phase]=0;
+        return sprint(phase);
+      }
       const waiting = performance.now();
       state = 'align-' + phase;
       timeout(780_000);
@@ -273,7 +297,12 @@ async function trial(scene, pair, mode, lane, gate) {
       began = undefined;
       timeout(120_000 + cfg[phase] * 250);
       sent = performance.now();
-      send('tick sprint ' + cfg[phase] + 't');
+      const command='tick sprint '+cfg[phase]+'t';
+      if(history && phase==='ticks') {
+        // DedicatedServer receives this batch after the level tick. Starting
+        // the capture on the next tick aligns it with the first sprint tick.
+        send('time query gametime','schedule function fpu_bench:capture 1t replace',command,'time query gametime');
+      } else send(command);
     }
     function line(s) {
       const now = performance.now();
@@ -281,6 +310,7 @@ async function trial(scene, pair, mode, lane, gate) {
       if (kill) return;
       if (/FPU_INVALID|shadow mismatch|Failed to load function fpu_bench|Unknown function.*fpu_bench|Interrupted the current tick sprint|Exception in server tick loop/.test(s)) return stop(s);
       if (/\[FPU\]|FPU_(READY|RIG|START|FINISH)|The game is sprinting|Sprint completed|Percentiles:|Starting Minecraft server on|Loading Minecraft 26\.4\.1 with Fabric Loader/.test(s)) row.messages.push(s.trim());
+      if(history && /FPU_TICKS_|The game time is /.test(s)) row.messages.push(s.trim());
       if (state === 'boot' && /Done \([\d.,]+s\)!/.test(s)) {
         state = 'loading';
         timeout(60_000);
@@ -343,6 +373,16 @@ async function trial(scene, pair, mode, lane, gate) {
   }
   assert(!readdirSync(join(dir, 'logs')).some(f => f.startsWith('fpu-')), 'Unexpected diagnostic files');
   assert(row.recentMspt?.sample > 0, 'Missing tick query feedback');
+  if(history) {
+    const times=[...output.matchAll(/The game time is (\d+) tick\(s\)/g)].map(m=>+m[1]);
+    assert.equal(times.length,2);
+    assert.equal(times[0],times[1],'Sprint command straddled two ticks');
+    const file=join(evidence,'tick-window.csv');
+    renameSync(join(dir,'tick-window.csv'),file);
+    row.windowSha256=digest(file);
+    row.history=tickWindow(read(file),cfg.ticks);
+    console.log(name,'tick p95/p99',row.history.all.p95,row.history.all.p99);
+  }
   json(join(evidence, 'result.json'), row);
   appendFileSync(join(out, 'runs.ndjson'), JSON.stringify(row) + '\n');
   console.log(name, row.ticks);

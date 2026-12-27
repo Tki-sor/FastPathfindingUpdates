@@ -1,70 +1,84 @@
-# 本地独立服复现
+# 专用服务器基准复现
 
-## 关闭统计的性能对照
+先按[构建说明](build.md)准备各游戏版本的运行模板，并确认已获本地测试的 Minecraft EULA 授权。以下命令在项目根目录用 PowerShell 和 Node.js 24 执行。模板放在 `.servers/<加载器>-<游戏版本>`，每次指定全新的输出目录。测试仅监听 127.0.0.1 的动态端口，关闭 RCON、Query 和远程管理服务。脚本复制专用测试存档，不读取玩家的存档。
 
-运行 `pulse.mjs` 和 `sprint.mjs` 时，三组均不传任何 `-Dfpu.*` 参数。导航使用快速入口，0.5.0 在十个仅装 FPU 的目标上还会加载行为遍历和碰撞优化。脚本检查启动日志及诊断文件，原版直接启动官方服务端，空载 Fabric 为加载器对照。三个组使用同一 Java、相同的堆和活动 CPU 数，均在回环地址开服，每个进程从初始存档的独立副本开始。以下命令在项目根目录执行，测试模板需已获使用者的 Minecraft EULA 授权，每次指定新的输出目录。
+## 正式计时
 
-### 多版本对照及怪物验证
+正式命令不含 `-Dfpu.*`、Java 探针或 JFR。每次从相同初始存档的独立副本启动独立 JVM。对照组使用同一版本的 Java、2 GiB 堆和 `-XX:ActiveProcessorCount=3`。用 `vanilla` 表示直接运行官方服务端，用 `loader` 表示相同加载器且没有模组。两组都与只装 FPU 的默认配置对比。先按启动日志确认 `mode=ACTIVE stats=false`、导航快速入口和各个优化的安装次数，再检查未出现诊断文件。
 
-先按[构建步骤](build.md)准备测试模板。这里的批次 `.servers/smoke-b` 必须包含生成好的各目标 `vanilla` 世界。其他批次名用 `--snapshots` 指定。每个目标对照同一个加载器空目录与仅安装 FPU，两边分别复制相同的双村庄存档，校验文件树、JAR 和启动命令。可用 `--targets forge-1.20.1,fabric-1.21.1` 选择子集，多个批次可一起汇总，每个目标只能出现一次。默认每个目标各一对，用 `--pairs` 增加重复次数，偶数轮反转顺序。
+### 双村庄、活塞阵和对照场景
 
-```powershell
-node tools/bench/ports.mjs --out .servers/ports05legacy --targets 'forge-1.20.1,fabric-1.20.1,neoforge-1.21.1,fabric-1.21.1'
-node tools/bench/ports.mjs --out .servers/ports05new --targets 'neoforge-26.1.2,fabric-26.1.2,neoforge-26.4.1,fabric-26.4.1,neoforge-26.4,fabric-26.4' --simultaneous
-node tools/bench/ports.mjs --report evidence/ports-0.5.0 .servers/ports05legacy .servers/ports05new
-node tools/bench/monsters.mjs --java "$env:JAVA25_HOME/bin/java.exe" --out .servers/monsters05 --evidence evidence/monsters-0.5.0
-```
-
-0.5.0 的 1.20.1、1.21.1 首轮按默认顺序。为检查顺序敏感性，另外做如下两种实验。延长预热和改变进程运行方式的实验分别保留，避免把它们当成同一组重复测量。下列每条命令都应单独运行，勿在同一时间手工开启其他测试。
+26.4.1 的主对比使用 Fabric 0.20.1 与官方原版。首次复现可以先生成五个初始存档。存档复用时检查文件树的名称和内容，包含实体区块、兴趣点和数据包。各进程的随机数流会独立演进。
 
 ```powershell
-node tools/bench/ports.mjs --out .servers/ports05paired --targets 'neoforge-1.21.1,fabric-1.21.1' --simultaneous --order 'active,loader'
-node tools/bench/ports.mjs --report evidence/paired-0.5.0 .servers/ports05paired
-node tools/bench/ports.mjs --out .servers/ports05long --targets fabric-1.20.1 --pulse-warmup 96 --samples 40 --pairs 2 --order 'active,loader'
-node tools/bench/ports.mjs --report evidence/pulse-long-0.5.0 .servers/ports05long
+$java = "$env:JAVA25_HOME/bin/java.exe"
+$mod = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar'
+node tools/bench/run.mjs --java $java --server .servers/fabric-26.4.1 --version 26.4.1 --out .servers/worlds06 --scenes 'split,array,dense,moving,small' --modes without --prepare-only -- -jar server.jar nogui
+$common = @('--java', $java, '--mod', $mod, '--reuse', '.servers/worlds06', '--warmup', '1200', '--ticks', '6000', '--lanes', 'auto')
+node tools/bench/sprint.mjs @common --out .servers/duel06f --scenes 'split,array' --pairs 1 --modes 'vanilla,active'
+node tools/bench/sprint.mjs @common --out .servers/duel06fmore --scenes 'split,array' --pairs 4 --modes 'active,vanilla'
+node tools/bench/sprint-report.mjs .servers/duel06f build/duel06f
+node tools/bench/sprint-report.mjs .servers/duel06fmore build/duel06fmore
+node tools/bench/combine.mjs build/duel06f build/duel06fmore | Set-Content -Encoding utf8 build/combined.json
+node tools/bench/sprint.mjs @common --out .servers/other06f --scenes 'dense,moving,small' --pairs 5 --modes 'vanilla,active'
+node tools/bench/sprint-report.mjs .servers/other06f build/other06f
 ```
 
-`--simultaneous` 仅适用于 sprint。两台服务器分别从同一初始存档的副本启动，不互相等待。每轮按指定顺序启动进程，在同一单调时钟上记录两侧计时的起点和持续时间。报告中的 `startDeltaMs` 为 FPU 开始时刻减去空加载器开始时刻，`overlapMs` 是计时交集长度。两台服务器共享机器资源，重叠程度随启动速度而变。
+本次沿用前批次初始存档，`--reuse` 为 `.servers/bench-fab26,.servers/worlds03a,.servers/worlds03b`。第一处提供双村庄，第二处提供活塞阵，第三处提供其余三种场景。重新生成的世界种子一致，但实体唯一标识与 AI 状态可能不同。每个场景内始终比较同一初始存档。
 
-1.20.1 在 96 名村民的双村庄中测试单刻 5,000 次形状切换，预热 24 批再计时 40 批。其余版本默认预热 1,200 刻，计时 6,000 刻。与下文直接启动官方原版的测试分开报告。怪物测试只验证筛选与重算，单独开启统计，三个区域相隔 128 格，难度普通，夜间，每区 32 只同种怪物，保留 AI。对照与实际筛选各自独立建档。
+- 使用原生 `tick sprint`，去除等待下一刻的休眠，不冻结村民和动物。计时前后按场地核对成员数和 AI。对有活塞的场景，先在计时区间外等指定活塞头完全伸出，再逐一检查所有底座朝向和伸出状态。计时内继续执行定时的活塞开关和断电前抽检。
+- `--lanes auto` 让两个进程共用操作系统调度。两边都就绪后才发送预热命令。两边都完成预热和场地检查后才发正式计时命令。等待期间世界仍按正常速度运行。记录等待时长、两次计时起点的偏移量和交集长度。两台服务器会竞争 CPU，不能把配对测试等同于机器空闲时的单独运行。
+- 每对交换启动先后。第一批后续跑时，要按上一批末轮的相反顺序传入 `--modes`。`combine.mjs` 核对游戏、JVM、JAR、命令、存档、顺序和每轮结果。省略 `--lanes` 可做独立顺序试验，需分开报告。
+- 进程外耗时从收到游戏开始加速的标记到收到完成报告。累计变化率按两组总毫秒数的比值减一计算。平均 MSPT 直接读取游戏报告。`tick query` 的 P50、P95、P99 仅覆盖最近的短样本。需要全 6,000 刻分位数和逐次查询记录时，另运行[逐刻诊断](instrument.md)。
 
-### 同刻高频碰撞变化
+### 各版本的官方原版和空加载器对照
 
-使用 1.20.1、Java 17。先用下文的场景生成器建立 `large` 存档。把对应批次的 `runtime` 目录传给 `--template`，其中应有 `initial-large`。三处各 96 个村民，AI 正常运行。连续三次确认 48 个区块已加载、各村人数正确后才启动测试。每个批次交替放置整块石头和顶部石台阶 5,000 次，在同一游戏刻改变碰撞形状且保持路面高度。每批检查人数、游戏刻和最终方块。Node 进程以单调时钟记录两条控制台标记的接收间隔，包含命令执行、世界更新和日志传递成本。不要把这项负载的百分比直接套用于整服。
+`ports.mjs` 默认从 `.servers/smoke-b` 中的 `<目标>-vanilla/test-world` 复制各目标的双村庄存档。这里的目录名沿用冒烟测试约定，表示空加载器。可通过 `--snapshots` 换成自己的冒烟批次目录。两组都从同一存档起步，重置旧的定时活塞开关，并等待场地连续三次通过装载和村民数量检查。使用 `--reference vanilla` 时还会用本地版本清单核对官方服务端哈希。按加载器区分的比较请使用 `--reference loader`。
 
 ```powershell
-node tools/bench/pulse.mjs --java "$env:JAVA17_HOME/bin/java.exe" --template .servers/large020/runtime --out .servers/pulse05 --order 'vanilla,fabric,fpu' --version 0.5.0 --warmup 24 --samples 40 --rounds 5
-node tools/bench/pulse-report.mjs .servers/pulse05 build/pulse-report
+$legacy = @('--targets','fabric-1.20.1,forge-1.20.1','--pulse-warmup','96','--samples','180')
+$new = @('--targets','neoforge-1.21.1,fabric-1.21.1,neoforge-26.1.2,fabric-26.1.2,neoforge-26.4.1,fabric-26.4.1,neoforge-26.4,fabric-26.4','--warmup','1200','--ticks','6000')
+foreach ($ref in 'loader','vanilla') {
+    node tools/bench/ports.mjs @legacy --out ".servers/${ref}06legacy" --reference $ref --simultaneous --pairs 5
+    node tools/bench/ports.mjs @new --out ".servers/${ref}06new" --reference $ref --simultaneous --pairs 5
+    node tools/bench/ports.mjs --report "build/${ref}06" ".servers/${ref}06legacy" ".servers/${ref}06new"
+    node tools/bench/port-summary.mjs "build/${ref}06" --write
+}
 ```
 
-### 固定游戏刻的全服耗时
+`--simultaneous` 让两个进程同步发出预热和计时命令。1.21.1 和 26.x 运行整服加速测试。1.20.1 没有这一命令，改测 96 名村民同服时每批 5,000 次形状切换。单刻内将同一方块交替设为石头和上半台阶，路面高度不变。取每批开始和结束标记的接收时间差，检查游戏刻、最终方块和下一刻的应答。只累加正式批次的区间。交集不含两次应答间的空档。这个指标包含命令处理和日志传送，不能当作整服 MSPT。
 
-使用 26.4.1、Java 25。先用下文的工具生成对应场景，在 `--reuse` 后传入一份或多份包含初始存档的批次目录。示例中 `.servers/bench-fab26` 提供 split 存档，`.servers/worlds03a` 提供 array 存档，`.servers/worlds03b` 提供额外的 dense、small 和 moving 存档。不使用第三个目录时可以从参数中去掉。各组都通过游戏的 `tick sprint` 运行固定刻数，避免常规 20 TPS 休眠掩盖差异。脚本在启动、预热和计时阶段核验服务端回复。记录游戏报告的平均每刻毫秒数、进程外耗时及 `tick query` 返回的最近一段样本分位数，保留实际样本量。
+### 1.20.1 常规速度下的整服耗时
+
+下列补充测试在两个 JVM 中都启用同一只读计时探针。FPU 统计保持默认关闭。探针不改写字节码，不启动网络 JMX 连接。测试服使用本机平台 MBean 读取游戏已有的 100 个计时槽。游戏循环每完成一刻记录纳秒数，采样时刻尚未写入。每隔 40 刻在服务端线程同步复制一次，验证时间标记、环形槽写入起点、每个窗口的变化范围和完整性。缺帧、重复帧、异步回调以及起点不唯一均判为无效。主结果保留所有刻，另给出剔除采样刻后的结果。指标不含刻间休眠，也不等同于整个进程的运行时间。
 
 ```powershell
-$mod = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.5.0.jar'
-$common = @('--java', "$env:JAVA25_HOME/bin/java.exe", '--mod', $mod, '--reuse', '.servers/bench-fab26,.servers/worlds03a,.servers/worlds03b', '--warmup', '1200', '--ticks', '6000')
-node tools/bench/sprint.mjs @common --out .servers/duel05 --scenes 'split,array' --pairs 1 --modes 'vanilla,active' --lanes auto
-node tools/bench/sprint-report.mjs .servers/duel05 build/duel05
-node tools/bench/sprint.mjs @common --out .servers/duel05more --scenes 'split,array' --pairs 4 --modes 'active,vanilla' --lanes auto
-node tools/bench/sprint-report.mjs .servers/duel05more build/duel05more
-node tools/bench/combine.mjs build/duel05 build/duel05more | Set-Content -Encoding utf8 build/combined.json
-node tools/bench/sprint.mjs @common --out .servers/serial05 --scenes 'split,array' --pairs 1 --modes 'vanilla,active,fabric'
-node tools/bench/sprint-report.mjs .servers/serial05 build/serial05
+./tools/bench/window.ps1
+node tools/bench/run.mjs --server .servers/fabric-1.20.1 --java "$env:JAVA17_HOME/bin/java.exe" --version 1.20.1 --out .servers/legacyWorlds06 --scenes 'split,array' --modes without --prepare-only -- '-XX:ActiveProcessorCount=3' '-XX:TieredStopAtLevel=1' -jar server.jar nogui
+$window = @('--targets','fabric-1.20.1,forge-1.20.1','--reference','vanilla','--simultaneous','--profile','window','--snapshots','.servers/legacyWorlds06','--warmup','1200','--ticks','6000','--pairs','5')
+node tools/bench/ports.mjs @window --out .servers/window06split --scene split
+node tools/bench/ports.mjs @window --out .servers/window06array --scene array
+node tools/bench/ports.mjs --window-report build/window06 .servers/window06split .servers/window06array
 ```
 
-0.5.0 的直接原版复核先跑一对，再交换顺序追加四对。`combine.mjs` 检查每组的版本、存档、JVM、运行命令、模组摘要和跨批次交替顺序，保留每轮原始计时和最近一段样本的分位数。最后两行是可选的单独运行对照。不传 `--lanes` 时各进程依次运行，偶数轮反向。传入 `--lanes auto` 时每对进程近同时启动，仍交换启动顺序，交给操作系统调度。服务器一旦就绪就开始加载测试场景和预热，全程不等待另一组，不冻结实体。两个进程分用独立的服务器目录和存档，计时窗口的开始偏移与重叠长度写入报告。两进程争用主机资源，配对测试与顺序测试需分开解释。只传 `--lanes 273,1092` 这样的具体掩码时才会在 Windows 上限制两个测试进程的逻辑处理器，须根据硬件选择两组等宽且不相交的掩码。
+### 生物与换乘验证
 
-`--profile jfr` 用于单独查找热点，详见[诊断记录](hotspots.md)。禁止将诊断批次混入性能对照。用 `tick query` 得到的百分位数只覆盖最近的游戏刻。
+三个试验独立建服。26.4.1 Fabric 使用普通难度、夜间、无自然生成，保留 AI 和持久化。每种 32 个成员，不同场地区隔 128 格。先运行 shadow，再用 active 检查实际筛选。开启 `fpu.stats` 和 `fpu.species` 读取真实生物类、导航类、候选、判定和重算次数。反复修改同列的部分单独汇总。第三组还有一名乘坐普通矿车的村民。先在矿车中触发更新，接着在同一刻改乘船并重复更新，最后换回矿车，核验失效和恢复。三组数据只用于功能验证。
+
+```powershell
+foreach ($type in 'hostile','mixed','specialized') {
+    node tools/bench/monsters.mjs --population $type --out ".servers/${type}06" --evidence "build/${type}06"
+}
+```
 
 ### 带诊断的功能校验与建档
 
-以下 `run.mjs` 独立采集诊断数据。只生成基础存档时可以使用 `--modes without --pairs 1`，无需模组。
+以下 `run.mjs` 独立采集诊断数据。只生成基础存档时可以使用 `--modes without --prepare-only`，无需模组。
 
-用 Node.js 22 或更新版本，无需安装 npm 包。在仓库根执行下列命令可检查生成器和统计程序，第二个命令只生成数据包。
+用 Node.js 24 或更新版本，无需安装 npm 包。在仓库根执行下列命令可检查生成器和统计程序，第二个命令只生成数据包。
 
 ```powershell
-node --test tools/bench/test.mjs
+node --test tools/bench/test.mjs tools/bench/port-summary-test.mjs tools/bench/instrument-test.mjs
 node tools/bench/run.mjs --plan --version 1.20.1 --out build/bench-plan
 ```
 
@@ -77,7 +91,7 @@ node tools/bench/run.mjs --plan --version 1.20.1 --out build/bench-plan
 ```powershell
 $server = '.servers/forge-1.20.1'
 $java = "$env:JAVA17_HOME/bin/java.exe"
-$jar = 'build/libs/fastpathfindingupdates-forge-1.20.1-0.5.0.jar'
+$jar = 'build/libs/fastpathfindingupdates-forge-1.20.1-0.6.0.jar'
 $common = @('--server', $server, '--java', $java, '--version', '1.20.1', '--mod', $jar)
 $launch = @('--', '@libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt', 'nogui')
 node tools/bench/run.mjs @common --out build/first --scenes split --pairs 1 --modes 'observe,shadow,active' --trace --warmup 200 --ticks 200 @launch
@@ -91,7 +105,7 @@ Fabric 启动参数可用 `@('--', '-jar', 'fabric-server-launch.jar', 'nogui')`
 
 ## 场景
 
-默认运行下表四个场景。另可通过 `--scenes large` 验证稀疏索引，X 为 0、192 和 384 的三个聚落各有 96 名村民，共 288 名，第一处设 12 个活塞，每 10 刻切换。该场景需独立建档。另可选择 `array`，三处聚落不变，第一处改用 32 × 8 个活塞，每 4 刻切换。
+默认运行下表四个场景。另可通过 `--scenes large` 验证三处分散聚落的筛选，X 为 0、192 和 384 的三个聚落各有 96 名村民，共 288 名，第一处设 12 个活塞，每 10 刻切换。该场景需独立建档。另可选择 `array`，三处聚落不变，第一处改用 32 × 8 个活塞，每 4 刻切换。
 
 默认 `--seed 12001384 --heap 2G --grid 32 --warmup 1200 --ticks 6000 --pairs 5`。每个场景先执行一次 `function fpu_bench:prepare`。它等待所有场地区块加载、造村、验证实体数量和床头等样本后保存世界。每一轮都复制同一场景的完整初始存档并启动独立 JVM。奇数对按指定模式顺序执行，偶数对反向。存档中的强加载区、计分板和自动加载函数会在重启后驱动测试。
 
@@ -108,7 +122,7 @@ Fabric 启动参数可用 `@('--', '-jar', 'fabric-server-launch.jar', 'nogui')`
 | `moving` | 同一场地 96 头自由移动的牛 | 采集期不改方块，有查询记录即报错 |
 | `small` | 6 个村民 | 1 个活塞，每 60 刻切换 |
 
-所有村民均有床、制图台和集合钟。每处场地固定加载 4×4 区块。数据包不冻结实体，不调整 tick 速度。活塞顶起并收回路面，以游戏刻调度，在每次断电前检查伸出状态。运行时如出现 `FPU_INVALID_*`、缺少开始或结束标记、缺刻、重复刻等，先查对应轮次的 `console.log`。缩短采样只适用于功能检查。
+所有村民均有床、制图台和集合钟。每处场地固定加载 4×4 区块。数据包不冻结实体。`sprint` 在外部控制台发出命令以移除常规休眠。活塞顶起并收回路面，以游戏刻调度，在每次断电前检查伸出状态。运行时如出现 `FPU_INVALID_*`、缺少开始或结束标记、缺刻、重复刻等，先查对应轮次的 `console.log`。缩短采样只适用于功能检查。
 
 数据包按 [1.20](https://www.minecraft.net/en-us/article/trails-tales-update-out-today-java)、[1.21](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21)、[26.1](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-1)、[26.4](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4) 分别生成，兼顾 [包格式调整](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9) 和 [游戏规则重命名](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-11)。
 

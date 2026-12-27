@@ -1,5 +1,6 @@
 // Combine independently validated sprint-report batches with alternating launch order.
 // node tools/bench/combine.mjs evidence/duel-0.5.0 evidence/duel-more-0.5.0
+import { pairedSpread } from './paired.mjs';
 import { strict as assert } from 'node:assert';
 import { basename, join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -59,6 +60,7 @@ for (const [scene, trials] of groups) {
     faster:trials.filter(t=>t.activeWallMs<t.baselineWallMs).length,
     lowerMean:trials.filter(t=>t.activeGameMeanMspt<t.baselineGameMeanMspt).length,
     lowerRecentP99:trials.filter(t=>t.recent.active.p99<t.recent.vanilla.p99).length,
+    stability:pairedSpread(trials.map(r=>({before:r.baselineWallMs,after:r.activeWallMs,first:r.order[0]}))),
     trials});
 }
 console.log(JSON.stringify({mod:shared.mod,fpuSha256:shared.fpuSha256,results},null,2));

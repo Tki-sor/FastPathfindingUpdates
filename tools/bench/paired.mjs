@@ -50,3 +50,39 @@ export function overlapMs(left,right) {
   }
   return overlap;
 }
+
+/**
+ * Describe whole pairs, never individual ticks as independent trials.
+ * The range obtained by removing one pair at a time is a sensitivity
+ * check, not a confidence interval. Preserve both launch orders.
+ */
+export function pairedSpread(observations) {
+  assert(observations.length);
+  let baseline=0,active=0;
+  const groups=new Map(),ratios=[];
+  const change=(a,b)=>(b/a-1)*100;
+  for (const item of observations) {
+    const {before,after,first}=item;
+    assert(Number.isFinite(before) && before>0 && Number.isFinite(after) && after>0);
+    assert(['vanilla','loader','active'].includes(first));
+    const group=groups.get(first)??{pairs:0,faster:0,baseline:0,active:0};
+    group.pairs++;
+    if (after<before) group.faster++;
+    group.baseline+=before;
+    group.active+=after;
+    groups.set(first,group);
+    baseline+=before;
+    active+=after;
+    ratios.push(change(before,after));
+  }
+  const span=values=>({min:Math.min(...values),max:Math.max(...values)});
+  ratios.sort((a,b)=>a-b);
+  const count=ratios.length;
+  return {
+    pairPercent:{...span(ratios),median:(ratios[(count-1)>>1]+ratios[count>>1])/2},
+    leaveOneOutPercent:count===1?null:span(observations.map(r=>change(baseline-r.before,active-r.after))),
+    firstLaunched:Object.fromEntries([...groups].map(([name,g])=>[name,{
+      pairs:g.pairs,faster:g.faster,wallChange:change(g.baseline,g.active)
+    }]))
+  };
+}

@@ -84,12 +84,14 @@ export async function verifyPublic(dir,record=false) {
     const ticks=tickStats(readGz(root,file),window);
     assert.deepEqual(ticks,{count:r.count,mspt:r.mspt,usedHeapBytes:r.usedHeapBytes});
     assert.equal(Boolean(hashes['fpu-queries.csv.gz']),parts.length>0);
-    if(mode==='active')assert.deepEqual(r.queries,await queryStats(parts.length?queryLines(root,parts):null,window,scene));
+    if(mode!=='off')assert.deepEqual(r.queries,await queryStats(parts.length?queryLines(root,parts):null,window,scene,mode));
     else {assert.equal(parts.length,0);assert.equal(r.queries,null);}
   }
-  const pooled=aggregate(cfg,rows,row=>readGz(join(dir,nameOf(row)),'fpu-ticks.csv.gz'));
-  if(record)fs.writeFileSync(join(dir,'aggregate.json'),JSON.stringify(pooled,null,2)+'\n',{flag:'wx'});
-  else assert.deepEqual(pooled,JSON.parse(read(dir,'aggregate.json')));
+  if(cfg.purpose==='instrumented') {
+    const pooled=aggregate(cfg,rows,row=>readGz(join(dir,nameOf(row)),'fpu-ticks.csv.gz'));
+    if(record)fs.writeFileSync(join(dir,'aggregate.json'),JSON.stringify(pooled,null,2)+'\n',{flag:'wx'});
+    else assert.deepEqual(pooled,JSON.parse(read(dir,'aggregate.json')));
+  }
   console.log('Recomputed',rows.length,'public trials from timing records and selected markers');
   return cfg;
 }

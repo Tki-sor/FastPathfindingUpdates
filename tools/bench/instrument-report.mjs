@@ -117,14 +117,15 @@ export function verifyConsole(log, cfg, scene, mode, initial, final) {
     ['fabricloader','fastpathfindingupdates','java','minecraft'],'Unexpected Fabric mod list');
   const release = [...log.matchAll(/^[ \t]*- fastpathfindingupdates (\S+)\s*$/gm)].map(m => m[1]);
   assert.deepEqual(release,[cfg.release]);
-  const active = mode === 'active';
-  once('[FPU] fabric-26.4.1 mode=' + mode.toUpperCase() + ' stats=true reuse=' + active);
+  const active = mode === 'active', navigation = active || mode === 'shadow';
+  assert(active || mode==='off' || mode==='shadow');
+  once('[FPU] fabric-26.4.1 mode=' + mode.toUpperCase() + ' stats=true reuse=' + navigation);
   const status = lines.filter(l => l.includes('[FPU] fabric-26.4.1 mode='));
   assert.equal(status.length,1);
-  for (const flag of ['brain','collisions','shapes','columns','requirements','pending']) assert(status[0].includes(' '+flag+'='+active),flag);
+  for (const flag of ['brain','collisions','shapes','columns','requirements','pending']) assert(status[0].includes(' '+flag+'='+(flag==='columns'?navigation:active)),flag);
   const linked = lines.filter(l => l.includes('[FPU] linked '));
-  assert.equal(linked.length,active ? 1 : 0);
-  if (active) assert.match(linked[0],/ServerLevel\.sendBlockUpdated.* source=1 check=1 recompute=1 fast=false$/);
+  assert.equal(linked.length,navigation ? 1 : 0);
+  if (navigation) assert.match(linked[0],/ServerLevel\.sendBlockUpdated.* source=1 check=1 recompute=1 fast=false$/);
   verifySceneHooks(cfg.release,scene,lines,active);
 
   const p = scenes[scene], count = p.centers.length * (p.villagers ?? p.cows);
@@ -191,7 +192,10 @@ export function tickStats(text, window, collect) {
 export const queryHeader = 'tick,size,candidates,checks,recomputes,maintenanceNanos,lookupNanos,sortNanos,checkNanos,recomputeNanos,reason,world,x,y,z,query,rosterReused,pathsReused,indexReused,planReused,columnPlan';
 // A piston array can generate millions of rows. Stream them and retain only
 // bounded counters and IDs awaiting completion of an enclosing (nested) query.
-export async function queryStats(rows, window, scene) {
+export async function queryStats(rows, window, scene,mode='active') {
+  assert(['active','shadow'].includes(mode));
+  const shadow=mode==='shadow';
+  const outside={queries:0,recomputes:0};
   const fields = queryHeader.split(',');
   const sums = Object.fromEntries([...fields.slice(1,10),...fields.slice(16)].map(k => [k,0]));
   const worlds = new Map(), reasons = Object.create(null);
@@ -202,7 +206,7 @@ export async function queryStats(rows, window, scene) {
     assert.equal(cols.length,fields.length);
     const tick = uint(cols[0]), reason = cols[10], world = cols[11], serial = uint(cols[15]);
     assert(tick>=lastTick && tick<=window.final-window.initial && serial>0 && /^-?\d+$/.test(world));
-    assert(/^[a-z-]+$/.test(reason) && !['observe','shadow','mismatch','baseline','disabled'].includes(reason));
+    assert(/^[a-z-]+$/.test(reason) && !['observe',shadow?'active':'shadow','mismatch','baseline','disabled'].includes(reason));
     for (let j=12;j<=14;j++) assert(reason==='position' && !cols[j] || /^-?\d+$/.test(cols[j]));
     if (!worlds.has(world)) worlds.set(world,{next:1,pending:new Set()});
     const sequence = worlds.get(world);
@@ -219,11 +223,15 @@ export async function queryStats(rows, window, scene) {
       if (inside) sums[fields[j]] += value;
     }
     const size = +cols[1], candidates = +cols[2], checks = +cols[3], recomputes = +cols[4];
-    assert(candidates<=size && checks===candidates && recomputes<=checks && (reason==='active'||checks===size),'Invalid query counters');
+    assert(candidates<=size && recomputes<=candidates,'Inconsistent candidate coverage');
+    if(shadow) {
+      assert(checks===size && (reason==='shadow'||candidates===size),'Shadow must run the entire original loop');
+      if(!inside){outside.queries++;outside.recomputes+=recomputes;}
+    } else assert(checks===candidates && (reason==='active'||checks===size),'Invalid query counters');
     if (inside) {
       count++;
       if (tick!==lastTick) busyTicks++;
-      if (checks<size) reduced++;
+      if (candidates<size) reduced++;
       reasons[reason]=(reasons[reason]??0)+1;
     }
     lastTick = tick;
@@ -232,7 +240,7 @@ export async function queryStats(rows, window, scene) {
   for (const sequence of worlds.values()) assert.equal(sequence.pending.size,0,'Missing query serial');
   assert.equal(count===0,scene==='moving','Unexpected number of block updates');
   assert(Object.values(sums).every(Number.isSafeInteger));
-  return {count,busyTicks,reduced,reasons:{...reasons},sums,
+  return {count,busyTicks,reduced,reasons:{...reasons},sums,...(shadow?{outside}:{}),
     mean:count ? Object.fromEntries(Object.entries(sums).map(([k,v]) => [k,v/count])) : null};
 }
 
@@ -244,7 +252,7 @@ export async function readTrial(root, cfg, row, initial) {
   assert.deepEqual(row.commands,commands(cfg));
   assert.deepEqual(row.args,cfg.args[mode]);
   const names = ['console.log.gz','level.dat.gz','fpu-ticks.csv.gz'];
-  if (mode==='active' && (scene!=='moving' || existsSync(join(dir,'fpu-queries.csv.gz')))) names.push('fpu-queries.csv.gz');
+  if (mode!=='off' && (scene!=='moving' || existsSync(join(dir,'fpu-queries.csv.gz')))) names.push('fpu-queries.csv.gz');
   assert.deepEqual(readdirSync(dir).sort(),names.sort());
   const hashes = {};
   for (const name of names) {
@@ -257,15 +265,27 @@ export async function readTrial(root, cfg, row, initial) {
   const window = verifyConsole(read('console.log'),cfg,scene,mode,initial,final);
   const ticks = tickStats(read('fpu-ticks.csv'),window);
   let queries = null;
-  if (mode==='active') {
+  if (mode!=='off') {
     const gz = join(dir,'fpu-queries.csv.gz');
     const stream = existsSync(gz) ? createReadStream(gz).pipe(createGunzip()) : null;
-    queries = await queryStats(stream ? createInterface({input:stream,crlfDelay:Infinity}) : null,window,scene);
+    queries = await queryStats(stream ? createInterface({input:stream,crlfDelay:Infinity}) : null,window,scene,mode);
   }
   return {hashes,window,...ticks,queries};
 }
 
 export function summary(cfg, rows) {
+  if (cfg.purpose==='shadow') {
+    const results=[];
+    let i=0;
+    for(const scene of cfg.scenes) for(let pair=1;pair<=cfg.pairs;pair++) {
+      const r=rows[i++];
+      assert.deepEqual([r?.scene,r?.pair,r?.mode,r?.count],[scene,pair,'shadow',cfg.ticks]);
+      assert.equal(r.queries.sums.size,r.queries.sums.checks);
+      results.push({scene,pair,queries:r.queries});
+    }
+    assert.equal(i,rows.length);
+    return {method:'Functional validation only. Vanilla predicates run once on the original ordered set. Planned candidates are checked against live hits on each update. Counts for warmup and other ticks are separate.',ticks:cfg.ticks,results};
+  }
   const pairs = [];
   let i=0;
   for (const scene of cfg.scenes) for (let pair=1;pair<=cfg.pairs;pair++) {
@@ -324,22 +344,22 @@ export function aggregate(cfg,rows,readTicks) {
 export function validateConfig(cfg) {
   assert.equal(cfg.version,'26.4.1');
   assert.equal(cfg.seed,'12001384');
-  assert.equal(cfg.purpose,'instrumented');
+  assert(['instrumented','shadow'].includes(cfg.purpose));
   assert.equal(cfg.serverSha256,'ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96');
   assert.match(cfg.java,/^(?:java|openjdk) 25\b/m);
   assert.match(cfg.heap,/^\d+[MG]$/i);
   assert(Number.isInteger(cfg.processors) && cfg.processors>0);
-  assert.deepEqual(cfg.modes,['off','active']);
+  assert.deepEqual(cfg.modes,cfg.purpose==='shadow'?['shadow']:['off','active']);
   assert.equal(cfg.mod,'fastpathfindingupdates-fabric-26.4.1-'+cfg.release+'.jar');
   assert.match(cfg.release,/^\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/);
   assert(/^[0-9a-f]{64}$/.test(cfg.fpuSha256));
   assert(cfg.scenes.length>0 && new Set(cfg.scenes).size===cfg.scenes.length && cfg.scenes.every(s=>selected.includes(s)));
   for (const n of [cfg.warmup,cfg.ticks,cfg.pairs]) assert(Number.isInteger(n) && n>0);
-  const cp = cfg.args.active.at(-3);
+  const cp = cfg.args[cfg.modes.at(-1)].at(-3);
   assert.match(cp,/^libs\/\*[;:]server\.jar$/);
   for (const mode of cfg.modes) assert.deepEqual(cfg.args[mode],[
     '-Xms'+cfg.heap,'-Xmx'+cfg.heap,'-XX:ActiveProcessorCount='+cfg.processors,
-    ...(mode==='off'?['-Dfpu.mode=off']:[]),'-Dfpu.stats=true','-Dfpu.sampleRate=1','-Dfpu.trace=false','-Dfpu.species=false',
+    ...(mode==='active'?[]:['-Dfpu.mode='+mode]),'-Dfpu.stats=true','-Dfpu.sampleRate=1','-Dfpu.trace=false','-Dfpu.species=false',
     '-cp',cp,'net.fabricmc.loader.impl.launch.knot.KnotServer','nogui'
   ]);
 }

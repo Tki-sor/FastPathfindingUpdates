@@ -1,0 +1,360 @@
+{
+  "method": "Diagnostics only. Pool measured ticks by scene and mode, then take nearest ranks. Heap is sampled usage in bytes. Query means weight every update equally and only cover the active group.",
+  "results": [
+    {
+      "scene": "split",
+      "pairs": 5,
+      "off": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 189195.79280000046,
+          "mean": 6.306526426666682,
+          "p50": 5.8104,
+          "p95": 10.4277,
+          "p99": 13.9358
+        },
+        "usedHeapBytes": {
+          "mean": 792127989.2810667,
+          "p50": 796393472,
+          "p95": 1364721664,
+          "p99": 1420489024
+        }
+      },
+      "active": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 151207.44590000057,
+          "mean": 5.040248196666686,
+          "p50": 4.6711,
+          "p95": 8.3618,
+          "p99": 11.6184
+        },
+        "usedHeapBytes": {
+          "mean": 778424409.2232,
+          "p50": 761921552,
+          "p95": 1373999544,
+          "p99": 1423966208
+        }
+      },
+      "queries": {
+        "count": 144000,
+        "busyTicks": 6000,
+        "reduced": 144000,
+        "sums": {
+          "size": 13824000,
+          "candidates": 622554,
+          "checks": 622554,
+          "recomputes": 0,
+          "maintenanceNanos": 115934000,
+          "lookupNanos": 72739400,
+          "sortNanos": 0,
+          "checkNanos": 84346300,
+          "recomputeNanos": 16931000,
+          "rosterReused": 6000,
+          "pathsReused": 223,
+          "indexReused": 138000,
+          "planReused": 96432,
+          "columnPlan": 35568
+        },
+        "mean": {
+          "size": 96,
+          "candidates": 4.323291666666667,
+          "checks": 4.323291666666667,
+          "recomputes": 0,
+          "maintenanceNanos": 805.0972222222222,
+          "lookupNanos": 505.1347222222222,
+          "sortNanos": 0,
+          "checkNanos": 585.7381944444444,
+          "recomputeNanos": 117.57638888888889,
+          "rosterReused": 0.041666666666666664,
+          "pathsReused": 0.001548611111111111,
+          "indexReused": 0.9583333333333334,
+          "planReused": 0.6696666666666666,
+          "columnPlan": 0.247
+        },
+        "checkReductionPercent": 95.49657118055556
+      }
+    },
+    {
+      "scene": "array",
+      "pairs": 5,
+      "off": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 2359494.4230999914,
+          "mean": 78.64981410333304,
+          "p50": 33.0831,
+          "p95": 268.8447,
+          "p99": 411.0098
+        },
+        "usedHeapBytes": {
+          "mean": 821138991.1021333,
+          "p50": 823093504,
+          "p95": 1390248320,
+          "p99": 1443077440
+        }
+      },
+      "active": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 783124.0113000002,
+          "mean": 26.10413371000001,
+          "p50": 22.0524,
+          "p95": 56.254,
+          "p99": 106.7825
+        },
+        "usedHeapBytes": {
+          "mean": 819412832.5821333,
+          "p50": 823407312,
+          "p95": 1383071744,
+          "p99": 1434556152
+        }
+      },
+      "queries": {
+        "count": 7680000,
+        "busyTicks": 15000,
+        "reduced": 7679400,
+        "sums": {
+          "size": 2211840000,
+          "candidates": 36990570,
+          "checks": 36990570,
+          "recomputes": 3412,
+          "maintenanceNanos": 1384840700,
+          "lookupNanos": 1551376400,
+          "sortNanos": 0,
+          "checkNanos": 4547731900,
+          "recomputeNanos": 1366157500,
+          "rosterReused": 16043,
+          "pathsReused": 456,
+          "indexReused": 7663357,
+          "planReused": 6493611,
+          "columnPlan": 1123547
+        },
+        "mean": {
+          "size": 288,
+          "candidates": 4.81648046875,
+          "checks": 4.81648046875,
+          "recomputes": 0.00044427083333333336,
+          "maintenanceNanos": 180.31779947916667,
+          "lookupNanos": 202.00213541666668,
+          "sortNanos": 0,
+          "checkNanos": 592.1525911458333,
+          "recomputeNanos": 177.88509114583334,
+          "rosterReused": 0.0020889322916666665,
+          "pathsReused": 0.000059375,
+          "indexReused": 0.9978329427083333,
+          "planReused": 0.845522265625,
+          "columnPlan": 0.14629518229166666
+        },
+        "checkReductionPercent": 98.3276109483507
+      }
+    },
+    {
+      "scene": "dense",
+      "pairs": 5,
+      "off": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 294903.9404000002,
+          "mean": 9.830131346666674,
+          "p50": 8.6081,
+          "p95": 17.9682,
+          "p99": 30.1737
+        },
+        "usedHeapBytes": {
+          "mean": 779519523.2021333,
+          "p50": 775313640,
+          "p95": 1342858960,
+          "p99": 1396178944
+        }
+      },
+      "active": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 201491.21649999978,
+          "mean": 6.7163738833333255,
+          "p50": 5.736,
+          "p95": 12.4875,
+          "p99": 23.318
+        },
+        "usedHeapBytes": {
+          "mean": 776818862.3133334,
+          "p50": 777201600,
+          "p95": 1338714048,
+          "p99": 1391627792
+        }
+      },
+      "queries": {
+        "count": 960000,
+        "busyTicks": 15000,
+        "reduced": 959968,
+        "sums": {
+          "size": 92160000,
+          "candidates": 8808142,
+          "checks": 8808142,
+          "recomputes": 929,
+          "maintenanceNanos": 337621000,
+          "lookupNanos": 257482100,
+          "sortNanos": 0,
+          "checkNanos": 824060600,
+          "recomputeNanos": 206789300,
+          "rosterReused": 15327,
+          "pathsReused": 3066,
+          "indexReused": 944641,
+          "planReused": 690048,
+          "columnPlan": 239565
+        },
+        "mean": {
+          "size": 96,
+          "candidates": 9.175147916666667,
+          "checks": 9.175147916666667,
+          "recomputes": 0.0009677083333333333,
+          "maintenanceNanos": 351.68854166666665,
+          "lookupNanos": 268.2105208333333,
+          "sortNanos": 0,
+          "checkNanos": 858.3964583333334,
+          "recomputeNanos": 215.40552083333333,
+          "rosterReused": 0.015965625,
+          "pathsReused": 0.00319375,
+          "indexReused": 0.9840010416666667,
+          "planReused": 0.7188,
+          "columnPlan": 0.249546875
+        },
+        "checkReductionPercent": 90.44255425347222
+      }
+    },
+    {
+      "scene": "moving",
+      "pairs": 5,
+      "off": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 66472.4648000003,
+          "mean": 2.215748826666677,
+          "p50": 1.8038,
+          "p95": 4.2246,
+          "p99": 8.7779
+        },
+        "usedHeapBytes": {
+          "mean": 670009975.8309333,
+          "p50": 653880384,
+          "p95": 1242038272,
+          "p99": 1372061696
+        }
+      },
+      "active": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 72610.15980000002,
+          "mean": 2.420338660000001,
+          "p50": 1.8036,
+          "p95": 4.7336,
+          "p99": 12.0587
+        },
+        "usedHeapBytes": {
+          "mean": 749821404.6666666,
+          "p50": 763683488,
+          "p95": 1298137088,
+          "p99": 1381498880
+        }
+      },
+      "queries": {
+        "count": 0,
+        "busyTicks": 0,
+        "reduced": 0,
+        "sums": {
+          "size": 0,
+          "candidates": 0,
+          "checks": 0,
+          "recomputes": 0,
+          "maintenanceNanos": 0,
+          "lookupNanos": 0,
+          "sortNanos": 0,
+          "checkNanos": 0,
+          "recomputeNanos": 0,
+          "rosterReused": 0,
+          "pathsReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        "mean": null,
+        "checkReductionPercent": null
+      }
+    },
+    {
+      "scene": "small",
+      "pairs": 5,
+      "off": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 29239.355100000077,
+          "mean": 0.9746451700000026,
+          "p50": 0.6755,
+          "p95": 2.1869,
+          "p99": 4.8088
+        },
+        "usedHeapBytes": {
+          "mean": 531195297.33706665,
+          "p50": 517472256,
+          "p95": 795869184,
+          "p99": 824705024
+        }
+      },
+      "active": {
+        "ticks": 30000,
+        "mspt": {
+          "total": 33876.29170000003,
+          "mean": 1.1292097233333342,
+          "p50": 0.6679,
+          "p95": 2.7664,
+          "p99": 6.9208
+        },
+        "usedHeapBytes": {
+          "mean": 483315087.57493335,
+          "p50": 483393536,
+          "p95": 665845760,
+          "p99": 702021632
+        }
+      },
+      "queries": {
+        "count": 2000,
+        "busyTicks": 1000,
+        "reduced": 0,
+        "sums": {
+          "size": 12000,
+          "candidates": 12000,
+          "checks": 12000,
+          "recomputes": 0,
+          "maintenanceNanos": 55289400,
+          "lookupNanos": 3036300,
+          "sortNanos": 0,
+          "checkNanos": 49227500,
+          "recomputeNanos": 4543800,
+          "rosterReused": 0,
+          "pathsReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        "mean": {
+          "size": 6,
+          "candidates": 6,
+          "checks": 6,
+          "recomputes": 0,
+          "maintenanceNanos": 27644.7,
+          "lookupNanos": 1518.15,
+          "sortNanos": 0,
+          "checkNanos": 24613.75,
+          "recomputeNanos": 2271.9,
+          "rosterReused": 0,
+          "pathsReused": 0,
+          "indexReused": 0,
+          "planReused": 0,
+          "columnPlan": 0
+        },
+        "checkReductionPercent": 0
+      }
+    }
+  ]
+}

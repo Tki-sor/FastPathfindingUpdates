@@ -97,6 +97,31 @@ test('only measured queries count, nested serials may finish out of order',async
   await assert.rejects(queryStats(rows,window,'moving'));
 });
 
+test('shadow verifies the full vanilla iteration and reports warmup separately',async()=>{
+  const logText=log(false).replace('mode=OFF stats=true reuse=false','mode=SHADOW stats=true reuse=true')
+    .replace('columns=false','columns=true')+'\n'+log(true).split('\n').find(l=>l.startsWith('[FPU] linked'));
+  const w=read(logText,'shadow');
+  for (const bad of [logText.replace('columns=true','columns=false'),logText+'\nshadow mismatch',
+                     logText+'\n[FPU] behavior order installed',logText.replace('reuse=true','reuse=false')])
+    assert.throws(()=>read(bad,'shadow'));
+  const valid='20,96,2,96,1,20,10,0,15,18,shadow,9,-1,101,0,2,1,1,1,1,0';
+  const warm='19,96,96,96,3,1,3,0,2,5,first,9,-1,101,0,1,0,0,0,0,0';
+  const check=line=>queryStats([queryHeader,warm,line],w,'split','shadow');
+  const queries=await check(valid);
+  assert.equal(queries.reduced,1);
+  assert.deepEqual(queries.outside,{queries:1,recomputes:3});
+  assert.equal(queries.sums.checks,96);
+  assert.equal(queries.sums.candidates,2);
+  for(const bad of [valid.replace(',2,96,1,',',2,2,1,'),valid.replace(',2,96,1,',',2,96,3,'),
+      valid.replace('shadow','active'),valid.replace('shadow','mismatch'),valid.replace('shadow','fallback')])
+    await assert.rejects(check(bad));
+  const row={pair:1,mode:'shadow',scene:'split',queries,count:6000};
+  const settings={...cfg,purpose:'shadow'};
+  assert.equal(summary(settings,[row]).results[0].queries.count,1);
+  assert.throws(()=>summary(settings,[{...row,mode:'off'}]));
+  assert.throws(()=>summary(settings,[]));
+});
+
 test('missing and reversed pairs cannot enter a summary',()=>{
   const row=mode=>({mode,scene:'split',pair:1,count:6000,mspt:{mean:4,p50:4,p95:5,p99:6}});
   assert.equal(summary(cfg,[row('off'),row('active')]).pairs[0].changePercent.mean,0);

@@ -69,7 +69,8 @@ function* region(bytes) {
 }
 
 function census(dir,scene) {
-  const {centers,villagers}=scenes[scene];
+  const {centers,villagers,cows}=scenes[scene];
+  const type=cows?'minecraft:cow':'minecraft:villager';
   const ids=new Set(),files=[];
   const counts={rooms:centers.map(()=>0),ai:0,homes:0,jobs:0,cartographers:0};
   let time,remaining=128*1024*1024;
@@ -87,11 +88,11 @@ function census(dir,scene) {
     if(path==='level.dat') time=levelTime(data);
     if(!/^dimensions\/minecraft\/overworld\/entities\/r\.-?\d+\.-?\d+\.mca$/.test(path)) return;
     for(const e of region(data)) {
-      assert(e.id==='minecraft:villager' && Buffer.isBuffer(e.UUID));
+      assert(e.id===type && Buffer.isBuffer(e.UUID));
       const key=e.UUID.toString('hex');
-      assert(!ids.has(key),'Repeated villager');
+      assert(!ids.has(key),'Repeated member');
       ids.add(key);
-      assert((e.NoAI??0)===0 && Number.isFinite(e.Health) && e.Health>0 && (e.DeathTime??0)===0,'Inactive villager');
+      assert((e.NoAI??0)===0 && Number.isFinite(e.Health) && e.Health>0 && (e.DeathTime??0)===0,'Inactive member');
       assert(Array.isArray(e.Pos) && e.Pos.length===3 && e.Pos.every(Number.isFinite),'Invalid position');
       const [x,y,z]=e.Pos;
       const room=centers.findIndex(cx=>x>=cx-32 && x<cx+32);
@@ -104,7 +105,7 @@ function census(dir,scene) {
     }
   }
   visit('');
-  assert(Number.isSafeInteger(time) && counts.rooms.every(n=>n===villagers),'Incomplete world');
+  assert(Number.isSafeInteger(time) && counts.rooms.every(n=>n===(villagers??cows)),'Incomplete world');
   return {ids,report:{worldSha256:worldHash(files),time,...counts}};
 }
 
@@ -114,11 +115,12 @@ function audit(dir,index) {
   const rows=read('runs.ndjson').split(/\r?\n/).map(s=>JSON.parse(s));
   const {warmup,ticks,pairs}=cfg;
   assert(cfg.version==='26.4.1' && [warmup,ticks,pairs].every(n=>Number.isSafeInteger(n) && n>0));
-  assert.deepEqual(cfg.modes.toSorted(),['active','vanilla']);
+  assert.equal(cfg.modes.length,2);
+  assert(cfg.modes.includes('active') && cfg.modes.some(m=>m==='vanilla'||m==='fabric'));
   assert(cfg.scenes.length>0 && new Set(cfg.scenes).size===cfg.scenes.length);
   assert.equal(rows.length,cfg.scenes.length*2*pairs);
   const results=cfg.scenes.map(scene=>{
-    assert(['split','array'].includes(scene));
+    assert(Object.hasOwn(scenes,scene));
     const initial=census(join(dir,'initial-'+scene),scene);
     assert.equal(initial.report.worldSha256,cfg.worlds[scene]);
     const trials=[];
@@ -126,7 +128,7 @@ function audit(dir,index) {
       const row=rows.find(r=>r.scene===scene && r.pair===pair && r.mode===mode);
       assert(row && row.warmup.ticks===warmup && row.ticks.ticks===ticks);
       const {ids,report}=census(join(dir,'runtime-'+mode,[scene,pair,mode].join('-')),scene);
-      assert(ids.size===initial.ids.size && [...ids].every(id=>initial.ids.has(id)),'Villager set changed');
+      assert(ids.size===initial.ids.size && [...ids].every(id=>initial.ids.has(id)),'Entity set changed');
       const delta=report.time-initial.report.time;
       // Includes startup, alignment waits, rig checks, and shutdown.
       const extraTicks=delta-warmup-ticks;

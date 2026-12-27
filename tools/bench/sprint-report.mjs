@@ -20,6 +20,10 @@ for (const row of runs) {
   assert(!data.has(name), 'Duplicate result ' + name);
   data.set(name, row);
   assert(!cfg.args[mode].some(a => /^(?:-Dfpu\.|-javaagent:|-agentlib:|-agentpath:|-XX:StartFlightRecording)/.test(a)), 'Unexpected instrumentation');
+  if (cfg.independentStarts) {
+    assert(cfg.lanes==='auto' && cfg.aligned===false);
+    assert.deepEqual(row.waitMs,{warmup:0,ticks:0});
+  }
   if (cfg.aligned) {
     assert(cfg.lanes);
     for (const phase of ['warmup','ticks']) assert(Number.isFinite(row.waitMs[phase]) && row.waitMs[phase]>=0);
@@ -56,6 +60,13 @@ for (const row of runs) {
       for (const marker of hotMarkers(version))
         assert.equal(lines.filter(line => line.trimEnd().endsWith('[FPU] ' + marker)).length, 1, name + ' expected one ' + marker);
     }
+  }
+  if (cfg.rigChecks==='extended') {
+    for (const marker of row.messages) assert(log.includes(marker),name+' unmatched log marker');
+    const samples=[...log.matchAll(/Percentiles: P50: ([\d.]+)ms P95: ([\d.]+)ms P99: ([\d.]+)ms\. Sample: (\d+)/g)];
+    assert.equal(samples.length,1);
+    const [,p50,p95,p99,sample]=samples[0];
+    assert.deepEqual(row.recentMspt,{p50:+p50,p95:+p95,p99:+p99,sample:+sample});
   }
   const reports = [...log.matchAll(/Sprint completed with (\d+) ticks per second, or ([\d.]+) ms per tick/g)];
   assert.equal(reports.length, 2, name);

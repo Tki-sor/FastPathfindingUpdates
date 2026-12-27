@@ -20,33 +20,45 @@ node tools/bench/sprint.mjs @common --out .servers/duel06fmore --scenes 'split,a
 node tools/bench/sprint-report.mjs .servers/duel06f build/duel06f
 node tools/bench/sprint-report.mjs .servers/duel06fmore build/duel06fmore
 node tools/bench/combine.mjs build/duel06f build/duel06fmore | Set-Content -Encoding utf8 build/combined.json
+node tools/bench/census.mjs .servers/duel06f .servers/duel06fmore
+node tools/bench/sprint.mjs @common --out .servers/independent06 --scenes 'split,array' --pairs 5 --modes 'vanilla,active' --independent
+node tools/bench/sprint-report.mjs .servers/independent06 build/independent06
+node tools/bench/census.mjs .servers/independent06
+node tools/bench/combine.mjs build/independent06 | Set-Content -Encoding utf8 build/independent-combined.json
+node tools/bench/sprint.mjs @common --out .servers/fabricOnly06 --scenes 'split,array,dense,moving,small' --pairs 5 --modes 'fabric,active' --independent
+node tools/bench/sprint-report.mjs .servers/fabricOnly06 build/fabricOnly06
+node tools/bench/census.mjs .servers/fabricOnly06
+node tools/bench/combine.mjs build/fabricOnly06 | Set-Content -Encoding utf8 build/fabric-combined.json
 node tools/bench/sprint.mjs @common --out .servers/other06f --scenes 'dense,moving,small' --pairs 5 --modes 'vanilla,active'
 node tools/bench/sprint-report.mjs .servers/other06f build/other06f
+node tools/bench/census.mjs .servers/other06f
+node tools/bench/combine.mjs build/other06f | Set-Content -Encoding utf8 build/other-combined.json
 ```
 
 本次沿用前批次初始存档，`--reuse` 为 `.servers/bench-fab26,.servers/worlds03a,.servers/worlds03b`。第一处提供双村庄，第二处提供活塞阵，第三处提供其余三种场景。重新生成的世界种子一致，但实体唯一标识与 AI 状态可能不同。每个场景内始终比较同一初始存档。
 
 - 使用原生 `tick sprint`，去除等待下一刻的休眠，不冻结村民和动物。计时前后按场地核对成员数和 AI。对有活塞的场景，先在计时区间外等指定活塞头完全伸出，再逐一检查所有底座朝向和伸出状态。计时内继续执行定时的活塞开关和断电前抽检。
 - `--lanes auto` 让两个进程共用操作系统调度。两边都就绪后才发送预热命令。两边都完成预热和场地检查后才发正式计时命令。等待期间世界仍按正常速度运行。记录等待时长、两次计时起点的偏移量和交集长度。两台服务器会竞争 CPU，不能把配对测试等同于机器空闲时的单独运行。
+- 另加 `--independent` 可以保留同时启动的两个进程，让各自预热和测试都从就绪时独立开始。这样可检查等候时额外运行的刻数对结果的影响。不同起跑方式的数据分开汇总。`census.mjs` 在本机逐个比对起始与结束存档的实体身份、分区人数和 AI，只输出计数、存档哈希和世界时间，不导出实体标识。
 - 每对交换启动先后。第一批后续跑时，要按上一批末轮的相反顺序传入 `--modes`。`combine.mjs` 核对游戏、JVM、JAR、命令、存档、顺序和每轮结果。省略 `--lanes` 可做独立顺序试验，需分开报告。
 - 进程外耗时从收到游戏开始加速的标记到收到完成报告。累计变化率按两组总毫秒数的比值减一计算。平均 MSPT 直接读取游戏报告。`tick query` 的 P50、P95、P99 仅覆盖最近的短样本。需要全 6,000 刻分位数和逐次查询记录时，另运行[逐刻诊断](instrument.md)。
 
 ### 各版本的官方原版和空加载器对照
 
-`ports.mjs` 默认从 `.servers/smoke-b` 中的 `<目标>-vanilla/test-world` 复制各目标的双村庄存档。这里的目录名沿用冒烟测试约定，表示空加载器。可通过 `--snapshots` 换成自己的冒烟批次目录。两组都从同一存档起步，重置旧的定时活塞开关，并等待场地连续三次通过装载和村民数量检查。使用 `--reference vanilla` 时还会用本地版本清单核对官方服务端哈希。按加载器区分的比较请使用 `--reference loader`。
+`ports.mjs` 默认从 `.servers/smoke-b` 中的 `<目标>-vanilla/test-world` 复制各目标的双村庄存档。这里的目录名沿用冒烟测试约定，表示空加载器。复现示例通过 `--snapshots` 显式选择构建说明生成的 `.servers/smoke-full`。本次实测沿用 `.servers/smoke-b`。两组都从同一存档起步，重置旧的定时活塞开关，并等待场地连续三次通过装载和村民数量检查。使用 `--reference vanilla` 时还会用本地版本清单核对官方服务端哈希。按加载器区分的比较请使用 `--reference loader`。
 
 ```powershell
 $legacy = @('--targets','fabric-1.20.1,forge-1.20.1','--pulse-warmup','96','--samples','180')
 $new = @('--targets','neoforge-1.21.1,fabric-1.21.1,neoforge-26.1.2,fabric-26.1.2,neoforge-26.4.1,fabric-26.4.1,neoforge-26.4,fabric-26.4','--warmup','1200','--ticks','6000')
 foreach ($ref in 'loader','vanilla') {
-    node tools/bench/ports.mjs @legacy --out ".servers/${ref}06legacy" --reference $ref --simultaneous --pairs 5
-    node tools/bench/ports.mjs @new --out ".servers/${ref}06new" --reference $ref --simultaneous --pairs 5
+    node tools/bench/ports.mjs @legacy --snapshots .servers/smoke-full --out ".servers/${ref}06legacy" --reference $ref --simultaneous --pairs 5
+    node tools/bench/ports.mjs @new --snapshots .servers/smoke-full --out ".servers/${ref}06new" --reference $ref --simultaneous --pairs 5
     node tools/bench/ports.mjs --report "build/${ref}06" ".servers/${ref}06legacy" ".servers/${ref}06new"
     node tools/bench/port-summary.mjs "build/${ref}06" --write
 }
 ```
 
-`--simultaneous` 让两个进程同步发出预热和计时命令。1.21.1 和 26.x 运行整服加速测试。1.20.1 没有这一命令，改测 96 名村民同服时每批 5,000 次形状切换。单刻内将同一方块交替设为石头和上半台阶，路面高度不变。取每批开始和结束标记的接收时间差，检查游戏刻、最终方块和下一刻的应答。只累加正式批次的区间。交集不含两次应答间的空档。这个指标包含命令处理和日志传送，不能当作整服 MSPT。
+`--simultaneous` 让两个进程同步发出预热和计时命令。各版本启动时核对准确的游戏版本、加载器版本及全部活塞的朝向和状态。使用定时活塞时，在每次断电时递增一次计分板。在正式测量前后用世界时间核对累计周期数，允许首尾一个不完整周期。两侧都执行同样的校验。1.21.1 和 26.x 运行整服加速测试。1.20.1 没有这一命令，改测 96 名村民同服时每批 5,000 次形状切换。单刻内将同一方块交替设为石头和上半台阶，路面高度不变。取每批开始和结束标记的接收时间差，检查游戏刻、最终方块和下一刻的应答。只累加正式批次的区间。交集不含两次应答间的空档。这个指标包含命令处理和日志传送，不能当作整服 MSPT。
 
 ### 1.20.1 常规速度下的整服耗时
 

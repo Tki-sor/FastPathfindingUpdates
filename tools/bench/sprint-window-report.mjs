@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {stride,history,distribution,tickWindow} from './history.mjs';
+import {levelTime} from './instrument-report.mjs';
 import {overlapMs} from './paired.mjs';
 import {scenes} from './scenes.mjs';
 import {hotMarkers} from './markers.mjs';
@@ -44,6 +45,11 @@ function check(cfg,row,bytes) {
   const times=[...log.matchAll(/The game time is (\d+) tick\(s\)/g)];
   assert.equal(times.length,2);
   assert.equal(times[0][1],times[1][1]);
+  if (cfg.initialTimes) {
+    const time=cfg.initialTimes[scene];
+    assert(Number.isSafeInteger(time) && time>=0 && Number(times[0][1])-time>=cfg.warmup);
+    assert.equal(row.history.phase,(Number(times[0][1])-time+1)%100);
+  }
   const reports=[...log.matchAll(/Sprint completed with (\d+) ticks per second, or ([\d.]+) ms per tick/g)];
   assert.equal(reports.length,2);
   for(const [i,k] of ['warmup','ticks'].entries()) {
@@ -53,9 +59,9 @@ function check(cfg,row,bytes) {
     assert(row[k].wallMs>0 && row.waitMs[k]===0);
   }
   const order=[reports[0].index,log.indexOf('FPU_START'),times[0].index,log.lastIndexOf('The game is sprinting'),
-    times[1].index,log.indexOf('FPU_TICKS_BEGIN'),reports[1].index,log.indexOf('FPU_FINISH')];
+    times[1].index,log.indexOf('FPU_TICKS_BEGIN'),...Array.from(log.matchAll(/FPU_TICKS_SAMPLE/g),m=>m.index),
+    reports[1].index,log.indexOf('FPU_TICKS_END'),log.indexOf('FPU_FINISH')];
   assert(order.every((x,i)=>x>=0 && (!i || x>order[i-1])));
-  assert(log.indexOf('FPU_TICKS_END')>log.indexOf('FPU_TICKS_BEGIN') && log.indexOf('FPU_TICKS_END')<log.indexOf('FPU_FINISH'));
   return history(bytes.toString('utf8'),cfg.ticks).times;
 }
 
@@ -107,6 +113,9 @@ export function sprintWindows(dir,output) {
   const cfg=JSON.parse(read(dir,'config.json'));
   const rows=read(dir,'runs.ndjson').trim().split(/\r?\n/).map(s=>JSON.parse(s));
   const batches=new Map();
+  if(output) cfg.initialTimes=Object.fromEntries(cfg.scenes.map(scene=>
+    [scene,levelTime(fs.readFileSync(join(dir,'initial-'+scene,'level.dat')))]));
+  assert.deepEqual(Object.keys(cfg.initialTimes).sort(),cfg.scenes.toSorted());
   const results=compareWindows(cfg,rows,r=>{
     const name=id(r);
     if(!output) return gunzipSync(fs.readFileSync(join(dir,name+'.csv.gz')));
@@ -124,7 +133,8 @@ export function sprintWindows(dir,output) {
   });
   if(output) {
     fs.mkdirSync(output);
-    for (const name of ['config.json','runs.ndjson']) fs.copyFileSync(join(dir,name),join(output,name));
+    save(output,'config.json',cfg);
+    fs.copyFileSync(join(dir,'runs.ndjson'),join(output,'runs.ndjson'));
     for (const [name,raw] of batches) fs.writeFileSync(join(output,name+'.csv.gz'),raw);
     save(output,'summary.json',{method:'MBean tickTimes on 26.4.1. Game sprint, FPU stats off. Independent phase starts to avoid extra ticking while waiting for the other JVM. Both VMs use an identical local read-only probe. All ticks pooled by mode, then recomputed excluding each marked tick. Do not pool with the uninstrumented trials.',results});
     return sprintWindows(output);

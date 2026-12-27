@@ -18,7 +18,7 @@ import { properties, scenes, writePack } from './scenes.mjs';
 
 const { values: flags } = parseArgs({ options: Object.fromEntries(
   ['server','java','mod','out','reuse','scenes','modes','pairs','warmup','ticks','heap','processors','profile','lanes']
-    .map(k => [k, { type: 'string' }])
+    .map(k => [k, { type: 'string' }]).concat([['independent', { type: 'boolean' }]])
 ) });
 const read = p => readFileSync(p, 'utf8');
 const json = (p, data) => writeFileSync(p, JSON.stringify(data, null, 2) + '\n');
@@ -57,6 +57,11 @@ if (flags.lanes) {
   assert(!flags.profile || flags.profile==='window');
   cfg.lanes = flags.lanes;
   cfg.aligned = true;
+}
+if (flags.independent) {
+  assert(flags.lanes==='auto' && !flags.profile, 'Use --independent with --lanes auto and no profile');
+  cfg.aligned=false;
+  cfg.independentStarts=true;
 }
 if (flags.lanes && flags.lanes !== 'auto') {
   assert.equal(process.platform, 'win32');

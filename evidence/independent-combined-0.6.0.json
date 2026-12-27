@@ -1,0 +1,402 @@
+{
+  "mod": "fastpathfindingupdates-fabric-26.4.1-0.6.0.jar",
+  "fpuSha256": "351fa26a40b41e9ba09c01ecc434333d71bb6e0c4b637a3dada67d4c4cdaf211",
+  "results": [
+    {
+      "scene": "split",
+      "rounds": 5,
+      "ticksPerMode": 30000,
+      "baselineMs": 414956.00899999985,
+      "activeMs": 324260.2321,
+      "wallChange": -21.856720937375286,
+      "baselineMspt": 13.807999999999998,
+      "activeMspt": 10.793999999999999,
+      "faster": 5,
+      "lowerMean": 5,
+      "lowerRecentP99": 2,
+      "stability": {
+        "pairPercent": {
+          "min": -38.13048381804559,
+          "max": -13.625219428844737,
+          "median": -20.270306572687957
+        },
+        "leaveOneOutPercent": {
+          "min": -23.51120458828192,
+          "max": -18.928003280199423
+        },
+        "firstLaunched": {
+          "vanilla": {
+            "pairs": 3,
+            "faster": 3,
+            "wallChange": -18.431608727898396
+          },
+          "active": {
+            "pairs": 2,
+            "faster": 2,
+            "wallChange": -26.68428356468826
+          }
+        }
+      },
+      "trials": [
+        {
+          "startOffsetMs": -1802.5673828125,
+          "overlapMs": 94735.107421875,
+          "pair": 1,
+          "baselineWallMs": 121081.20670000001,
+          "activeWallMs": 96537.67490000001,
+          "deltaWallMs": -24543.531799999997,
+          "deltaWallPercent": -20.270306572687957,
+          "baselineGameMeanMspt": 20.14,
+          "activeGameMeanMspt": 16.07,
+          "deltaGameMeanMspt": -4.07,
+          "batch": "independent-0.6.0",
+          "round": 1,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 11.4,
+              "p95": 21.1,
+              "p99": 51.9,
+              "sample": 100
+            },
+            "active": {
+              "p50": 12.6,
+              "p95": 29.3,
+              "p99": 43.2,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -6891.62158203125,
+          "overlapMs": 80216.22485351562,
+          "pair": 2,
+          "baselineWallMs": 108931.29720000003,
+          "activeWallMs": 87107.84649999999,
+          "deltaWallMs": -21823.450700000045,
+          "deltaWallPercent": -20.034141941715568,
+          "baselineGameMeanMspt": 18.13,
+          "activeGameMeanMspt": 14.5,
+          "deltaGameMeanMspt": -3.629999999999999,
+          "batch": "independent-0.6.0",
+          "round": 2,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 9.1,
+              "p95": 19.8,
+              "p99": 138.5,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 11.5,
+              "p95": 26.1,
+              "p99": 53.8,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -2901.577392578125,
+          "overlapMs": 57081.886474609375,
+          "pair": 3,
+          "baselineWallMs": 69445.57589999994,
+          "activeWallMs": 59983.46380000003,
+          "deltaWallMs": -9462.112099999911,
+          "deltaWallPercent": -13.625219428844737,
+          "baselineGameMeanMspt": 11.55,
+          "activeGameMeanMspt": 9.98,
+          "deltaGameMeanMspt": -1.5700000000000003,
+          "batch": "independent-0.6.0",
+          "round": 3,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 5.3,
+              "p95": 11.9,
+              "p99": 28.9,
+              "sample": 100
+            },
+            "active": {
+              "p50": 4.8,
+              "p95": 11.4,
+              "p99": 60.1,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": 99.942626953125,
+          "overlapMs": 39156.056884765625,
+          "pair": 4,
+          "baselineWallMs": 63288.12509999995,
+          "activeWallMs": 39156.05680000002,
+          "deltaWallMs": -24132.068299999926,
+          "deltaWallPercent": -38.13048381804559,
+          "baselineGameMeanMspt": 10.53,
+          "activeGameMeanMspt": 6.52,
+          "deltaGameMeanMspt": -4.01,
+          "batch": "independent-0.6.0",
+          "round": 4,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 10.2,
+              "p95": 19.5,
+              "p99": 27.9,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 21.8,
+              "p95": 37.2,
+              "p99": 53.1,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -2757.47412109375,
+          "overlapMs": 38717.716064453125,
+          "pair": 5,
+          "baselineWallMs": 52209.80409999995,
+          "activeWallMs": 41475.19010000001,
+          "deltaWallMs": -10734.613999999943,
+          "deltaWallPercent": -20.56053299767113,
+          "baselineGameMeanMspt": 8.69,
+          "activeGameMeanMspt": 6.9,
+          "deltaGameMeanMspt": -1.7899999999999991,
+          "batch": "independent-0.6.0",
+          "round": 5,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 4.6,
+              "p95": 8.9,
+              "p99": 10.4,
+              "sample": 100
+            },
+            "active": {
+              "p50": 3.6,
+              "p95": 8.2,
+              "p99": 11.4,
+              "sample": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "array",
+      "rounds": 5,
+      "ticksPerMode": 30000,
+      "baselineMs": 1447094.3339999996,
+      "activeMs": 1050868.0337999999,
+      "wallChange": -27.380820371590218,
+      "baselineMspt": 48.222,
+      "activeMspt": 35.01199999999999,
+      "faster": 5,
+      "lowerMean": 5,
+      "lowerRecentP99": 4,
+      "stability": {
+        "pairPercent": {
+          "min": -36.93504461182309,
+          "max": -15.827939914955847,
+          "median": -24.533379689753655
+        },
+        "leaveOneOutPercent": {
+          "min": -29.67610746109418,
+          "max": -21.820674249778683
+        },
+        "firstLaunched": {
+          "vanilla": {
+            "pairs": 3,
+            "faster": 3,
+            "wallChange": -21.19387114138045
+          },
+          "active": {
+            "pairs": 2,
+            "faster": 2,
+            "wallChange": -33.91067218632974
+          }
+        }
+      },
+      "trials": [
+        {
+          "startOffsetMs": -13948.258056640625,
+          "overlapMs": 260385.4755859375,
+          "pair": 1,
+          "baselineWallMs": 355706.0325,
+          "activeWallMs": 274333.73360000015,
+          "deltaWallMs": -81372.29889999982,
+          "deltaWallPercent": -22.876277449694314,
+          "baselineGameMeanMspt": 59.27,
+          "activeGameMeanMspt": 45.7,
+          "deltaGameMeanMspt": -13.57,
+          "batch": "independent-0.6.0",
+          "round": 1,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 77.5,
+              "p95": 187.1,
+              "p99": 310,
+              "sample": 100
+            },
+            "active": {
+              "p50": 25.2,
+              "p95": 41.4,
+              "p99": 52.2,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -30206.669189453125,
+          "overlapMs": 305516.31982421875,
+          "pair": 2,
+          "baselineWallMs": 532344.7656999999,
+          "activeWallMs": 335722.9889999998,
+          "deltaWallMs": -196621.77670000005,
+          "deltaWallPercent": -36.93504461182309,
+          "baselineGameMeanMspt": 88.7,
+          "activeGameMeanMspt": 55.93,
+          "deltaGameMeanMspt": -32.77,
+          "batch": "independent-0.6.0",
+          "round": 2,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 66,
+              "p95": 127.8,
+              "p99": 213.1,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 74.2,
+              "p95": 154.2,
+              "p99": 287.3,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -21622.345947265625,
+          "overlapMs": 180265.1884765625,
+          "pair": 3,
+          "baselineWallMs": 239851.0077999998,
+          "activeWallMs": 201887.53439999977,
+          "deltaWallMs": -37963.47340000002,
+          "deltaWallPercent": -15.827939914955847,
+          "baselineGameMeanMspt": 39.96,
+          "activeGameMeanMspt": 33.63,
+          "deltaGameMeanMspt": -6.329999999999998,
+          "batch": "independent-0.6.0",
+          "round": 3,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 26.2,
+              "p95": 39,
+              "p99": 75.8,
+              "sample": 100
+            },
+            "active": {
+              "p50": 18,
+              "p95": 29.5,
+              "p99": 36.7,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -7458.485107421875,
+          "overlapMs": 122111.88403320312,
+          "pair": 4,
+          "baselineWallMs": 171692.29080000008,
+          "activeWallMs": 129570.36920000007,
+          "deltaWallMs": -42121.9216,
+          "deltaWallPercent": -24.533379689753655,
+          "baselineGameMeanMspt": 28.61,
+          "activeGameMeanMspt": 21.58,
+          "deltaGameMeanMspt": -7.030000000000001,
+          "batch": "independent-0.6.0",
+          "round": 4,
+          "order": [
+            "active",
+            "vanilla"
+          ],
+          "recent": {
+            "active": {
+              "p50": 20.1,
+              "p95": 36.9,
+              "p99": 52.8,
+              "sample": 100
+            },
+            "vanilla": {
+              "p50": 19.7,
+              "p95": 28.9,
+              "p99": 62.5,
+              "sample": 100
+            }
+          }
+        },
+        {
+          "startOffsetMs": -7929.636474609375,
+          "overlapMs": 101423.77124023438,
+          "pair": 5,
+          "baselineWallMs": 147500.23719999986,
+          "activeWallMs": 109353.40760000004,
+          "deltaWallMs": -38146.82959999982,
+          "deltaWallPercent": -25.86221576598241,
+          "baselineGameMeanMspt": 24.57,
+          "activeGameMeanMspt": 18.22,
+          "deltaGameMeanMspt": -6.350000000000001,
+          "batch": "independent-0.6.0",
+          "round": 5,
+          "order": [
+            "vanilla",
+            "active"
+          ],
+          "recent": {
+            "vanilla": {
+              "p50": 20.4,
+              "p95": 33.6,
+              "p99": 47.6,
+              "sample": 100
+            },
+            "active": {
+              "p50": 19,
+              "p95": 32.7,
+              "p99": 74.1,
+              "sample": 100
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

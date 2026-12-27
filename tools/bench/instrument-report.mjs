@@ -168,7 +168,7 @@ const distribution = a => {
   return {first,last,min:a[0],mean,p50,p95,p99,max:a.at(-1)};
 };
 
-export function tickStats(text, window) {
+export function tickStats(text, window, collect) {
   const lines = text.trimEnd().split(/\r?\n/);
   assert.equal(lines.shift(),'tick,msptNanos,usedBytes');
   assert.equal(lines.length,window.final-window.initial,'Data.Time delta differs from CSV length');
@@ -182,6 +182,7 @@ export function tickStats(text, window) {
     if (tick<window.first || tick>window.last) continue;
     ms.push(nanos/1e6);
     bytes.push(used);
+    if(collect)collect(nanos/1e6,used);
   }
   assert.equal(ms.length,window.last-window.first+1);
   return {count:ms.length,mspt:distribution(ms),usedHeapBytes:distribution(bytes)};
@@ -283,6 +284,41 @@ export function summary(cfg, rows) {
   }
   assert.equal(i,rows.length);
   return {method:'Diagnostic OFF+stats vs ACTIVE+stats. Both use Fabric and the same FPU JAR. OFF has no query hook. Nearest rank over all measured ticks. Heap usage is not allocation. Do not pool with uninstrumented trials.',ticks:cfg.ticks,pairs};
+}
+
+// Pool individual measured ticks, never averages of per-run percentiles.
+// readTicks supplies the already verified tick CSV for one trial at a time.
+export function aggregate(cfg,rows,readTicks) {
+  const results=cfg.scenes.map(scene=>{
+    const runs=rows.filter(row=>row.scene===scene);
+    const result={scene,pairs:cfg.pairs};
+    for(const mode of cfg.modes) {
+      const group=runs.filter(row=>row.mode===mode);
+      assert.equal(group.length,cfg.pairs);
+      const times=[],heap=[];
+      for(const row of group) {
+        const measured=tickStats(readTicks(row),row.window,(ms,bytes)=>{
+          times.push(ms);
+          heap.push(bytes);
+        });
+        assert.equal(measured.count,cfg.ticks);
+        assert.deepEqual(measured.mspt,row.mspt);
+        assert.deepEqual(measured.usedHeapBytes,row.usedHeapBytes);
+      }
+      const {total,...usedHeapBytes}=stats(heap);
+      result[mode]={ticks:times.length,mspt:stats(times),usedHeapBytes};
+    }
+    const active=runs.filter(row=>row.mode==='active').map(row=>row.queries);
+    const sum=fn=>active.reduce((n,r)=>n+fn(r),0);
+    const count=sum(r=>r.count);
+    const sums=Object.fromEntries(Object.keys(active[0].sums).map(k=>[k,sum(r=>r.sums[k])]));
+    assert(Object.values(sums).every(Number.isSafeInteger));
+    result.queries={count,busyTicks:sum(r=>r.busyTicks),reduced:sum(r=>r.reduced),sums,
+      mean:count?Object.fromEntries(Object.entries(sums).map(([k,v])=>[k,v/count])):null,
+      checkReductionPercent:sums.size?100*(1-sums.checks/sums.size):null};
+    return result;
+  });
+  return {method:'Diagnostics only. Pool measured ticks by scene and mode, then take nearest ranks. Heap is sampled usage in bytes. Query means weight every update equally and only cover the active group.',results};
 }
 
 export function validateConfig(cfg) {

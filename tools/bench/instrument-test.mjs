@@ -2,7 +2,31 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { hotMarkers } from './markers.mjs';
-import { levelTime, queryHeader, queryStats, tickStats, verifyConsole, summary } from './instrument-report.mjs';
+import { aggregate, levelTime, queryHeader, queryStats, tickStats, verifyConsole, summary } from './instrument-report.mjs';
+
+test('diagnostic summaries pool raw timed ticks and weight queries by actual work',()=>{
+  const opts={ticks:2,pairs:2,scenes:['split'],modes:['off','active']};
+  const window={first:2,last:3,initial:128,final:132};
+  const rows=[];
+  for(const pair of [1,2])for(const mode of opts.modes){
+    const ms=pair===1?[1,2]:[7,9];
+    const csv=['tick,msptNanos,usedBytes','1,900000000,9000',
+      '2,'+ms[0]*1e6+','+10*pair,'3,'+ms[1]*1e6+','+20*pair,'4,999000000,8000'].join('\n');
+    const queries=mode==='off'?null:{count:pair,busyTicks:1,reduced:pair,
+      sums:{size:10*pair,checks:pair===1?10:2,maintenanceNanos:50*pair}};
+    rows.push({scene:'split',mode,csv,window,queries,...tickStats(csv,window)});
+  }
+  const [r]=aggregate(opts,rows,row=>row.csv).results;
+  assert.deepEqual(r.off,r.active);
+  assert.equal(r.off.ticks,4);
+  assert.deepEqual(r.active.mspt,{total:19,mean:4.75,p50:2,p95:9,p99:9});
+  assert.equal(r.active.usedHeapBytes.p50,20);
+  assert.equal(r.queries.count,3);
+  assert.equal(r.queries.mean.checks,4);
+  assert.equal(r.queries.checkReductionPercent,60);
+  rows[0].mspt.p50++;
+  assert.throws(()=>aggregate(opts,rows,row=>row.csv));
+});
 
 const cfg={release:'0.6.0',warmup:3,ticks:6000,scenes:['split'],pairs:1};
 function log(active) {

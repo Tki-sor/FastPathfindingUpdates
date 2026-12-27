@@ -44,6 +44,20 @@ export function distribution(times) {
     p50:rank(0.5),p95:rank(0.95),p99:rank(0.99),max:rank(1)};
 }
 
+// 50 ms is the nominal budget at 20 TPS. These counters describe
+// individual completed ticks, not observed TPS or missed schedules.
+export function pooledTicks(times) {
+  let over50ms=0,over100ms=0,excessNanos=0;
+  for(const n of times) {
+    if (n>50_000_000) {
+      over50ms++;
+      excessNanos+=n-50_000_000;
+    }
+    if(n>100_000_000)over100ms++;
+  }
+  return {...distribution(times),over50ms,over100ms,excessOver50ms:excessNanos/1e6};
+}
+
 export function tickWindow(csv,ticks) {
   const {phase,times}=history(csv,ticks);
   return {phase,all:distribution(times),withoutMarkers:distribution(times.filter((_,i)=>i%stride!==0))};

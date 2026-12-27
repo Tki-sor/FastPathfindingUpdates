@@ -6,7 +6,7 @@ import * as fs from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { createGunzip,gunzipSync,gzipSync } from 'node:zlib';
-import { commands,queryHeader,queryStats,sha,summary,tickStats,
+import { aggregate,commands,queryHeader,queryStats,sha,summary,tickStats,
          validateConfig,verify,verifyConsole } from './instrument-report.mjs';
 
 const read=(dir,name)=>fs.readFileSync(join(dir,name),'utf8');
@@ -60,7 +60,7 @@ async function* queryLines(dir,parts) {
   }
 }
 
-export async function verifyPublic(dir) {
+export async function verifyPublic(dir,record=false) {
   const cfg=JSON.parse(read(dir,'config.json'));
   validateConfig(cfg);
   const rows=rowsAt(dir);
@@ -87,6 +87,9 @@ export async function verifyPublic(dir) {
     if(mode==='active')assert.deepEqual(r.queries,await queryStats(parts.length?queryLines(root,parts):null,window,scene));
     else {assert.equal(parts.length,0);assert.equal(r.queries,null);}
   }
+  const pooled=aggregate(cfg,rows,row=>readGz(join(dir,nameOf(row)),'fpu-ticks.csv.gz'));
+  if(record)fs.writeFileSync(join(dir,'aggregate.json'),JSON.stringify(pooled,null,2)+'\n',{flag:'wx'});
+  else assert.deepEqual(pooled,JSON.parse(read(dir,'aggregate.json')));
   console.log('Recomputed',rows.length,'public trials from timing records and selected markers');
   return cfg;
 }
@@ -103,7 +106,7 @@ export async function publish(input,output) {
     const copy=await exportTrial(input,output,row);
     fs.appendFileSync(join(output,'runs.ndjson'),JSON.stringify(copy)+'\n');
   }
-  return verifyPublic(output);
+  return verifyPublic(output,true);
 }
 
 if (import.meta.main) {

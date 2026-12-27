@@ -5,7 +5,7 @@ import * as fs from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {stride,history,distribution,tickWindow} from './history.mjs';
+import {stride,history,pooledTicks,tickWindow} from './history.mjs';
 import {levelTime} from './instrument-report.mjs';
 import {overlapMs} from './paired.mjs';
 import {scenes} from './scenes.mjs';
@@ -99,7 +99,7 @@ export function compareWindows(cfg,rows,getCsv) {
         vanilla:b.history.all,active:a.history.all});
     }
     const metrics=series=>{
-      const vanilla=distribution(series.vanilla),active=distribution(series.active);
+      const vanilla=pooledTicks(series.vanilla),active=pooledTicks(series.active);
       const changes=Object.fromEntries(['meanMs','p50','p95','p99'].map(k=>[k,ratio(vanilla[k],active[k])]));
       return {vanilla,active,changes};
     };

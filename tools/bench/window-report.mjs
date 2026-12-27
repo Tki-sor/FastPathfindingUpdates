@@ -7,7 +7,7 @@ import * as fs from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync,gunzipSync } from 'node:zlib';
 import { overlapMs } from './paired.mjs';
-import { history,distribution,tickWindow,stride } from './history.mjs';
+import { history,pooledTicks,tickWindow,stride } from './history.mjs';
 
 const read=file=>fs.readFileSync(file,'utf8');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -65,11 +65,12 @@ export function windowSummary(configs,rows,raw) {
       trials.push({pair,order,startDeltaMs:a.timedStart-b.timedStart,overlapMs:overlap,
         [reference]:before,active:after,meanChangePercent:ratio(before.meanMs,after.meanMs)});
     }
-    const b=distribution(all[reference]),a=distribution(all.active);
-    const bx=distribution(withoutMarkers[reference]),ax=distribution(withoutMarkers.active);
+    const b=pooledTicks(all[reference]),a=pooledTicks(all.active);
+    const bx=pooledTicks(withoutMarkers[reference]),ax=pooledTicks(withoutMarkers.active);
     summaries.push({target,scene,reference,pairs:cfg.pairs,[reference]:b,active:a,
       meanChangePercent:ratio(b.meanMs,a.meanMs),faster:trials.filter(r=>r.meanChangePercent<0).length,
-      p95ChangePercent:ratio(b.p95,a.p95),
+      p95ChangePercent:ratio(b.p95,a.p95),p99ChangePercent:ratio(b.p99,a.p99),
+      lowerP99:trials.filter(r=>r.active.p99<r[reference].p99).length,
       withoutMarkers:{[reference]:bx,active:ax,meanChangePercent:ratio(bx.meanMs,ax.meanMs)},trials});
   }
   assert.equal(next,rows.length,'Unexpected additional rows');

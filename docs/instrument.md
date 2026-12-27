@@ -15,14 +15,14 @@
 
 ```powershell
 $mod = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar'
-$base = @('--java', "$env:JAVA25_HOME/bin/java.exe", '--mod', $mod, '--reuse', '.servers/duel06f', '--scenes', 'split,array')
+$base = @('--java', "$env:JAVA25_HOME/bin/java.exe", '--mod', $mod, '--reuse', '.servers/duel06f,.servers/other06f', '--scenes', 'split,array,dense,moving,small')
 node tools/bench/instrument.mjs @base --plan
-node tools/bench/instrument.mjs @base --out .servers/instrument06 --warmup 1200 --ticks 6000 --pairs 1
+node tools/bench/instrument.mjs @base --out .servers/instrument06 --warmup 1200 --ticks 6000 --pairs 5
 node tools/bench/instrument-report.mjs .servers/instrument06/evidence
 node --test tools/bench/instrument-test.mjs
 ```
 
-`--plan` 只进行文件校验，不启动 Java 或写入结果。首次集成可以用 `--scenes split --warmup 40 --ticks 120` 做短试。正式诊断默认预热 1,200 刻、测量 6,000 刻、每场景一对。省略 `--scenes` 时依次测试 `split,array,dense,moving,small`，应在 `--reuse` 中用逗号分隔覆盖这些场景的批次目录。多个来源包含同一场景时使用第一个。若来源批次使用不同构建，脚本提示并分别记录两个包的 SHA-256，诊断两组始终使用当前 `--mod` 指定的同一个包。
+`--plan` 只进行文件校验，不启动 Java 或写入结果。首次集成可以用 `--scenes split --warmup 40 --ticks 120` 做短试。脚本默认预热 1,200 刻、测量 6,000 刻、每场景一对。正式命令给出 `--pairs 5`，每对交换 off 和 active 的先后。省略 `--scenes` 时依次测试 `split,array,dense,moving,small`，应在 `--reuse` 中用逗号分隔覆盖这些场景的批次目录。多个来源包含同一场景时使用第一个。若来源批次使用不同构建，脚本提示并分别记录两个包的 SHA-256，诊断两组始终使用当前 `--mod` 指定的同一个包。
 
 每次指定新的 `--out`。每组在独立 JVM 和存档副本中运行，串行执行，奇数对先 off，偶数对先 active。只在 `127.0.0.1:0` 监听。启服前校验服务端、库、模组、原始存档和副本文件树的哈希。预热后和测量后都核对每个区域的实体数量、`NoAI` 状态和每个活塞底座的朝向及伸出状态。存在活塞时先等待活塞头到位。计时期间继续执行同一存档的脉冲函数。
 
@@ -51,6 +51,8 @@ node --test tools/bench/instrument-test.mjs
 node tools/bench/instrument-public.mjs .servers/instrument06/evidence build/instrument-public
 node tools/bench/instrument-public.mjs build/instrument-public
 ```
+
+公开导出还生成 `aggregate.json`，按场景、模式合并所有命令测量窗口内的原始刻，重算每刻耗时和已用堆的 P50、P95、P99。每次更新的平均候选数、精确判断数和各阶段耗时按查询总量加权。逐对报告、逐刻采样和分卷的原始查询均可单独复核。
 
 ## 关闭模组统计的完整分位数
 

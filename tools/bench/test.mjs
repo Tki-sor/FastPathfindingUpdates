@@ -10,7 +10,14 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { formats, properties, scenes, writePack } from './scenes.mjs';
-import { history, stride, tickWindow } from './history.mjs';
+import { history, pooledTicks, stride, tickWindow } from './history.mjs';
+test('tick-budget counts use raw nanoseconds with strict cutoffs',()=>{
+  const r=pooledTicks([49999999,50000000,50000001,100000000,110000000]);
+  assert.equal(r.over50ms,3);
+  assert.equal(r.over100ms,1);
+  assert.equal(r.excessOver50ms,110.000001);
+  assert.equal(r.ticks,5);
+});
 import { windowPack } from './window-pack.mjs';
 import { PairGate,overlapMs } from './paired.mjs';
 import { speciesTable,addSpecies } from './species.mjs';

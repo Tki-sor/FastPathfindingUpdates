@@ -3,6 +3,29 @@ import test from 'node:test';
 import { summarizePorts } from './port-summary.mjs';
 import { pairedSpread } from './paired.mjs';
 import { hotMarkers } from './markers.mjs';
+import { verifyPortMarkers } from './port-rig.mjs';
+
+test('port records prove exact server and loader versions, population and active schedules',()=>{
+  for(const [mc,loader,version] of [
+    ['1.20.1','forge','Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412'],
+    ['1.21.1','fabric','Loading Minecraft 1.21.1 with Fabric Loader 0.20.1'],
+    ['26.4','neoforge','NeoForge mod loading, version 26.4.0.34-beta, for MC 26.4']
+  ]) {
+    const cfg={mc,loader,mode:'sprint',target:loader+'-'+mc};
+    const vanilla=['Starting minecraft server version '+mc,'Starting Minecraft server on 127.0.0.1:0',
+      'PORT_RIG 96 12','PORT_READY','PORT_CYCLES_OK','PORT_FINISH','Stopping server'];
+    const check=(messages,group='vanilla')=>verifyPortMarkers(cfg,{messages,group});
+    check(vanilla);
+    check([version,...vanilla],'loader');
+    for(const m of vanilla) assert.throws(()=>check(vanilla.filter(v=>v!==m)));
+    assert.throws(()=>check([vanilla[0]+'.1',...vanilla.slice(1)]));
+    assert.throws(()=>check([version,...vanilla]));
+    assert.throws(()=>check([version+'.1',...vanilla],'loader'));
+    assert.throws(()=>check([version,...vanilla],'active'));
+    assert.throws(()=>check([...vanilla,'PORT_CYCLES_OK']));
+    assert.throws(()=>check([...vanilla,'PORT_INVALID_CYCLES']));
+  }
+});
 
 test('summaries expose a launch-order effect and a win driven by a single pair',()=>{
   const items=[{before:16,after:20,first:'vanilla'},{before:16,after:18,first:'active'},

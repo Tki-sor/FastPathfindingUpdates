@@ -18,3 +18,17 @@ export function hotMarkers(release, legacy=false, features={}) {
   if (refined && features.pending!==false) markers.push('pending anchors=3');
   return markers;
 }
+
+// The 26.4.1 movement control contains only cows. The JVM need not define
+// villager POI competition, GateBehavior, or Behavior in that world.
+// If it does load any of them, a wrong or repeated anchor is still fatal.
+export function verifySceneHooks(release,scene,lines,active=true) {
+  for (const marker of hotMarkers(release)) {
+    const prefix='[FPU] '+marker.split('=')[0];
+    const hits=lines.filter(l=>l.includes(prefix));
+    const optional=scene==='moving' && /^(competitor|gate|requirements) anchors=/.test(marker);
+    if (active && optional && !hits.length) continue;
+    assert.equal(hits.length,active?1:0,scene+(active?' expected one ':' unexpected ')+marker);
+    if(active)assert(hits[0].trimEnd().endsWith('[FPU] '+marker),scene+' expected one '+marker);
+  }
+}

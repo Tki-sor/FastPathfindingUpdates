@@ -1,0 +1,24 @@
+{
+  "java": "java 25.0.5.0.3 2026-10-25 LTS\r\nJava(TM) SE Runtime Environment (build 25.0.5.0.3+1-LTS-2)\r\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.5.0.3+1-LTS-2, mixed mode, sharing)",
+  "release": 17,
+  "jarDate": "2020-01-01T00:00:00Z",
+  "matchingBuilds": 2,
+  "probes": [
+    {
+      "name": "tick-window.jar",
+      "source": "tools/bench/TickWindow.java",
+      "sourceSha256": "8a706d5c5222623a4291d79b50b024504c2345aa04c8b36d21205ac273a94772",
+      "script": "tools/bench/window.ps1",
+      "scriptSha256": "324a6ecc4d75bfe0ca4ebdc2fb6e72b8e091286ddea20ee15b2db3a19fc18dae",
+      "jarSha256": "0e0c8e0b95a6222c9fce0383d7bead2452754ce0d9a8ef6963af0dfb9728ffbd"
+    },
+    {
+      "name": "thread-meter.jar",
+      "source": "tools/bench/ConsoleMeter.java",
+      "sourceSha256": "5d870cd9bd25ec3bab1b3da690087a93a69f90d429415b35c3dd8579a92d9bfa",
+      "script": "tools/bench/meter.ps1",
+      "scriptSha256": "01589d9787f1ad49221274a9af22d05d08405812930b43c8d2359e00d6ac92e8",
+      "jarSha256": "6f193ba9b6bfdff438b568f01f8c6f2108776812520bbdf300f026cf051ad565"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // Supplemental real-time tick measurements. Imported by ports.mjs only for
 // --window-report. Do not add console intervals to these in-game durations.
+import { verifyPortMarkers } from './port-rig.mjs';
 import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
@@ -45,6 +46,7 @@ export function windowSummary(configs,rows,raw) {
         assert.equal(row.worldSha256,cfg.worldSha256);
         assert.equal(row.fpuSha256,group==='active'?cfg.fpuSha256:null);
         assert.deepEqual(row.switches,[]);
+        if(cfg.rigChecks==='cycles') verifyPortMarkers(cfg,row);
         const bytes=raw(identifier(cfg,row));
         assert.equal(digest(bytes),row.windowSha256);
         const csv=bytes.toString('utf8');

@@ -1,17 +1,17 @@
 // Verify the native console evidence. Percentiles from tick query cover
 // only its bounded sample, never the whole sprint.
+import { sprintData } from './sprint-data.mjs';
 import { scenes } from './scenes.mjs';
-import { hotMarkers } from './markers.mjs';
+import { verifySceneHooks } from './markers.mjs';
 import { strict as assert } from 'node:assert';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const [input, output] = process.argv.slice(2);
-if (!input) throw Error('node tools/bench/sprint-report.mjs <sprint directory> [new evidence directory]');
-const read = p => readFileSync(join(input, p), 'utf8').trim();
-const cfg = JSON.parse(read('config.json'));
+const [input, output, continuation] = process.argv.slice(2);
+assert(process.argv.length<=5);
+if (!input) throw Error('node tools/bench/sprint-report.mjs <sprint directory> [new evidence directory] [continued run]');
+const {cfg,rows:runs,source,lines:rawLines,retry}=sprintData(input,continuation);
 assert(!cfg.profile, 'Profiled runs are diagnostic only');
-const runs = read('runs.ndjson').split(/\r?\n/).map(s => JSON.parse(s));
 const data = new Map();
 for (const row of runs) {
   const { scene, pair, mode, commands } = row;
@@ -32,7 +32,7 @@ for (const row of runs) {
     'function fpu_bench:trial', `tick sprint ${cfg.warmup}t`, 'function fpu_bench:start',
     `tick sprint ${cfg.ticks}t`, 'tick query', 'function fpu_bench:finish', 'stop'
   ]);
-  const log = read(join(name,'console.log'));
+  const log = readFileSync(join(source(scene),name,'console.log'),'utf8').trim();
   assert(!/FPU_INVALID|Interrupted the current tick sprint|Exception in server tick loop|shadow mismatch/.test(log), name);
   assert(log.includes('Starting Minecraft server on 127.0.0.1:0') && log.includes('Stopping server'), name);
   for (const marker of ['FPU_READY ', 'FPU_START', 'FPU_FINISH']) assert(log.includes(marker), name + ' missing ' + marker);
@@ -57,8 +57,7 @@ for (const row of runs) {
     if (major > 0 || minor >= 4) {
       assert(log.includes('brain=true collisions=true'), name + ' disabled optimizations');
       const lines = log.split(/\r?\n/);
-      for (const marker of hotMarkers(version))
-        assert.equal(lines.filter(line => line.trimEnd().endsWith('[FPU] ' + marker)).length, 1, name + ' expected one ' + marker);
+      verifySceneHooks(version,scene,lines);
     }
   }
   if (cfg.rigChecks==='extended') {
@@ -77,7 +76,7 @@ for (const row of runs) {
     assert.equal(measure.gameMeanMspt, +reports[i][2]);
     assert(measure.wallMs > 0 && measure.commandToReportMs >= measure.wallMs, name + ' invalid elapsed time');
   }
-  const logs = join(input,'runtime-' + mode,'logs');
+  const logs = join(source(scene),'runtime-' + mode,'logs');
   assert(!readdirSync(logs).some(n => n.startsWith('fpu-')), name + ' diagnostic data present');
 }
 assert.equal(runs.length, cfg.scenes.length * cfg.modes.length * cfg.pairs);
@@ -136,7 +135,9 @@ if (output) {
   const dest = resolve(output);
   if (existsSync(dest)) assert.equal(readdirSync(dest).length, 0, 'Use a fresh evidence directory');
   mkdirSync(dest, { recursive: true });
-  for (const file of ['config.json','runs.ndjson']) writeFileSync(join(dest,file), read(file) + '\n');
+  writeFileSync(join(dest,'config.json'),readFileSync(join(input,'config.json')));
+  writeFileSync(join(dest,'runs.ndjson'),rawLines.join('\n')+'\n');
+  if(retry)writeFileSync(join(dest,'continuation.json'),JSON.stringify(retry,null,2)+'\n');
   writeFileSync(join(dest,'comparison.json'), JSON.stringify(report,null,2) + '\n');
 }
 console.log(JSON.stringify(report,null,2));

@@ -41,7 +41,18 @@ node tools/bench/combine.mjs build/other06f | Set-Content -Encoding utf8 build/o
 - `--lanes auto` 让两个进程共用操作系统调度。两边都就绪后才发送预热命令。两边都完成预热和场地检查后才发正式计时命令。等待期间世界仍按正常速度运行。记录等待时长、两次计时起点的偏移量和交集长度。两台服务器会竞争 CPU，不能把配对测试等同于机器空闲时的单独运行。
 - 另加 `--independent` 可以保留同时启动的两个进程，让各自预热和测试都从就绪时独立开始。这样可检查等候时额外运行的刻数对结果的影响。不同起跑方式的数据分开汇总。`census.mjs` 在本机逐个比对起始与结束存档的实体身份、分区人数和 AI，只输出计数、存档哈希和世界时间，不导出实体标识。
 - 每对交换启动先后。第一批后续跑时，要按上一批末轮的相反顺序传入 `--modes`。`combine.mjs` 核对游戏、JVM、JAR、命令、存档、顺序和每轮结果。省略 `--lanes` 可做独立顺序试验，需分开报告。
+- 纯牛群场景没有村民，运行时可能不会加载工作地点竞争、行为门控与记忆前提对应的游戏类。只有这个场景允许缺少这三条类加载记录。只要某类确实加载，挂钩数错误或日志重复仍会报错。其他场景继续逐个核验全部挂钩。
 - 进程外耗时从收到游戏开始加速的标记到收到完成报告。累计变化率按两组总毫秒数的比值减一计算。平均 MSPT 直接读取游戏报告。`tick query` 的 P50、P95、P99 仅覆盖最近的短样本。需要全 6,000 刻分位数和逐次查询记录时，另运行[逐刻诊断](instrument.md)。
+
+空 Fabric 组实测时，旧脚本对纯牛群也要求村民行为类必须加载，首个牛群试次在跑完后未通过日志检查。双村庄、活塞阵和集中村民已经各完成五对。修正校验后从牛群第一对开始，在新目录跑完其余两组。没有把失败试次的一侧计入统计。正常复现只需使用上面的单批命令。如需重现此次两段合并，命令如下。
+
+```powershell
+node tools/bench/sprint.mjs @common --out .servers/fabricOnly06controls --scenes 'moving,small' --pairs 5 --modes 'fabric,active' --independent
+node tools/bench/sprint-report.mjs .servers/fabricOnly06 build/fabricOnly06 .servers/fabricOnly06controls
+node tools/bench/census.mjs .servers/fabricOnly06 --continuation .servers/fabricOnly06controls
+```
+
+续跑校验要求首批在下一场景第一对完成前中断，且新批次的 JAR、初始世界、启动方式和测量配置与首批一致。合并时保留所有完整对照。未配对的单次记录和两份原始批次校验值另存为 `continuation.json`。
 
 ### 各版本的官方原版和空加载器对照
 

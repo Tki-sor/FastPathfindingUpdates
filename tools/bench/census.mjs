@@ -5,6 +5,7 @@ import {lstatSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {inflateSync} from 'node:zlib';
 import {levelTime,sha,worldHash} from './instrument-report.mjs';
+import {sprintData} from './sprint-data.mjs';
 import {scenes} from './scenes.mjs';
 
 // Bounded NBT reader for the small entity chunks in the two test worlds.
@@ -109,10 +110,8 @@ function census(dir,scene) {
   return {ids,report:{worldSha256:worldHash(files),time,...counts}};
 }
 
-function audit(dir,index) {
-  const read=name=>readFileSync(join(dir,name),'utf8').trim();
-  const cfg=JSON.parse(read('config.json'));
-  const rows=read('runs.ndjson').split(/\r?\n/).map(s=>JSON.parse(s));
+function audit(dir,index,continuation) {
+  const {cfg,rows,source}=sprintData(dir,continuation);
   const {warmup,ticks,pairs}=cfg;
   assert(cfg.version==='26.4.1' && [warmup,ticks,pairs].every(n=>Number.isSafeInteger(n) && n>0));
   assert.equal(cfg.modes.length,2);
@@ -121,13 +120,13 @@ function audit(dir,index) {
   assert.equal(rows.length,cfg.scenes.length*2*pairs);
   const results=cfg.scenes.map(scene=>{
     assert(Object.hasOwn(scenes,scene));
-    const initial=census(join(dir,'initial-'+scene),scene);
+    const initial=census(join(source(scene),'initial-'+scene),scene);
     assert.equal(initial.report.worldSha256,cfg.worlds[scene]);
     const trials=[];
     for(let pair=1;pair<=pairs;pair++) for(const mode of pair%2?cfg.modes:cfg.modes.toReversed()) {
       const row=rows.find(r=>r.scene===scene && r.pair===pair && r.mode===mode);
       assert(row && row.warmup.ticks===warmup && row.ticks.ticks===ticks);
-      const {ids,report}=census(join(dir,'runtime-'+mode,[scene,pair,mode].join('-')),scene);
+      const {ids,report}=census(join(source(scene),'runtime-'+mode,[scene,pair,mode].join('-')),scene);
       assert(ids.size===initial.ids.size && [...ids].every(id=>initial.ids.has(id)),'Entity set changed');
       const delta=report.time-initial.report.time;
       // Includes startup, alignment waits, rig checks, and shutdown.
@@ -142,4 +141,7 @@ function audit(dir,index) {
 
 const dirs=process.argv.slice(2);
 assert(dirs.length,'Supply one or more completed 26.4.1 sprint directories');
-console.log(JSON.stringify({batches:dirs.map(audit)},null,2));
+const continued=dirs.indexOf('--continuation');
+assert(continued===-1 || (continued===1 && dirs.length===3));
+const batches=continued<0?dirs.map((dir,i)=>audit(dir,i)):[audit(dirs[0],0,dirs[2])];
+console.log(JSON.stringify({batches},null,2));

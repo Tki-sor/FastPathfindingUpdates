@@ -1,0 +1,924 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "warmup": 1200,
+      "ticks": 6000,
+      "results": [
+        {
+          "scene": "split",
+          "initial": {
+            "worldSha256": "0ef4423de2566ebe78b4c69788fd12be09c53329066c8f7a8badbd0a8126544e",
+            "time": 41,
+            "rooms": [
+              48,
+              48
+            ],
+            "ai": 96,
+            "homes": 0,
+            "jobs": 0,
+            "cartographers": 0
+          },
+          "trials": [
+            {
+              "pair": 1,
+              "mode": "fabric",
+              "worldSha256": "c9ecad2f949b5831069fcb37ae25c4fe646fa2592a79b8827b2f1f779a9fcfae",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 1,
+              "mode": "active",
+              "worldSha256": "9ceb5fe1ff2365089a5bf6794bc4228b4587cfb66bac550c054a24efee379ca0",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 2,
+              "mode": "active",
+              "worldSha256": "64adee3d18886185234f11eefb713bcea9af072fc0276a707b7e3f62ec1a1f58",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 2,
+              "mode": "fabric",
+              "worldSha256": "b40325b82f0c7fe888dd9b1d7acaed9782f0c30840521beb311a7f45c830ebb9",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 3,
+              "mode": "fabric",
+              "worldSha256": "e866ba8aa450052e7f72b565f963fd242e955f53d0e44d7464775a03b048db21",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 3,
+              "mode": "active",
+              "worldSha256": "e7d5c97092d15f3333d28baef2c17289183b954956e5978e690b99e1971f10ba",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 4,
+              "mode": "active",
+              "worldSha256": "ef5207adbe3813c2047c7aa538780be62ef2f719929c933884c459328f5c6298",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 4,
+              "mode": "fabric",
+              "worldSha256": "589adec58faed6fd2659f3a608390213e68f4cfb59b47c7f6a69bc5a54303751",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 5,
+              "mode": "fabric",
+              "worldSha256": "9d57aa3e46d54af9fa095a76837db8a34e5ab2bc01599467d0ccf0c011b1f189",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            },
+            {
+              "pair": 5,
+              "mode": "active",
+              "worldSha256": "ab492b6cb226a3872d155f65b1dff59d3bb2d0aed06fa5db28fd52b6428d1c29",
+              "time": 7267,
+              "rooms": [
+                48,
+                48
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7226,
+              "extraTicks": 26
+            }
+          ]
+        },
+        {
+          "scene": "array",
+          "initial": {
+            "worldSha256": "e872f59d0fe6af22f764487739e9a94b60ad3070b6aa6ca8dfa48804c5c9ce22",
+            "time": 61,
+            "rooms": [
+              96,
+              96,
+              96
+            ],
+            "ai": 288,
+            "homes": 0,
+            "jobs": 0,
+            "cartographers": 0
+          },
+          "trials": [
+            {
+              "pair": 1,
+              "mode": "fabric",
+              "worldSha256": "d053d5c001e855340a5c91a0cfb10d613e77e30cdd43004caddeaadba9f93663",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 1,
+              "mode": "active",
+              "worldSha256": "c08b5dd77c3ea754ce41cc1ea2938efd09c59a3dd5ea031088e208b720f33612",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 2,
+              "mode": "active",
+              "worldSha256": "7c0976c7fe8c2ba7455086544261f982ca2bdb32f9ea5332ced10f8a081dcf24",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 2,
+              "mode": "fabric",
+              "worldSha256": "ce19e1963ed786e20e3c741f03f3d3bb1b92232029d410395d580ab10bd6afbd",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 3,
+              "mode": "fabric",
+              "worldSha256": "10f5a2877357e91b2ee48b4027b7491ffa1d82e4fc64c1cc737322c23f2eb828",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 3,
+              "mode": "active",
+              "worldSha256": "64573675064a8b5eb58ef14d99d99879e2dc920c0ced934af005de95f936f166",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 4,
+              "mode": "active",
+              "worldSha256": "39ee3c1d7014ba0d139166e894dcc1a2c7ba7f262843f421a9f48bfc2d39ad5f",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 4,
+              "mode": "fabric",
+              "worldSha256": "292965badda8f1117c915fd56647ae083c6d868b1c80f36b7db4376e5e0bf277",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 5,
+              "mode": "fabric",
+              "worldSha256": "22a789b49c6520ddbacd2ba3ce5f07566af849f1ed230799ee639e51584007bf",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 5,
+              "mode": "active",
+              "worldSha256": "d6cb2e1c1a3e1b666a54068c96be87ee7c0391fb0e59c53b63f7ddbcf5027dac",
+              "time": 7297,
+              "rooms": [
+                96,
+                96,
+                96
+              ],
+              "ai": 288,
+              "homes": 288,
+              "jobs": 288,
+              "cartographers": 288,
+              "matched": 288,
+              "delta": 7236,
+              "extraTicks": 36
+            }
+          ]
+        },
+        {
+          "scene": "dense",
+          "initial": {
+            "worldSha256": "1026b555cdd89d43210adf1ace2d6458016a00c5d589d2375c08da7f69b02d4e",
+            "time": 21,
+            "rooms": [
+              96
+            ],
+            "ai": 96,
+            "homes": 0,
+            "jobs": 0,
+            "cartographers": 0
+          },
+          "trials": [
+            {
+              "pair": 1,
+              "mode": "fabric",
+              "worldSha256": "db21b1fb2cf0bba178250af1db68eb1efd50c58155021821c61614c0b3a25e6b",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 1,
+              "mode": "active",
+              "worldSha256": "385919e0d5b3222a0bb3cef92db69c59f05f598b42509cd683d25d0f7a80f549",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 2,
+              "mode": "active",
+              "worldSha256": "47f2d3689bd8b267495ba1a11bed0c108e37d2045201de23bf9c131602431bcf",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 2,
+              "mode": "fabric",
+              "worldSha256": "0cfe432e69bed876355cc66cd4a488efafd92a452cf086e1d2db573e7b90ef56",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 3,
+              "mode": "fabric",
+              "worldSha256": "979ccc91f93bd91b0615a25869c3136dd926eac1d6de7609f3677faf68d9758d",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 3,
+              "mode": "active",
+              "worldSha256": "bc4fda56c6794ac76967a2a66664ef4bfcce385d77f54196f4f0ac9ae603a522",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 4,
+              "mode": "active",
+              "worldSha256": "b7dfe3540336ce1f3463a7bdd7ea75e08f0cd91827e908c825ddec978bfaa247",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 4,
+              "mode": "fabric",
+              "worldSha256": "587dea313d186f5b314944cf7219a29ea4715d95c836a513144809916e138fdc",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 5,
+              "mode": "fabric",
+              "worldSha256": "8a72064539c4804499576b74a3a8e0a04a4f8aca32327d38a5f67d7b2ebdc557",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            },
+            {
+              "pair": 5,
+              "mode": "active",
+              "worldSha256": "990575b3e8729f9553d08d519a236ceb96175b2fa001aa08fd257bdf555bc4e7",
+              "time": 7257,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 96,
+              "jobs": 96,
+              "cartographers": 96,
+              "matched": 96,
+              "delta": 7236,
+              "extraTicks": 36
+            }
+          ]
+        },
+        {
+          "scene": "moving",
+          "initial": {
+            "worldSha256": "643caa4e66f9ab225f8da98de6156556982bf1316128bc45892f7fc625dab919",
+            "time": 41,
+            "rooms": [
+              96
+            ],
+            "ai": 96,
+            "homes": 0,
+            "jobs": 0,
+            "cartographers": 0
+          },
+          "trials": [
+            {
+              "pair": 1,
+              "mode": "fabric",
+              "worldSha256": "fbfcbb7de3b88032aa630aa5976c41383271b8c9290847aede31fbbf3bcffa92",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 1,
+              "mode": "active",
+              "worldSha256": "e8e260eef75e60684ede44e5f241eac26de02853ae9d256992153365225dd3c8",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 2,
+              "mode": "active",
+              "worldSha256": "d0284202ae5c79b36279eb4b912317a9dcca031496ce149804eff6877fff8aec",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 2,
+              "mode": "fabric",
+              "worldSha256": "78198d3b968639fe6ea01ccdcc286d94c2310d6c35ade7928b4b1afd2cd82570",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 3,
+              "mode": "fabric",
+              "worldSha256": "721cf5f5d22720216d9d38516f9f9ec2697ab8e9fc3572b2fc9fc46a695bb617",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 3,
+              "mode": "active",
+              "worldSha256": "6512a5605f444abcd5d49d680583c20c319dafc0918c0247d84111519e628b68",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 4,
+              "mode": "active",
+              "worldSha256": "4fdbabd9fd26b623ac70ba521f89346e3c2455b3e67979eed5c170b34ca39124",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 4,
+              "mode": "fabric",
+              "worldSha256": "f6c9bec5fb30836cd2f6232d419daed6d8520faca5bf12b9c1ef673ebc0abe16",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            },
+            {
+              "pair": 5,
+              "mode": "fabric",
+              "worldSha256": "225dbd565e8d7b6fdd755ece77fc5180b028876459af52aa717fd2efd2452e1b",
+              "time": 7265,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7224,
+              "extraTicks": 24
+            },
+            {
+              "pair": 5,
+              "mode": "active",
+              "worldSha256": "c061d06d5627f10150d8d2eba1c83135d21a33c7d321d1c2d9959435c14c3ae0",
+              "time": 7266,
+              "rooms": [
+                96
+              ],
+              "ai": 96,
+              "homes": 0,
+              "jobs": 0,
+              "cartographers": 0,
+              "matched": 96,
+              "delta": 7225,
+              "extraTicks": 25
+            }
+          ]
+        },
+        {
+          "scene": "small",
+          "initial": {
+            "worldSha256": "fda1f9027de689dbb3a8ea80917ad5aa69f378adaaf85dc849cbcb10554ccbe3",
+            "time": 21,
+            "rooms": [
+              6
+            ],
+            "ai": 6,
+            "homes": 0,
+            "jobs": 0,
+            "cartographers": 0
+          },
+          "trials": [
+            {
+              "pair": 1,
+              "mode": "fabric",
+              "worldSha256": "a4d078a162f16a5ecc5309adb9aa83d02bdca6fea0994d830e56c6a8c6333617",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 1,
+              "mode": "active",
+              "worldSha256": "649a0abd0a4ef45258c0996cd762f78d9bf84f41f5e0d747d52d9d9fc6ec61f1",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 2,
+              "mode": "active",
+              "worldSha256": "c5a70a3519b6c038d7bd7a337f0f8b8b8dacbfc88e6acc9290bbcefe14723379",
+              "time": 7268,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7247,
+              "extraTicks": 47
+            },
+            {
+              "pair": 2,
+              "mode": "fabric",
+              "worldSha256": "23b1edf21271438ac0ff4a3d95804817fadfc3ee83ba67aca684980067e1d1c6",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 3,
+              "mode": "fabric",
+              "worldSha256": "e5c9e52a663064d980884d171e55cb5121c41a1221fba56fa735decd7e0cbdb5",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 3,
+              "mode": "active",
+              "worldSha256": "ff2ae986951151394e1af0e50c7a78e76c044b49be98a0b3460ef5665c97d6bb",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 4,
+              "mode": "active",
+              "worldSha256": "b8d5f6ba1f3fa290eefaf71919614ae68298972265f301a2a2d3428074cadfdd",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 4,
+              "mode": "fabric",
+              "worldSha256": "71ae5665dd3ed55eae441d795239f96432f7e7e42472567f713b3b68236d8c99",
+              "time": 7268,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7247,
+              "extraTicks": 47
+            },
+            {
+              "pair": 5,
+              "mode": "fabric",
+              "worldSha256": "6adc4dd9a2c1c67b0b2bcc47d2d4121a8e436709b000c6d279b516214319bcca",
+              "time": 7267,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7246,
+              "extraTicks": 46
+            },
+            {
+              "pair": 5,
+              "mode": "active",
+              "worldSha256": "df5775ccbc7f2aa331167465875ee733ae6678b245108c2c076e822ff30a0da1",
+              "time": 7268,
+              "rooms": [
+                6
+              ],
+              "ai": 6,
+              "homes": 6,
+              "jobs": 6,
+              "cartographers": 6,
+              "matched": 6,
+              "delta": 7247,
+              "extraTicks": 47
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

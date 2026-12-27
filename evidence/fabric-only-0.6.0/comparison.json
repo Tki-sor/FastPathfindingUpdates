@@ -1,0 +1,659 @@
+{
+  "method": "Each delta is active minus baseline. Wall time spans receipt of sprint start through receipt of its completion report. Native game means are rounded to 0.01 ms. Recent percentiles only cover the sample printed by tick query.",
+  "warmup": 1200,
+  "ticks": 6000,
+  "pairs": 5,
+  "lanes": "auto",
+  "comparisons": [
+    {
+      "scene": "split",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "startOffsetMs": -1442.0478515625,
+          "overlapMs": 23176.873046875,
+          "pair": 1,
+          "baselineWallMs": 35216.2012,
+          "activeWallMs": 24618.9208,
+          "deltaWallMs": -10597.280400000003,
+          "deltaWallPercent": -30.092060014695743,
+          "baselineGameMeanMspt": 5.86,
+          "activeGameMeanMspt": 4.1,
+          "deltaGameMeanMspt": -1.7600000000000007
+        },
+        {
+          "startOffsetMs": -1798.384033203125,
+          "overlapMs": 28206.00634765625,
+          "pair": 2,
+          "baselineWallMs": 38094.138999999996,
+          "activeWallMs": 30004.3903,
+          "deltaWallMs": -8089.7486999999965,
+          "deltaWallPercent": -21.236203028502622,
+          "baselineGameMeanMspt": 6.34,
+          "activeGameMeanMspt": 4.99,
+          "deltaGameMeanMspt": -1.3499999999999996
+        },
+        {
+          "startOffsetMs": -101.318359375,
+          "overlapMs": 26110.800048828125,
+          "pair": 3,
+          "baselineWallMs": 37340.840800000005,
+          "activeWallMs": 26212.118300000002,
+          "deltaWallMs": -11128.722500000003,
+          "deltaWallPercent": -29.803084937498248,
+          "baselineGameMeanMspt": 6.21,
+          "activeGameMeanMspt": 4.36,
+          "deltaGameMeanMspt": -1.8499999999999996
+        },
+        {
+          "startOffsetMs": -1037.16259765625,
+          "overlapMs": 28415.06298828125,
+          "pair": 4,
+          "baselineWallMs": 38395.739300000016,
+          "activeWallMs": 29452.225600000005,
+          "deltaWallMs": -8943.51370000001,
+          "deltaWallPercent": -23.29298475052415,
+          "baselineGameMeanMspt": 6.39,
+          "activeGameMeanMspt": 4.9,
+          "deltaGameMeanMspt": -1.4899999999999993
+        },
+        {
+          "startOffsetMs": -1970.1474609375,
+          "overlapMs": 31312.635986328125,
+          "pair": 5,
+          "baselineWallMs": 42658.52369999996,
+          "activeWallMs": 33282.783400000015,
+          "deltaWallMs": -9375.740299999947,
+          "deltaWallPercent": -21.978585958425832,
+          "baselineGameMeanMspt": 7.1,
+          "activeGameMeanMspt": 5.54,
+          "deltaGameMeanMspt": -1.5599999999999996
+        }
+      ],
+      "summary": {
+        "startOffsetMs": {
+          "median": -1442.0478515625,
+          "mean": -1269.812060546875,
+          "min": -1970.1474609375,
+          "max": -101.318359375
+        },
+        "overlapMs": {
+          "median": 28206.00634765625,
+          "mean": 27444.27568359375,
+          "min": 23176.873046875,
+          "max": 31312.635986328125
+        },
+        "baselineWallMs": {
+          "median": 38094.138999999996,
+          "mean": 38341.0888,
+          "min": 35216.2012,
+          "max": 42658.52369999996
+        },
+        "activeWallMs": {
+          "median": 29452.225600000005,
+          "mean": 28714.087680000004,
+          "min": 24618.9208,
+          "max": 33282.783400000015
+        },
+        "deltaWallMs": {
+          "median": -9375.740299999947,
+          "mean": -9627.001119999992,
+          "min": -11128.722500000003,
+          "max": -8089.7486999999965
+        },
+        "deltaWallPercent": {
+          "median": -23.29298475052415,
+          "mean": -25.280583737929316,
+          "min": -30.092060014695743,
+          "max": -21.236203028502622
+        },
+        "baselineGameMeanMspt": {
+          "median": 6.34,
+          "mean": 6.38,
+          "min": 5.86,
+          "max": 7.1
+        },
+        "activeGameMeanMspt": {
+          "median": 4.9,
+          "mean": 4.7780000000000005,
+          "min": 4.1,
+          "max": 5.54
+        },
+        "deltaGameMeanMspt": {
+          "median": -1.5599999999999996,
+          "mean": -1.6019999999999996,
+          "min": -1.8499999999999996,
+          "max": -1.3499999999999996
+        }
+      },
+      "aggregate": {
+        "activeMs": 143570.4384,
+        "baselineMs": 191705.444,
+        "totalTicksPerMode": 30000,
+        "wallTimeChangePercent": -25.108836032846295,
+        "fasterPairs": 5,
+        "lowerGameMeanPairs": 5
+      }
+    },
+    {
+      "scene": "array",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "startOffsetMs": -14787.4189453125,
+          "overlapMs": 113065.85620117188,
+          "pair": 1,
+          "baselineWallMs": 175272.89319999993,
+          "activeWallMs": 127853.27519999997,
+          "deltaWallMs": -47419.61799999996,
+          "deltaWallPercent": -27.054735694863275,
+          "baselineGameMeanMspt": 29.2,
+          "activeGameMeanMspt": 21.3,
+          "deltaGameMeanMspt": -7.899999999999999
+        },
+        {
+          "startOffsetMs": -8138.737548828125,
+          "overlapMs": 114512.49487304688,
+          "pair": 2,
+          "baselineWallMs": 174893.57090000005,
+          "activeWallMs": 122651.2324000001,
+          "deltaWallMs": -52242.338499999954,
+          "deltaWallPercent": -29.870931350513086,
+          "baselineGameMeanMspt": 29.14,
+          "activeGameMeanMspt": 20.43,
+          "deltaGameMeanMspt": -8.71
+        },
+        {
+          "startOffsetMs": -6852.83740234375,
+          "overlapMs": 101292.28979492188,
+          "pair": 3,
+          "baselineWallMs": 157142.97219999996,
+          "activeWallMs": 108145.12709999993,
+          "deltaWallMs": -48997.845100000035,
+          "deltaWallPercent": -31.180424052078635,
+          "baselineGameMeanMspt": 26.18,
+          "activeGameMeanMspt": 18.02,
+          "deltaGameMeanMspt": -8.16
+        },
+        {
+          "startOffsetMs": -10595.438720703125,
+          "overlapMs": 116302.705078125,
+          "pair": 4,
+          "baselineWallMs": 175598.57239999995,
+          "activeWallMs": 126898.14379999996,
+          "deltaWallMs": -48700.428599999985,
+          "deltaWallPercent": -27.733954743700405,
+          "baselineGameMeanMspt": 29.26,
+          "activeGameMeanMspt": 21.14,
+          "deltaGameMeanMspt": -8.120000000000001
+        },
+        {
+          "startOffsetMs": -7486.91845703125,
+          "overlapMs": 107024.77905273438,
+          "pair": 5,
+          "baselineWallMs": 172034.7396999998,
+          "activeWallMs": 114511.69750000001,
+          "deltaWallMs": -57523.04219999979,
+          "deltaWallPercent": -33.43687577306217,
+          "baselineGameMeanMspt": 28.66,
+          "activeGameMeanMspt": 19.08,
+          "deltaGameMeanMspt": -9.580000000000002
+        }
+      ],
+      "summary": {
+        "startOffsetMs": {
+          "median": -8138.737548828125,
+          "mean": -9572.27021484375,
+          "min": -14787.4189453125,
+          "max": -6852.83740234375
+        },
+        "overlapMs": {
+          "median": 113065.85620117188,
+          "mean": 110439.625,
+          "min": 101292.28979492188,
+          "max": 116302.705078125
+        },
+        "baselineWallMs": {
+          "median": 174893.57090000005,
+          "mean": 170988.54967999994,
+          "min": 157142.97219999996,
+          "max": 175598.57239999995
+        },
+        "activeWallMs": {
+          "median": 122651.2324000001,
+          "mean": 120011.8952,
+          "min": 108145.12709999993,
+          "max": 127853.27519999997
+        },
+        "deltaWallMs": {
+          "median": -48997.845100000035,
+          "mean": -50976.65447999995,
+          "min": -57523.04219999979,
+          "max": -47419.61799999996
+        },
+        "deltaWallPercent": {
+          "median": -29.870931350513086,
+          "mean": -29.855384322843513,
+          "min": -33.43687577306217,
+          "max": -27.054735694863275
+        },
+        "baselineGameMeanMspt": {
+          "median": 29.14,
+          "mean": 28.488,
+          "min": 26.18,
+          "max": 29.26
+        },
+        "activeGameMeanMspt": {
+          "median": 20.43,
+          "mean": 19.993999999999996,
+          "min": 18.02,
+          "max": 21.3
+        },
+        "deltaGameMeanMspt": {
+          "median": -8.16,
+          "mean": -8.494000000000002,
+          "min": -9.580000000000002,
+          "max": -7.899999999999999
+        }
+      },
+      "aggregate": {
+        "activeMs": 600059.476,
+        "baselineMs": 854942.7483999997,
+        "totalTicksPerMode": 30000,
+        "wallTimeChangePercent": -29.812905352669084,
+        "fasterPairs": 5,
+        "lowerGameMeanPairs": 5
+      }
+    },
+    {
+      "scene": "dense",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "startOffsetMs": -679.144775390625,
+          "overlapMs": 39898.20751953125,
+          "pair": 1,
+          "baselineWallMs": 54571.35320000001,
+          "activeWallMs": 40577.352300000144,
+          "deltaWallMs": -13994.000899999868,
+          "deltaWallPercent": -25.64349256415336,
+          "baselineGameMeanMspt": 9.08,
+          "activeGameMeanMspt": 6.75,
+          "deltaGameMeanMspt": -2.33
+        },
+        {
+          "startOffsetMs": -1663.8603515625,
+          "overlapMs": 24310.70263671875,
+          "pair": 2,
+          "baselineWallMs": 35849.27799999993,
+          "activeWallMs": 25974.56299999985,
+          "deltaWallMs": -9874.715000000084,
+          "deltaWallPercent": -27.545087518917676,
+          "baselineGameMeanMspt": 5.97,
+          "activeGameMeanMspt": 4.32,
+          "deltaGameMeanMspt": -1.6499999999999995
+        },
+        {
+          "startOffsetMs": -3084.436279296875,
+          "overlapMs": 17925.841064453125,
+          "pair": 3,
+          "baselineWallMs": 35634.0214000002,
+          "activeWallMs": 21010.277299999958,
+          "deltaWallMs": -14623.744100000244,
+          "deltaWallPercent": -41.038713918491844,
+          "baselineGameMeanMspt": 5.93,
+          "activeGameMeanMspt": 3.5,
+          "deltaGameMeanMspt": -2.4299999999999997
+        },
+        {
+          "startOffsetMs": -1877.809814453125,
+          "overlapMs": 19089.177490234375,
+          "pair": 4,
+          "baselineWallMs": 33202.62770000007,
+          "activeWallMs": 20966.987199999858,
+          "deltaWallMs": -12235.640500000212,
+          "deltaWallPercent": -36.851422154157355,
+          "baselineGameMeanMspt": 5.52,
+          "activeGameMeanMspt": 3.49,
+          "deltaGameMeanMspt": -2.0299999999999994
+        },
+        {
+          "startOffsetMs": -937.17822265625,
+          "overlapMs": 20253.78857421875,
+          "pair": 5,
+          "baselineWallMs": 33029.775399999926,
+          "activeWallMs": 21190.96669999999,
+          "deltaWallMs": -11838.808699999936,
+          "deltaWallPercent": -35.84283742964829,
+          "baselineGameMeanMspt": 5.5,
+          "activeGameMeanMspt": 3.52,
+          "deltaGameMeanMspt": -1.98
+        }
+      ],
+      "summary": {
+        "startOffsetMs": {
+          "median": -1663.8603515625,
+          "mean": -1648.485888671875,
+          "min": -3084.436279296875,
+          "max": -679.144775390625
+        },
+        "overlapMs": {
+          "median": 20253.78857421875,
+          "mean": 24295.54345703125,
+          "min": 17925.841064453125,
+          "max": 39898.20751953125
+        },
+        "baselineWallMs": {
+          "median": 35634.0214000002,
+          "mean": 38457.411140000026,
+          "min": 33029.775399999926,
+          "max": 54571.35320000001
+        },
+        "activeWallMs": {
+          "median": 21190.96669999999,
+          "mean": 25944.02929999996,
+          "min": 20966.987199999858,
+          "max": 40577.352300000144
+        },
+        "deltaWallMs": {
+          "median": -12235.640500000212,
+          "mean": -12513.38184000007,
+          "min": -14623.744100000244,
+          "max": -9874.715000000084
+        },
+        "deltaWallPercent": {
+          "median": -35.84283742964829,
+          "mean": -33.3843107170737,
+          "min": -41.038713918491844,
+          "max": -25.64349256415336
+        },
+        "baselineGameMeanMspt": {
+          "median": 5.93,
+          "mean": 6.4,
+          "min": 5.5,
+          "max": 9.08
+        },
+        "activeGameMeanMspt": {
+          "median": 3.52,
+          "mean": 4.316,
+          "min": 3.49,
+          "max": 6.75
+        },
+        "deltaGameMeanMspt": {
+          "median": -2.0299999999999994,
+          "mean": -2.0839999999999996,
+          "min": -2.4299999999999997,
+          "max": -1.6499999999999995
+        }
+      },
+      "aggregate": {
+        "activeMs": 129720.1464999998,
+        "baselineMs": 192287.05570000014,
+        "totalTicksPerMode": 30000,
+        "wallTimeChangePercent": -32.538284479021385,
+        "fasterPairs": 5,
+        "lowerGameMeanPairs": 5
+      }
+    },
+    {
+      "scene": "moving",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "startOffsetMs": 505.5478515625,
+          "overlapMs": 7958.00244140625,
+          "pair": 1,
+          "baselineWallMs": 8956.2726,
+          "activeWallMs": 7958.002399999998,
+          "deltaWallMs": -998.2702000000027,
+          "deltaWallPercent": -11.146045286741302,
+          "baselineGameMeanMspt": 1.48,
+          "activeGameMeanMspt": 1.32,
+          "deltaGameMeanMspt": -0.15999999999999992
+        },
+        {
+          "startOffsetMs": 1245.200439453125,
+          "overlapMs": 8045.332763671875,
+          "pair": 2,
+          "baselineWallMs": 9290.533099999993,
+          "activeWallMs": 9601.521000000008,
+          "deltaWallMs": 310.98790000001463,
+          "deltaWallPercent": 3.3473633499030875,
+          "baselineGameMeanMspt": 1.54,
+          "activeGameMeanMspt": 1.59,
+          "deltaGameMeanMspt": 0.050000000000000044
+        },
+        {
+          "startOffsetMs": 740.31494140625,
+          "overlapMs": 11414.591064453125,
+          "pair": 3,
+          "baselineWallMs": 12154.906000000003,
+          "activeWallMs": 11451.208700000003,
+          "deltaWallMs": -703.6972999999998,
+          "deltaWallPercent": -5.789409642493326,
+          "baselineGameMeanMspt": 2.01,
+          "activeGameMeanMspt": 1.9,
+          "deltaGameMeanMspt": -0.10999999999999988
+        },
+        {
+          "startOffsetMs": 824.76953125,
+          "overlapMs": 11189.243896484375,
+          "pair": 4,
+          "baselineWallMs": 12014.013500000001,
+          "activeWallMs": 12406.807100000005,
+          "deltaWallMs": 392.7936000000045,
+          "deltaWallPercent": 3.269461949580843,
+          "baselineGameMeanMspt": 1.99,
+          "activeGameMeanMspt": 2.06,
+          "deltaGameMeanMspt": 0.07000000000000006
+        },
+        {
+          "startOffsetMs": -602.58837890625,
+          "overlapMs": 11001.538330078125,
+          "pair": 5,
+          "baselineWallMs": 12105.531799999997,
+          "activeWallMs": 11604.126799999998,
+          "deltaWallMs": -501.40499999999884,
+          "deltaWallPercent": -4.14194938548672,
+          "baselineGameMeanMspt": 2.01,
+          "activeGameMeanMspt": 1.92,
+          "deltaGameMeanMspt": -0.08999999999999986
+        }
+      ],
+      "summary": {
+        "startOffsetMs": {
+          "median": 740.31494140625,
+          "mean": 542.648876953125,
+          "min": -602.58837890625,
+          "max": 1245.200439453125
+        },
+        "overlapMs": {
+          "median": 11001.538330078125,
+          "mean": 9921.74169921875,
+          "min": 7958.00244140625,
+          "max": 11414.591064453125
+        },
+        "baselineWallMs": {
+          "median": 12014.013500000001,
+          "mean": 10904.2514,
+          "min": 8956.2726,
+          "max": 12154.906000000003
+        },
+        "activeWallMs": {
+          "median": 11451.208700000003,
+          "mean": 10604.333200000003,
+          "min": 7958.002399999998,
+          "max": 12406.807100000005
+        },
+        "deltaWallMs": {
+          "median": -501.40499999999884,
+          "mean": -299.91819999999643,
+          "min": -998.2702000000027,
+          "max": 392.7936000000045
+        },
+        "deltaWallPercent": {
+          "median": -4.14194938548672,
+          "mean": -2.8921158030474836,
+          "min": -11.146045286741302,
+          "max": 3.3473633499030875
+        },
+        "baselineGameMeanMspt": {
+          "median": 1.99,
+          "mean": 1.8059999999999998,
+          "min": 1.48,
+          "max": 2.01
+        },
+        "activeGameMeanMspt": {
+          "median": 1.9,
+          "mean": 1.7580000000000002,
+          "min": 1.32,
+          "max": 2.06
+        },
+        "deltaGameMeanMspt": {
+          "median": -0.08999999999999986,
+          "mean": -0.04799999999999991,
+          "min": -0.15999999999999992,
+          "max": 0.07000000000000006
+        }
+      },
+      "aggregate": {
+        "activeMs": 53021.66600000001,
+        "baselineMs": 54521.257,
+        "totalTicksPerMode": 30000,
+        "wallTimeChangePercent": -2.750470334900723,
+        "fasterPairs": 3,
+        "lowerGameMeanPairs": 3
+      }
+    },
+    {
+      "scene": "small",
+      "baseline": "fabric",
+      "pairs": [
+        {
+          "startOffsetMs": 574.727783203125,
+          "overlapMs": 4801.522216796875,
+          "pair": 1,
+          "baselineWallMs": 5376.249899999995,
+          "activeWallMs": 4811.080900000001,
+          "deltaWallMs": -565.1689999999944,
+          "deltaWallPercent": -10.512327561261525,
+          "baselineGameMeanMspt": 0.88,
+          "activeGameMeanMspt": 0.79,
+          "deltaGameMeanMspt": -0.08999999999999997
+        },
+        {
+          "startOffsetMs": 848.218994140625,
+          "overlapMs": 6088.947509765625,
+          "pair": 2,
+          "baselineWallMs": 7080.072600000014,
+          "activeWallMs": 6088.947500000009,
+          "deltaWallMs": -991.1251000000047,
+          "deltaWallPercent": -13.998798543393509,
+          "baselineGameMeanMspt": 1.17,
+          "activeGameMeanMspt": 1,
+          "deltaGameMeanMspt": -0.16999999999999993
+        },
+        {
+          "startOffsetMs": 646.108642578125,
+          "overlapMs": 4986.177001953125,
+          "pair": 3,
+          "baselineWallMs": 5632.285700000008,
+          "activeWallMs": 5412.156400000036,
+          "deltaWallMs": -220.1292999999714,
+          "deltaWallPercent": -3.908347547070834,
+          "baselineGameMeanMspt": 0.93,
+          "activeGameMeanMspt": 0.89,
+          "deltaGameMeanMspt": -0.040000000000000036
+        },
+        {
+          "startOffsetMs": 322.9677734375,
+          "overlapMs": 5945.3095703125,
+          "pair": 4,
+          "baselineWallMs": 6268.277400000021,
+          "activeWallMs": 6167.193599999999,
+          "deltaWallMs": -101.08380000002217,
+          "deltaWallPercent": -1.6126248656452513,
+          "baselineGameMeanMspt": 1.03,
+          "activeGameMeanMspt": 1.02,
+          "deltaGameMeanMspt": -0.010000000000000009
+        },
+        {
+          "startOffsetMs": 864.38134765625,
+          "overlapMs": 6438.581298828125,
+          "pair": 5,
+          "baselineWallMs": 7302.96259999997,
+          "activeWallMs": 7491.7817000000505,
+          "deltaWallMs": 188.81910000008065,
+          "deltaWallPercent": 2.585513720145327,
+          "baselineGameMeanMspt": 1.21,
+          "activeGameMeanMspt": 1.24,
+          "deltaGameMeanMspt": 0.030000000000000027
+        }
+      ],
+      "summary": {
+        "startOffsetMs": {
+          "median": 646.108642578125,
+          "mean": 651.280908203125,
+          "min": 322.9677734375,
+          "max": 864.38134765625
+        },
+        "overlapMs": {
+          "median": 5945.3095703125,
+          "mean": 5652.10751953125,
+          "min": 4801.522216796875,
+          "max": 6438.581298828125
+        },
+        "baselineWallMs": {
+          "median": 6268.277400000021,
+          "mean": 6331.969640000001,
+          "min": 5376.249899999995,
+          "max": 7302.96259999997
+        },
+        "activeWallMs": {
+          "median": 6088.947500000009,
+          "mean": 5994.2320200000195,
+          "min": 4811.080900000001,
+          "max": 7491.7817000000505
+        },
+        "deltaWallMs": {
+          "median": -220.1292999999714,
+          "mean": -337.7376199999824,
+          "min": -991.1251000000047,
+          "max": 188.81910000008065
+        },
+        "deltaWallPercent": {
+          "median": -3.908347547070834,
+          "mean": -5.489316959445158,
+          "min": -13.998798543393509,
+          "max": 2.585513720145327
+        },
+        "baselineGameMeanMspt": {
+          "median": 1.03,
+          "mean": 1.044,
+          "min": 0.88,
+          "max": 1.21
+        },
+        "activeGameMeanMspt": {
+          "median": 1,
+          "mean": 0.9880000000000001,
+          "min": 0.79,
+          "max": 1.24
+        },
+        "deltaGameMeanMspt": {
+          "median": -0.040000000000000036,
+          "mean": -0.05599999999999998,
+          "min": -0.16999999999999993,
+          "max": 0.030000000000000027
+        }
+      },
+      "aggregate": {
+        "activeMs": 29971.160100000096,
+        "baselineMs": 31659.848200000008,
+        "totalTicksPerMode": 30000,
+        "wallTimeChangePercent": -5.33384774725455,
+        "fasterPairs": 4,
+        "lowerGameMeanPairs": 4
+      }
+    }
+  ]
+}

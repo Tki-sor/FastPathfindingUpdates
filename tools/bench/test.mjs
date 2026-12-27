@@ -15,7 +15,47 @@ import { windowPack } from './window-pack.mjs';
 import { PairGate,overlapMs } from './paired.mjs';
 import { speciesTable,addSpecies } from './species.mjs';
 import { threadMetrics } from './thread-metrics.mjs';
-import { hotMarkers } from './markers.mjs';
+import { hotMarkers,verifySceneHooks } from './markers.mjs';
+import { sprintData } from './sprint-data.mjs';
+
+test('a cow-only world can leave villager classes unloaded but cannot hide a broken or repeated hook',()=>{
+  const all=hotMarkers('0.6.0').map(m=>'[FPU] '+m);
+  const cows=all.filter(m=>!/(competitor|requirements|gate) anchors/.test(m));
+  for(const scene of ['split','array','dense','small','moving']) verifySceneHooks('0.6.0',scene,all);
+  verifySceneHooks('0.6.0','moving',cows);
+  verifySceneHooks('0.6.0','moving',[],false);
+  for(const scene of ['split','array','dense','small'])assert.throws(()=>verifySceneHooks('0.6.0',scene,cows));
+  for(const line of all)assert.throws(()=>verifySceneHooks('0.6.0','moving',[...all,line]));
+  for(const line of cows)assert.throws(()=>verifySceneHooks('0.6.0','moving',cows.filter(m=>m!==line)));
+  assert.throws(()=>verifySceneHooks('0.6.0','moving',[...cows,'[FPU] gate anchors=2']));
+  assert.throws(()=>verifySceneHooks('0.6.0','moving',['[FPU] gate anchors=4'],false));
+});
+
+test('continuation requires identical worlds and JVMs and cannot replace any completed pair',t=>{
+  const first=scratch(t),tail=scratch(t);
+  const cfg={scenes:['dense','moving','small'],pairs:1,modes:['fabric','active'],
+    worlds:{dense:'d',moving:'m',small:'s'},fpuSha256:'jar',args:{fabric:['run'],active:['run']}};
+  const rest={...cfg,scenes:['moving','small'],worlds:{moving:'m',small:'s'}};
+  const rows=cfg.scenes.flatMap(scene=>cfg.modes.map(mode=>({scene,mode,pair:1})));
+  function save(dir,c,rows) {
+    writeFileSync(join(dir,'config.json'),JSON.stringify(c));
+    writeFileSync(join(dir,'runs.ndjson'),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
+  }
+  save(first,cfg,rows.slice(0,3));
+  save(tail,rest,rows.slice(2));
+  const result=sprintData(first,tail);
+  assert.deepEqual(result.rows,rows);
+  assert.deepEqual(result.retry.unpaired,[rows[2]]);
+  assert.equal(result.source('moving'),tail);
+  assert.equal(result.source('dense'),first);
+  for(const bad of [{pairs:2},{fpuSha256:'other'},{worlds:{...rest.worlds,moving:'b'}},{args:{}}]) {
+    save(tail,{...rest,...bad},rows.slice(2));
+    assert.throws(()=>sprintData(first,tail));
+  }
+  save(tail,rest,rows.slice(2));
+  save(first,cfg,rows.slice(0,4));
+  assert.throws(()=>sprintData(first,tail));
+});
 import { report, stats } from './report.mjs';
 
 function scratch(t) {
@@ -40,17 +80,24 @@ test('combined reports require identical inputs, unique trials and alternating s
       scene,pair:1,lane,mode,timedStart:offset+lane, recentMspt:{sample:100,p99:5},
       ticks:{ticks:6000,wallMs:mode==='active'?12000:18000,gameMeanMspt:mode==='active'?2:3}
     }));
-    const pairs=[{pair:1,baselineWallMs:18000,activeWallMs:12000,baselineGameMeanMspt:3,activeGameMeanMspt:2}];
+    const pairs=[{pair:1,baselineWallMs:18000,activeWallMs:12000,baselineGameMeanMspt:3,activeGameMeanMspt:2,
+      deltaGameMeanMspt:-1,deltaWallMs:-6000,deltaWallPercent:(12000/18000-1)*100,
+      startOffsetMs:modes[0]==='active'?-1:1,overlapMs:modes[0]==='active'?11999:12000}];
     writeFileSync(join(path,'runs.ndjson'),rows.map(row=>JSON.stringify(row)).join('\n'));
     writeFileSync(join(path,'config.json'),JSON.stringify(config));
     writeFileSync(join(path,'comparison.json'),JSON.stringify({
-      ...config, comparisons:[{scene,baseline:'vanilla',pairs}]
+      ...config, comparisons:[{scene,baseline:modes.find(x=>x!=='active'),pairs}]
     }));
     return path;
   }
   const first = batch('first',['vanilla','active'],1);
   const second = batch('second',['active','vanilla'],30000);
   const other = batch('other',['active','vanilla'],40000,'different');
+  const fabric=batch('fabric',['fabric','active'],10000);
+  const fabricReport=runScript('combine.mjs',fabric);
+  assert.equal(fabricReport.status,0,fabricReport.stderr);
+  assert.equal(JSON.parse(fabricReport.stdout).baseline,'fabric');
+  assert.notEqual(runScript('combine.mjs',fabric,second).status,0);
   const combined = runScript('combine.mjs',first,second);
   assert.equal(combined.status,0,combined.stderr);
   const [row] = JSON.parse(combined.stdout).results;
@@ -301,6 +348,11 @@ test('1.20.1 timing pack uses live AI, checks every piston and rejects fractiona
     for(const stage of ['armed','warm','finish']) assert(read(stage).includes('NoAI:1b'));
     assert.match(read('run'),/function fpu_bench:on 20t/);
     assert.match(read('run'),/function fpu_bench:warm 600t/);
+    assert.match(read('warm'),/#cycles fpubench 0/);
+    assert.equal(read('off').split('scoreboard players add #cycles fpubench 1').length,2);
+    assert(read('finish').includes('#period fpubench '+(scene==='array'?8:20)));
+    assert.match(read('finish'),/PORT_INVALID_CYCLES/);
+    assert.match(read('finish'),/PORT_CYCLES_OK/);
     assert.match(read('sample'),/#gap fpubench matches 40/);
     assert.match(read('sample'),/#part fpubench matches 30 run say FPU_TICKS_END/);
     assert.throws(()=>windowPack(folder,{...opts,ticks:41}));
@@ -368,7 +420,7 @@ test('independent sprint histories bind game markers, agent hash and exact tick 
   const base=['-Xms2G','-Xmx2G','-XX:ActiveProcessorCount=3','-javaagent:tick-window.jar'];
   const cfg={version:'26.4.1',scenes:['split'],modes:['vanilla','active'],pairs:1,
     mod:'fastpathfindingupdates-fabric-26.4.1-0.6.0.jar',profile:'window',independentStarts:true,aligned:false,
-    lanes:'auto',rigChecks:'extended',windowSha256:'e'.repeat(64),warmup:1200,ticks:120,
+    lanes:'auto',rigChecks:'extended',initialTimes:{split:82},windowSha256:'e'.repeat(64),warmup:1200,ticks:120,
     serverSha256:'ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96',
     heap:'2G',processors:3,args:{active:[...base,'-cp','libs/*;server.jar','net.fabricmc.loader.impl.launch.knot.KnotServer','nogui'],
       vanilla:[...base,'-jar','server.jar','nogui']}};
@@ -377,7 +429,7 @@ test('independent sprint histories bind game markers, agent hash and exact tick 
   const gameTime='The game time is 2000 tick(s)',sprint='The game is sprinting';
   const completion='Sprint completed with 100 ticks per second, or 10.00 ms per tick';
   for(const [lane,mode] of cfg.modes.entries()) {
-    const bytes=Buffer.from(serialize(syntheticHistory(19+lane,3).frames));
+    const bytes=Buffer.from(serialize(syntheticHistory(19,3).frames));
     raw.set(mode,bytes);
     const messages=['Starting Minecraft server on 127.0.0.1:0','FPU_READY 96',sprint,completion,
       'FPU_RIG 96 12','FPU_START',gameTime,sprint,gameTime,'FPU_TICKS_BEGIN','FPU_TICKS_SAMPLE',
@@ -401,6 +453,9 @@ test('independent sprint histories bind game markers, agent hash and exact tick 
     c=>c.args.active.unshift('-Dfpu.stats=true'),
     (c,r)=>r[1].history.all.p99++,(c,r)=>r[0].messages[8]='The game time is 2001 tick(s)',
     (c,r)=>r[0].messages.splice(10,1),(c,r)=>r[0].messages[4]='FPU_RIG 96 11',
+    c=>c.initialTimes.split++,
+    (c,r)=>r[0].messages.splice(12,2,'FPU_TICKS_END',completion),
+    (c,r)=>r[0].messages.splice(11,2,completion,'FPU_TICKS_SAMPLE'),
     (c,r)=>r[1].waitMs.ticks=1,(c,r)=>r[1].commands[4]='wrong schedule'
   ]) {
     const copy=structuredClone([cfg,rows]);

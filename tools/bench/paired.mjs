@@ -64,7 +64,7 @@ export function pairedSpread(observations) {
   for (const item of observations) {
     const {before,after,first}=item;
     assert(Number.isFinite(before) && before>0 && Number.isFinite(after) && after>0);
-    assert(['vanilla','loader','active'].includes(first));
+    assert(['vanilla','loader','fabric','active'].includes(first));
     const group=groups.get(first)??{pairs:0,faster:0,baseline:0,active:0};
     group.pairs++;
     if (after<before) group.faster++;

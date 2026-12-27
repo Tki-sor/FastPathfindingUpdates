@@ -9,7 +9,7 @@ import {stride,history,distribution,tickWindow} from './history.mjs';
 import {levelTime} from './instrument-report.mjs';
 import {overlapMs} from './paired.mjs';
 import {scenes} from './scenes.mjs';
-import {hotMarkers} from './markers.mjs';
+import {verifySceneHooks} from './markers.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=(dir,name)=>fs.readFileSync(join(dir,name),'utf8');
@@ -33,8 +33,7 @@ function check(cfg,row,bytes) {
   if (mode==='active') {
     assert(log.includes('[FPU] fabric-26.4.1 mode=ACTIVE stats=false'));
     assert(log.includes('source=1 check=1 recompute=1 fast=true'));
-    for(const hook of hotMarkers(cfg.mod.slice('fastpathfindingupdates-fabric-26.4.1-'.length,-4)))
-      assert.equal(messages.filter(s=>s.includes('[FPU] '+hook)).length,1,hook);
+    verifySceneHooks(cfg.mod.slice('fastpathfindingupdates-fabric-26.4.1-'.length,-4),scene,messages);
   }
   const p=scenes[scene],size=(p.villagers??p.cows)*p.centers.length;
   const rig='FPU_RIG '+size+' '+p.pistons*(p.rows??1);

@@ -1,0 +1,75 @@
+{
+  "completedScenes": [
+    "split",
+    "array",
+    "dense"
+  ],
+  "continuedScenes": [
+    "moving",
+    "small"
+  ],
+  "first": {
+    "configSha256": "5c33a44fb2baff6b58f5097069e0ab3832e8c07c1705ad6164b77c4b7105da8e",
+    "rowsSha256": "d7c33c2a436a5f1542d2cff1adf5fa7783f77e0b565f7bddf8cef71bed1a2fe7"
+  },
+  "continuation": {
+    "configSha256": "5f9d5a0224f9be217010cc3ffed845534fb3c9de2d385dc58ada4e4f1fe51c72",
+    "rowsSha256": "5980cb4942b30c61369c61c618cfe767b2eb989917927923283fec8da08ebdd8"
+  },
+  "unpaired": [
+    {
+      "scene": "moving",
+      "pair": 1,
+      "mode": "fabric",
+      "commands": [
+        "function fpu_bench:trial",
+        "tick sprint 1200t",
+        "function fpu_bench:start",
+        "tick sprint 6000t",
+        "tick query",
+        "function fpu_bench:finish",
+        "stop"
+      ],
+      "messages": [
+        "[14:20:14] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1",
+        "[14:20:24] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:0",
+        "[14:20:28] [Server thread/INFO]: [Not Secure] [Server] FPU_READY 96",
+        "[14:20:28] [Server thread/INFO]: System chat: The game is sprinting",
+        "[14:20:31] [Server thread/INFO]: System chat: Sprint completed with 458 ticks per second, or 2.18 ms per tick",
+        "[14:20:31] [Server thread/INFO]: [Not Secure] [Server] FPU_RIG 96 0",
+        "[14:20:31] [Server thread/INFO]: [Not Secure] [Server] FPU_START",
+        "[14:20:31] [Server thread/INFO]: System chat: The game is sprinting",
+        "[14:20:38] [Server thread/INFO]: System chat: Sprint completed with 831 ticks per second, or 1.20 ms per tick",
+        "[14:20:38] [Server thread/INFO]: System chat: Percentiles: P50: 0.8ms P95: 1.1ms P99: 52.5ms. Sample: 100",
+        "[14:20:38] [Server thread/INFO]: [Not Secure] [Server] FPU_RIG 96 0",
+        "[14:20:38] [Server thread/INFO]: [Not Secure] [Server] FPU_FINISH"
+      ],
+      "lane": 0,
+      "waitMs": {
+        "warmup": 0,
+        "ticks": 0
+      },
+      "warmup": {
+        "ticks": 1200,
+        "gameTps": 458,
+        "gameMeanMspt": 2.18,
+        "wallMs": 2624.4835000000894,
+        "commandToReportMs": 2636.120200000005
+      },
+      "timedStart": 1798352431569.5522,
+      "ticks": {
+        "ticks": 6000,
+        "gameTps": 831,
+        "gameMeanMspt": 1.2,
+        "wallMs": 7307.365999999922,
+        "commandToReportMs": 7334.954699999886
+      },
+      "recentMspt": {
+        "p50": 0.8,
+        "p95": 1.1,
+        "p99": 52.5,
+        "sample": 100
+      }
+    }
+  ]
+}

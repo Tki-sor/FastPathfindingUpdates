@@ -59,9 +59,10 @@ node tools/bench/instrument-public.mjs build/instrument-public
 ```powershell
 ./tools/bench/window.ps1
 $jar = 'build/libs/fastpathfindingupdates-fabric-26.4.1-0.6.0.jar'
-node tools/bench/sprint.mjs --java "$env:JAVA25_HOME/bin/java.exe" --mod $jar --out .servers/full06 --reuse .servers/worlds06 --warmup 1200 --ticks 6000 --pairs 3 --scenes 'split,array' --modes 'vanilla,active' --lanes auto --profile window
+node tools/bench/sprint.mjs --java "$env:JAVA25_HOME/bin/java.exe" --mod $jar --out .servers/full06 --reuse .servers/worlds06 --warmup 1200 --ticks 6000 --pairs 5 --scenes 'split,array,dense,moving,small' --modes 'vanilla,active' --lanes auto --profile window
 node tools/bench/sprint-window-report.mjs .servers/full06 build/full06
 node tools/bench/sprint-window-report.mjs build/full06
+node tools/bench/census.mjs .servers/full06
 ```
 
-在同一刻内发出起止时间查询、下一刻开始取样的调度命令和 `tick sprint`。第一帧在加速的第一刻内读取前一个已完成刻的历史。之后每隔 40 刻读取一次，最后一帧包含最后一个测量刻。验证两次命令时间一致、每次采样相距 40 刻、环中只有相应连续区间被改写。本机读数探针不会更改类、安装字节码变换或打开远程 JMX。主结果取全部样本，另算去掉所有取样刻后的分位数。两组均有采样开销，与无探针对照分开存放。
+在同一刻内发出起止时间查询、下一刻开始取样的调度命令和 `tick sprint`。第一帧在加速的第一刻内读取前一个已完成刻的历史。之后每隔 40 刻读取一次，最后一帧包含最后一个测量刻。验证两次命令时间一致、每次采样相距 40 刻、环中只有相应连续区间被改写。本机读数探针不会更改类、安装字节码变换或打开远程 JMX。主结果取全部样本，另算去掉所有取样刻后的分位数。将从环中反推的起始槽与初始存档世界时间和开始命令所在游戏刻再交叉核对。两组均有采样开销，与无探针对照分开存放。采样间隔是 40 刻，可能与活塞周期同相，去掉采样刻仅作为敏感性检查。

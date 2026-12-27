@@ -23,10 +23,7 @@ const { values: flags, positionals } = parseArgs({ allowPositionals:true, option
     'heap','processors','pairs','order','version','snapshots','report','profile','study','reference','artifacts','scene'].map(k=>[k,{type:'string'}])),
   'window-report':{type:'string'},plan:{type:'boolean'}, simultaneous:{type:'boolean'}
 }});
-const versions = {
-  '1.20.1':[17,'1.20.1-47.4.10'], '1.21.1':[21,'21.1.268'],
-  '26.1.2':[25,'26.1.2.130'], '26.4.1':[25,'26.4.1.0-beta'], '26.4':[25,'26.4.0.34-beta']
-};
+import {versions,rigChecks,cycleChecks,verifyPortMarkers} from './port-rig.mjs';
 const targets = Object.keys(versions).flatMap(mc=>[(mc==='1.20.1'?'forge':'neoforge')+'-'+mc,'fabric-'+mc]);
 const read = path => fs.readFileSync(path,'utf8');
 const digest = path => createHash('sha256').update(fs.readFileSync(path)).digest('hex');
@@ -129,10 +126,11 @@ function prepareWorld(world, cfg) {
     'execute unless score #stable fpubench matches 3 run schedule function fpu_bench:ready 5t replace']);
   fn('armed',['fill -6 98 0 5 98 0 minecraft:air','schedule function fpu_bench:begin 10t replace']);
   fn('begin',[...check,ai,'execute unless block 1 100 1 minecraft:stone run say PORT_INVALID_FLOOR',
-    'execute unless block -6 99 0 minecraft:sticky_piston[extended=false] run say PORT_INVALID_PISTON',
+    ...rigChecks('split'),
     ...(cfg.mode==='sprint'?['schedule function fpu_bench:on 20t replace']:[]),'say PORT_READY']);
-  fn('start',[...check,ai,'say PORT_START']);
-  fn('finish',[...check,ai,'say PORT_FINISH']);
+  const cycles=cfg.mode==='sprint'?cycleChecks(directory,'split'):{start:[],finish:[]};
+  fn('start',[...check,ai,...cycles.start,'say PORT_START']);
+  fn('finish',[...check,ai,...cycles.finish,'say PORT_FINISH']);
   if (cfg.mode==='pulse') {
     fn('launch',['schedule function fpu_bench:burst 1t replace']);
     fn('burst',[...check,'execute store result score #a fpubench run time query gametime','say PORT_BEGIN',
@@ -222,7 +220,7 @@ const invalid=/PORT_INVALID|FPU_INVALID|Exception in server tick loop|shadow mis
 const sprintResult=/Sprint completed with (\d+) ticks per second, or ([\d.]+) ms per tick/;
 const percentiles=/Percentiles: P50: ([\d.]+)ms P95: ([\d.]+)ms P99: ([\d.]+)ms[.,] [Ss]ample: (\d+)/;
 const queryMatch = match => ({p50:+match[1],p95:+match[2],p99:+match[3],sample:+match[4]});
-const markers=/\[FPU\]|PORT_|FPU_TICKS_|The game is sprinting|Sprint completed|Percentiles:|Starting Minecraft server on|Stopping server|mod loading, version|Loading Minecraft .* with Fabric Loader/;
+const markers=/\[FPU\]|PORT_|FPU_TICKS_|The game is sprinting|Sprint completed|Percentiles:|Starting Minecraft server on|Starting [Mm]inecraft server version |Stopping server|mod loading, version|Loading Minecraft .* with Fabric Loader/;
 function markerLines(log) { return log.split(/\r?\n/).filter(line=>markers.test(line)); }
 async function run(base,cfg,pair,group,gate) {
   const name=cfg.target+'-'+pair+'-'+group, dir=join(base,name);
@@ -409,6 +407,7 @@ function checkRun(base,cfg,row) {
   }
   if (!cfg.profile) assert(!row.metrics && !row.switches && !fs.existsSync(join(dir,'thread-meter.jar')));
   assert.deepEqual(row.messages,markerLines(text));
+  if(cfg.rigChecks==='cycles') verifyPortMarkers(cfg,row);
   assert(!invalid.test(text));
   const loader=cfg.loader==='fabric'?'Loading Minecraft '+cfg.mc+' with Fabric Loader 0.20.1'
     :(cfg.loader==='forge'?'Forge mod loading, version 47.4.10':'NeoForge mod loading, version '+versions[cfg.mc][1]);
@@ -502,7 +501,7 @@ function configure(base,target) {
     for (const name of groupOrder) assert(Object.hasOwn(parts,name),'Unknown diagnostic group '+name);
   } else assert.deepEqual(groupOrder.toSorted(),['active',reference]);
   const jar=jarName(target);
-  const cfg={target,loader,mc,java,mode,jar,release,groupOrder,seed,pairs:number('pairs',1,100),
+  const cfg={target,loader,mc,java,mode,jar,release,groupOrder,seed,rigChecks:'cycles',pairs:number('pairs',1,100),
     heap:flags.heap ?? '2G',processors:number('processors',3,128),
     warmup:number('warmup',1200),ticks:number('ticks',6000),
     changes:number('changes',5000,60000),pulseWarmup:number('pulse-warmup',24,500),

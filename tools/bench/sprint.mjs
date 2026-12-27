@@ -3,7 +3,7 @@
 import { timingFunctions } from './window-pack.mjs';
 import { stride,tickWindow } from './history.mjs';
 import { PairGate } from './paired.mjs';
-import { hotMarkers } from './markers.mjs';
+import { verifySceneHooks } from './markers.mjs';
 import { strict as assert } from 'node:assert';
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -372,8 +372,8 @@ async function trial(scene, pair, mode, lane, gate) {
     assert(output.includes('source=1 check=1 recompute=1'), name + ' hook counts');
     assert(output.includes('fast=true'), name + ' diagnostic hook');
     if (output.includes('brain=')) {
-      for (const marker of ['brain=true collisions=true',...hotMarkers(cfg.mod.slice('fastpathfindingupdates-fabric-26.4.1-'.length,-4))])
-        assert(output.includes(marker), name + ' missing ' + marker);
+      assert(output.includes('brain=true collisions=true'),name+' disabled optimizations');
+      verifySceneHooks(cfg.mod.slice('fastpathfindingupdates-fabric-26.4.1-'.length,-4),scene,row.messages);
     }
   }
   assert(!readdirSync(join(dir, 'logs')).some(f => f.startsWith('fpu-')), 'Unexpected diagnostic files');

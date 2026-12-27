@@ -1,5 +1,6 @@
 // Offline validation for uninstrumented, aligned loader and official controls.
 // The raw pulse intervals or reported sprint times are the source of truth.
+import { verifyPortMarkers } from './port-rig.mjs';
 import { strict as assert } from 'node:assert';
 import { readFileSync,writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +24,7 @@ function verifyRun(cfg,row) {
   assert.equal(row.worldSha256,cfg.worldSha256);
   assert.equal(row.fpuSha256,row.group==='active'?cfg.fpuSha256:null);
   assert(row.timedStart>0 && row.waitMs.warmup>=0 && row.waitMs.ticks>=0);
+  if(cfg.rigChecks==='cycles') verifyPortMarkers(cfg,row);
   const log=row.messages.join('\n');
   assert(log.includes('127.0.0.1:0') && log.includes('PORT_READY') && log.includes('PORT_FINISH'));
   assert(!/PORT_INVALID|FPU_INVALID|shadow mismatch/.test(log));

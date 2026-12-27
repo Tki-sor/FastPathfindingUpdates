@@ -5,7 +5,7 @@ import { createReadStream, existsSync, readFileSync, readdirSync, writeFileSync 
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { createGunzip, gunzipSync } from 'node:zlib';
-import { hotMarkers } from './markers.mjs';
+import { verifySceneHooks } from './markers.mjs';
 import { scenes } from './scenes.mjs';
 import { stats } from './report.mjs';
 
@@ -125,8 +125,7 @@ export function verifyConsole(log, cfg, scene, mode, initial, final) {
   const linked = lines.filter(l => l.includes('[FPU] linked '));
   assert.equal(linked.length,active ? 1 : 0);
   if (active) assert.match(linked[0],/ServerLevel\.sendBlockUpdated.* source=1 check=1 recompute=1 fast=false$/);
-  for (const marker of hotMarkers(cfg.release))
-    assert.equal(lines.filter(l => l.endsWith('[FPU] '+marker)).length,active ? 1 : 0,marker);
+  verifySceneHooks(cfg.release,scene,lines,active);
 
   const p = scenes[scene], count = p.centers.length * (p.villagers ?? p.cows);
   const rig = 'FPU_RIG '+count+' '+(p.pistons * (p.rows ?? 1));
